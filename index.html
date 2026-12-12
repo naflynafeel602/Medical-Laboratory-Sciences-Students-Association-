@@ -33,14 +33,14 @@ body{
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1160px,calc(100% - 40px));margin:auto;position:relative;z-index:2}
 
-/* Visible Dark Blue Bacteria, Fungus, Biconcave RBC & WBC Background Layer */
+/* Realistic Blue-Toned Cells, Bacteria & Fungus Slow Drift Layer */
 .bio-float-layer{
   position:fixed;
   inset:0;
   z-index:1;
   pointer-events:none;
   overflow:hidden;
-  opacity:.92;
+  opacity:.95;
 }
 .bio-scroll-track{
   position:relative;
@@ -51,57 +51,59 @@ a{color:inherit;text-decoration:none}
 .bio-cell{
   position:absolute;
   will-change:transform;
-  filter:drop-shadow(0 4px 10px rgba(3,105,161,.22));
+  filter:
+    drop-shadow(0 10px 18px rgba(7,27,53,.22))
+    drop-shadow(0 2px 5px rgba(2,132,199,.25));
 }
 
-/* Biconcave RBCs (scroll down + horizontal drift) */
-.bio-cell.rbc-1{left:6%;top:16%;width:84px;animation:rbcDriftA 11s ease-in-out infinite}
-.bio-cell.rbc-2{right:8%;top:26%;width:76px;animation:rbcDriftB 13s ease-in-out infinite}
-.bio-cell.rbc-3{left:18%;top:62%;width:92px;animation:rbcDriftA 14s ease-in-out infinite}
-.bio-cell.rbc-4{right:22%;top:74%;width:78px;animation:rbcDriftB 12s ease-in-out infinite}
+/* Biconcave RBCs (slow realistic drift + scroll movement) */
+.bio-cell.rbc-1{left:5%;top:15%;width:92px;animation:slowRbcA 20s ease-in-out infinite}
+.bio-cell.rbc-2{right:7%;top:25%;width:82px;animation:slowRbcB 23s ease-in-out infinite}
+.bio-cell.rbc-3{left:16%;top:60%;width:98px;animation:slowRbcA 25s ease-in-out infinite}
+.bio-cell.rbc-4{right:20%;top:73%;width:84px;animation:slowRbcB 22s ease-in-out infinite}
 
-/* WBCs (lobed nucleus + gentle float) */
-.bio-cell.wbc-1{left:36%;top:18%;width:86px;animation:wbcFloatA 15s ease-in-out infinite}
-.bio-cell.wbc-2{right:34%;top:52%;width:82px;animation:wbcFloatB 16s ease-in-out infinite}
+/* WBCs (realistic 3D membrane & nucleus) */
+.bio-cell.wbc-1{left:36%;top:16%;width:92px;animation:slowWbcA 24s ease-in-out infinite}
+.bio-cell.wbc-2{right:33%;top:50%;width:88px;animation:slowWbcB 26s ease-in-out infinite}
 
-/* Dark Blue Bacteria & Fungus / Hyphae Particles (darting/moving across) */
-.bio-cell.bac-1{left:10%;top:38%;width:116px;animation:bacDartA 7.5s ease-in-out infinite}
-.bio-cell.bac-2{right:9%;top:44%;width:110px;animation:bacDartB 8.5s ease-in-out infinite}
-.bio-cell.bac-3{left:54%;top:82%;width:108px;animation:bacDartA 9s ease-in-out infinite}
-.bio-cell.fung-1{right:14%;top:14%;width:112px;animation:fungusDriftA 12s ease-in-out infinite}
-.bio-cell.fung-2{left:7%;top:80%;width:118px;animation:fungusDriftB 13s ease-in-out infinite}
+/* Realistic Blue Bacteria & Fungus / Hyphae Particles (slow smooth movement) */
+.bio-cell.bac-1{left:9%;top:37%;width:126px;animation:slowBacA 18s ease-in-out infinite}
+.bio-cell.bac-2{right:8%;top:43%;width:118px;animation:slowBacB 19s ease-in-out infinite}
+.bio-cell.bac-3{left:52%;top:80%;width:116px;animation:slowBacA 21s ease-in-out infinite}
+.bio-cell.fung-1{right:13%;top:13%;width:120px;animation:slowFungA 22s ease-in-out infinite}
+.bio-cell.fung-2{left:7%;top:79%;width:124px;animation:slowFungB 24s ease-in-out infinite}
 
-@keyframes rbcDriftA{
+@keyframes slowRbcA{
   0%,100%{transform:translate(0,0) rotate(0deg)}
-  50%{transform:translate(36px,48px) rotate(18deg)}
+  50%{transform:translate(32px,42px) rotate(14deg)}
 }
-@keyframes rbcDriftB{
+@keyframes slowRbcB{
   0%,100%{transform:translate(0,0) rotate(0deg)}
-  50%{transform:translate(-40px,44px) rotate(-20deg)}
+  50%{transform:translate(-34px,38px) rotate(-16deg)}
 }
-@keyframes wbcFloatA{
+@keyframes slowWbcA{
   0%,100%{transform:translate(0,0) rotate(0deg)}
-  50%{transform:translate(-26px,32px) rotate(12deg)}
+  50%{transform:translate(-22px,28px) rotate(10deg)}
 }
-@keyframes wbcFloatB{
+@keyframes slowWbcB{
   0%,100%{transform:translate(0,0) rotate(0deg)}
-  50%{transform:translate(28px,-26px) rotate(-14deg)}
+  50%{transform:translate(24px,-22px) rotate(-12deg)}
 }
-@keyframes bacDartA{
-  0%,100%{transform:translate(0,0) rotate(6deg)}
-  50%{transform:translate(52px,-22px) rotate(-8deg)}
+@keyframes slowBacA{
+  0%,100%{transform:translate(0,0) rotate(4deg)}
+  50%{transform:translate(38px,-18px) rotate(-6deg)}
 }
-@keyframes bacDartB{
-  0%,100%{transform:translate(0,0) rotate(-6deg)}
-  50%{transform:translate(-54px,24px) rotate(9deg)}
+@keyframes slowBacB{
+  0%,100%{transform:translate(0,0) rotate(-4deg)}
+  50%{transform:translate(-40px,20px) rotate(7deg)}
 }
-@keyframes fungusDriftA{
+@keyframes slowFungA{
   0%,100%{transform:translate(0,0) rotate(0deg)}
-  50%{transform:translate(-34px,28px) rotate(10deg)}
+  50%{transform:translate(-28px,24px) rotate(8deg)}
 }
-@keyframes fungusDriftB{
+@keyframes slowFungB{
   0%,100%{transform:translate(0,0) rotate(0deg)}
-  50%{transform:translate(42px,-26px) rotate(-12deg)}
+  50%{transform:translate(32px,-22px) rotate(-9deg)}
 }
 
 /* Typewriter Blinking Cursor */
@@ -622,95 +624,127 @@ footer{background:#041225;color:#d7e5ef;padding:45px 0 25px;border-top:2px solid
 <body>
 <div class="scroll-progress" id="scrollProgress"></div>
 
-<!-- Dark Blue Bacteria, Fungus, Biconcave RBC & WBC Background Layer -->
+<!-- Realistic Blue-Toned Biconcave RBC, WBC, Bacteria & Fungus Background Layer -->
 <div class="bio-float-layer" id="bioFloatLayer" aria-hidden="true">
   <div class="bio-scroll-track" id="bioScrollTrack">
-    <!-- Biconcave RBC 1 -->
-    <svg class="bio-cell rbc-1" viewBox="0 0 110 110">
+    <!-- Realistic 3D Biconcave RBC 1 -->
+    <svg class="bio-cell rbc-1" viewBox="0 0 120 120">
       <defs>
-        <radialGradient id="rbcDark1" cx="35%" cy="32%">
-          <stop offset="0%" stop-color="#0284c7" stop-opacity=".72"/>
-          <stop offset="68%" stop-color="#0369a1" stop-opacity=".62"/>
-          <stop offset="100%" stop-color="#075985" stop-opacity=".75"/>
+        <radialGradient id="rbcReal1" cx="32%" cy="28%" r="72%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity=".82"/>
+          <stop offset="48%" stop-color="#0284c7" stop-opacity=".78"/>
+          <stop offset="88%" stop-color="#0369a1" stop-opacity=".86"/>
+          <stop offset="100%" stop-color="#071b35" stop-opacity=".75"/>
+        </radialGradient>
+        <radialGradient id="rbcDimple1" cx="45%" cy="42%" r="60%">
+          <stop offset="0%" stop-color="#075985" stop-opacity=".55"/>
+          <stop offset="65%" stop-color="#7dd3fc" stop-opacity=".72"/>
+          <stop offset="100%" stop-color="#0284c7" stop-opacity=".35"/>
         </radialGradient>
       </defs>
-      <circle cx="55" cy="55" r="46" fill="url(#rbcDark1)" stroke="#071b35" stroke-opacity=".42" stroke-width="2.4"/>
-      <ellipse cx="55" cy="55" rx="24" ry="18" fill="#7dd3fc" fill-opacity=".65" stroke="#0369a1" stroke-opacity=".55" stroke-width="2"/>
-      <ellipse cx="55" cy="55" rx="13" ry="9" fill="#0369a1" fill-opacity=".28"/>
+      <circle cx="60" cy="60" r="50" fill="url(#rbcReal1)" stroke="#075985" stroke-opacity=".55" stroke-width="2"/>
+      <ellipse cx="60" cy="60" rx="26" ry="20" fill="url(#rbcDimple1)" stroke="#bae6fd" stroke-opacity=".55" stroke-width="1.6"/>
+      <path d="M26 36 C38 22 64 18 84 28" fill="none" stroke="#e0f2fe" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
     </svg>
 
-    <!-- Biconcave RBC 2 -->
-    <svg class="bio-cell rbc-2" viewBox="0 0 110 110">
-      <circle cx="55" cy="55" r="44" fill="#0369a1" fill-opacity=".64" stroke="#071b35" stroke-opacity=".42" stroke-width="2.4"/>
-      <ellipse cx="55" cy="55" rx="22" ry="17" fill="#bae6fd" fill-opacity=".68" stroke="#0284c7" stroke-opacity=".55" stroke-width="2"/>
+    <!-- Realistic 3D Biconcave RBC 2 -->
+    <svg class="bio-cell rbc-2" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="48" fill="url(#rbcReal1)" stroke="#075985" stroke-opacity=".52" stroke-width="2"/>
+      <ellipse cx="60" cy="60" rx="24" ry="18" fill="url(#rbcDimple1)"/>
+      <path d="M28 38 C40 24 62 20 80 30" fill="none" stroke="#e0f2fe" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round"/>
     </svg>
 
-    <!-- Biconcave RBC 3 -->
-    <svg class="bio-cell rbc-3" viewBox="0 0 110 110">
-      <circle cx="55" cy="55" r="47" fill="#0284c7" fill-opacity=".60" stroke="#071b35" stroke-opacity=".40" stroke-width="2.4"/>
-      <ellipse cx="55" cy="55" rx="25" ry="19" fill="#7dd3fc" fill-opacity=".66" stroke="#0369a1" stroke-opacity=".5" stroke-width="2"/>
+    <!-- Realistic 3D Biconcave RBC 3 -->
+    <svg class="bio-cell rbc-3" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="51" fill="url(#rbcReal1)" stroke="#075985" stroke-opacity=".52" stroke-width="2"/>
+      <ellipse cx="60" cy="60" rx="27" ry="21" fill="url(#rbcDimple1)"/>
     </svg>
 
-    <!-- Biconcave RBC 4 -->
-    <svg class="bio-cell rbc-4" viewBox="0 0 110 110">
-      <circle cx="55" cy="55" r="43" fill="#075985" fill-opacity=".65" stroke="#071b35" stroke-opacity=".42" stroke-width="2.2"/>
-      <ellipse cx="55" cy="55" rx="21" ry="16" fill="#bae6fd" fill-opacity=".65" stroke="#0284c7" stroke-opacity=".55" stroke-width="1.8"/>
+    <!-- Realistic 3D Biconcave RBC 4 -->
+    <svg class="bio-cell rbc-4" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="47" fill="url(#rbcReal1)" stroke="#075985" stroke-opacity=".52" stroke-width="2"/>
+      <ellipse cx="60" cy="60" rx="23" ry="17" fill="url(#rbcDimple1)"/>
     </svg>
 
-    <!-- WBC 1 (Multilobed Blue Nucleus) -->
-    <svg class="bio-cell wbc-1" viewBox="0 0 110 110">
-      <circle cx="55" cy="55" r="45" fill="#38bdf8" fill-opacity=".35" stroke="#0369a1" stroke-opacity=".65" stroke-width="2.5"/>
-      <path d="M36 46 C36 33 52 33 54 45 C56 34 74 36 72 50 C78 58 68 74 56 68 C48 76 32 66 36 46 Z" fill="#0369a1" fill-opacity=".72" stroke="#071b35" stroke-opacity=".45" stroke-width="1.8"/>
+    <!-- Realistic WBC 1 (Granular Blue Cytoplasm + Lobed Nucleus) -->
+    <svg class="bio-cell wbc-1" viewBox="0 0 120 120">
+      <defs>
+        <radialGradient id="wbcMem1" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#bae6fd" stop-opacity=".75"/>
+          <stop offset="65%" stop-color="#38bdf8" stop-opacity=".48"/>
+          <stop offset="100%" stop-color="#0284c7" stop-opacity=".68"/>
+        </radialGradient>
+        <radialGradient id="nucGrad1" cx="35%" cy="30%" r="70%">
+          <stop offset="0%" stop-color="#0284c7" stop-opacity=".9"/>
+          <stop offset="70%" stop-color="#0369a1" stop-opacity=".92"/>
+          <stop offset="100%" stop-color="#071b35" stop-opacity=".9"/>
+        </radialGradient>
+      </defs>
+      <circle cx="60" cy="60" r="50" fill="url(#wbcMem1)" stroke="#0369a1" stroke-opacity=".68" stroke-width="2.4"/>
+      <path d="M38 50 C38 35 56 35 58 49 C60 36 80 38 78 54 C85 63 74 81 60 74 C51 83 34 72 38 50 Z" fill="url(#nucGrad1)" stroke="#071b35" stroke-opacity=".45" stroke-width="1.6"/>
+      <circle cx="38" cy="36" r="2" fill="#0369a1" fill-opacity=".45"/>
+      <circle cx="84" cy="40" r="2.2" fill="#0369a1" fill-opacity=".45"/>
+      <circle cx="82" cy="82" r="2" fill="#0369a1" fill-opacity=".45"/>
     </svg>
 
-    <!-- WBC 2 -->
-    <svg class="bio-cell wbc-2" viewBox="0 0 110 110">
-      <circle cx="55" cy="55" r="43" fill="#0ea5e9" fill-opacity=".32" stroke="#0369a1" stroke-opacity=".65" stroke-width="2.4"/>
-      <circle cx="44" cy="48" r="13" fill="#075985" fill-opacity=".72"/>
-      <circle cx="64" cy="52" r="12" fill="#0369a1" fill-opacity=".70"/>
-      <circle cx="52" cy="66" r="11" fill="#075985" fill-opacity=".68"/>
+    <!-- Realistic WBC 2 -->
+    <svg class="bio-cell wbc-2" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="48" fill="url(#wbcMem1)" stroke="#0369a1" stroke-opacity=".65" stroke-width="2.2"/>
+      <circle cx="48" cy="52" r="14" fill="url(#nucGrad1)"/>
+      <circle cx="70" cy="56" r="13" fill="url(#nucGrad1)"/>
+      <circle cx="57" cy="72" r="12" fill="url(#nucGrad1)"/>
     </svg>
 
-    <!-- Dark Blue Rod Bacteria + Flagella (Darting) -->
-    <svg class="bio-cell bac-1" viewBox="0 0 160 80">
-      <rect x="14" y="22" width="112" height="36" rx="18" fill="#0369a1" fill-opacity=".74" stroke="#071b35" stroke-opacity=".55" stroke-width="2.5"/>
-      <circle cx="44" cy="40" r="6" fill="#bae6fd" fill-opacity=".75"/>
-      <circle cx="72" cy="36" r="5" fill="#7dd3fc" fill-opacity=".75"/>
-      <circle cx="98" cy="43" r="6" fill="#bae6fd" fill-opacity=".75"/>
-      <path d="M126 40 Q138 24 146 38 T156 36" fill="none" stroke="#071b35" stroke-opacity=".75" stroke-width="2.4" stroke-linecap="round"/>
-      <path d="M126 44 Q138 56 150 46" fill="none" stroke="#0369a1" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>
+    <!-- Realistic 3D Rod Bacteria + Flagella -->
+    <svg class="bio-cell bac-1" viewBox="0 0 170 86">
+      <defs>
+        <linearGradient id="bacRodGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity=".86"/>
+          <stop offset="35%" stop-color="#0284c7" stop-opacity=".88"/>
+          <stop offset="85%" stop-color="#0369a1" stop-opacity=".92"/>
+          <stop offset="100%" stop-color="#071b35" stop-opacity=".85"/>
+        </linearGradient>
+      </defs>
+      <rect x="14" y="24" width="120" height="38" rx="19" fill="url(#bacRodGrad)" stroke="#071b35" stroke-opacity=".55" stroke-width="2.2"/>
+      <path d="M26 30 Q74 26 122 30" fill="none" stroke="#e0f2fe" stroke-opacity=".52" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="48" cy="43" r="6.5" fill="#bae6fd" fill-opacity=".75"/>
+      <circle cx="76" cy="39" r="5" fill="#7dd3fc" fill-opacity=".75"/>
+      <circle cx="104" cy="45" r="6" fill="#bae6fd" fill-opacity=".75"/>
+      <path d="M134 42 Q148 25 156 40 T166 37" fill="none" stroke="#075985" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M134 47 Q148 60 160 49" fill="none" stroke="#0284c7" stroke-opacity=".75" stroke-width="2" stroke-linecap="round"/>
     </svg>
 
-    <!-- Dark Blue Cocci Chain Bacteria -->
-    <svg class="bio-cell bac-2" viewBox="0 0 150 70">
-      <circle cx="24" cy="36" r="14" fill="#075985" fill-opacity=".76" stroke="#071b35" stroke-opacity=".55" stroke-width="2.2"/>
-      <circle cx="52" cy="32" r="14" fill="#0369a1" fill-opacity=".74" stroke="#071b35" stroke-opacity=".55" stroke-width="2.2"/>
-      <circle cx="80" cy="38" r="14" fill="#075985" fill-opacity=".76" stroke="#071b35" stroke-opacity=".55" stroke-width="2.2"/>
-      <circle cx="108" cy="34" r="14" fill="#0369a1" fill-opacity=".74" stroke="#071b35" stroke-opacity=".55" stroke-width="2.2"/>
+    <!-- Realistic Cocci Chain Bacteria -->
+    <svg class="bio-cell bac-2" viewBox="0 0 160 76">
+      <circle cx="26" cy="38" r="15" fill="url(#rbcReal1)" stroke="#075985" stroke-opacity=".5" stroke-width="2"/>
+      <circle cx="56" cy="34" r="15" fill="url(#rbcReal1)" stroke="#075985" stroke-opacity=".5" stroke-width="2"/>
+      <circle cx="86" cy="40" r="15" fill="url(#rbcReal1)" stroke="#075985" stroke-opacity=".5" stroke-width="2"/>
+      <circle cx="116" cy="36" r="15" fill="url(#rbcReal1)" stroke="#075985" stroke-opacity=".5" stroke-width="2"/>
     </svg>
 
-    <!-- Dark Blue Curved Bacteria -->
-    <svg class="bio-cell bac-3" viewBox="0 0 140 70">
-      <path d="M18 46 Q46 14 78 36 T124 28" fill="none" stroke="#075985" stroke-opacity=".78" stroke-width="14" stroke-linecap="round"/>
-      <path d="M18 46 Q46 14 78 36 T124 28" fill="none" stroke="#071b35" stroke-opacity=".45" stroke-width="2.2" stroke-linecap="round"/>
+    <!-- Realistic Vibrio / Curved Bacteria -->
+    <svg class="bio-cell bac-3" viewBox="0 0 150 76">
+      <path d="M20 50 Q50 16 84 40 T132 30" fill="none" stroke="url(#bacRodGrad)" stroke-width="16" stroke-linecap="round"/>
+      <path d="M24 44 Q52 14 82 34" fill="none" stroke="#e0f2fe" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/>
     </svg>
 
-    <!-- Fungus / Branching Hyphae + Spores 1 -->
-    <svg class="bio-cell fung-1" viewBox="0 0 140 130">
-      <path d="M22 112 L52 76 L38 42 M52 76 L88 64 L112 34 M88 64 L106 96 M52 76 L74 108" fill="none" stroke="#075985" stroke-opacity=".76" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
-      <circle cx="38" cy="40" r="9" fill="#0369a1" fill-opacity=".8" stroke="#071b35" stroke-opacity=".5" stroke-width="1.8"/>
-      <circle cx="113" cy="33" r="10" fill="#075985" fill-opacity=".82" stroke="#071b35" stroke-opacity=".5" stroke-width="1.8"/>
-      <circle cx="107" cy="97" r="7" fill="#0284c7" fill-opacity=".8"/>
-      <circle cx="75" cy="109" r="7" fill="#0369a1" fill-opacity=".8"/>
+    <!-- Realistic Fungus / Branching Hyphae + Conidia Spores 1 -->
+    <svg class="bio-cell fung-1" viewBox="0 0 150 138">
+      <path d="M24 120 L56 82 L40 44 M56 82 L94 68 L120 36 M94 68 L114 102 M56 82 L80 116" fill="none" stroke="#0369a1" stroke-opacity=".85" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M24 120 L56 82 L40 44 M56 82 L94 68 L120 36" fill="none" stroke="#38bdf8" stroke-opacity=".5" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="40" cy="42" r="10" fill="url(#nucGrad1)" stroke="#bae6fd" stroke-opacity=".55" stroke-width="1.4"/>
+      <circle cx="121" cy="35" r="11" fill="url(#nucGrad1)" stroke="#bae6fd" stroke-opacity=".55" stroke-width="1.4"/>
+      <circle cx="115" cy="103" r="7.5" fill="url(#nucGrad1)"/>
+      <circle cx="81" cy="117" r="7.5" fill="url(#nucGrad1)"/>
     </svg>
 
-    <!-- Fungus / Budding Yeast & Hyphae 2 -->
-    <svg class="bio-cell fung-2" viewBox="0 0 140 120">
-      <path d="M16 92 C44 82 62 60 88 46 C104 38 118 28 128 22" fill="none" stroke="#075985" stroke-opacity=".76" stroke-width="4" stroke-linecap="round"/>
-      <ellipse cx="64" cy="60" rx="15" ry="11" fill="#0369a1" fill-opacity=".76" stroke="#071b35" stroke-opacity=".5" stroke-width="1.8"/>
-      <ellipse cx="86" cy="47" rx="11" ry="8" fill="#075985" fill-opacity=".78" stroke="#071b35" stroke-opacity=".5" stroke-width="1.8"/>
-      <circle cx="116" cy="54" r="7" fill="#0369a1" fill-opacity=".78"/>
-      <circle cx="42" cy="34" r="6" fill="#075985" fill-opacity=".75"/>
+    <!-- Realistic Fungus / Budding Yeast & Hyphae 2 -->
+    <svg class="bio-cell fung-2" viewBox="0 0 150 128">
+      <path d="M18 98 C48 86 68 64 94 48 C110 39 124 29 136 22" fill="none" stroke="#0369a1" stroke-opacity=".85" stroke-width="4.4" stroke-linecap="round"/>
+      <ellipse cx="68" cy="64" rx="16" ry="12" fill="url(#nucGrad1)" stroke="#bae6fd" stroke-opacity=".5" stroke-width="1.5"/>
+      <ellipse cx="92" cy="50" rx="12" ry="8.5" fill="url(#nucGrad1)" stroke="#bae6fd" stroke-opacity=".5" stroke-width="1.5"/>
+      <circle cx="124" cy="58" r="7.5" fill="url(#nucGrad1)"/>
+      <circle cx="44" cy="36" r="6.5" fill="url(#nucGrad1)"/>
     </svg>
   </div>
 </div>
@@ -748,7 +782,7 @@ footer{background:#041225;color:#d7e5ef;padding:45px 0 25px;border-top:2px solid
 <section class="blue-bg-anim" id="magazine"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">Upcoming Publication</div><h2>MLS Digital Magazine</h2></div><p>Our official digital magazine has not been released yet — stay tuned for our upcoming first edition.</p></div><div class="grid3">
 <article class="card issue reveal"><div class="cover"><small>MLS ASSOCIATION · UPCOMING</small><strong>COMING<br>SOON</strong><em>First digital edition in preparation · Not yet released</em></div><div class="issue-info"><div class="tag">Status · Not yet released</div><h3>Official MLS Magazine</h3><p>Not released yet. Our upcoming digital publication will feature student articles and scientific insights.</p><a class="text-link" href="#contact">Enquire about contributing ↗</a></div></article>
 <article class="card reveal"><div class="icon">🧬</div><h3>Research & Science</h3><p>Upcoming scientific articles and topics from laboratory medicine — launching with our first issue.</p><a class="text-link" href="#contact">Coming soon</a></article>
-<article class="card reveal"><div class="icon">✍️</div><h3>Student Voices</h3><p>Future student stories, reflections, and creative contributions — submissions & launch coming soon.</p><a class="text-link" href="#contact">Contribute an idea ↗</a></div></article>
+<article class="card reveal"><div class="icon">✍️</div><h3>Student Voices</h3><p>Future student stories, reflections, and creative contributions — submissions & launch coming soon.</p><a class="text-link" href="#contact">Contribute an idea ↗</a></article>
 </div></div></section>
 <section class="blue-bg-anim" id="events"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">Stay connected</div><h2>News & upcoming events</h2></div><p>Follow this space for association announcements, event updates and opportunities to participate.</p></div><div class="grid3">
 <article class="card event reveal"><div class="date"><div><b>—</b><small>DATE</small></div></div><div><h3>Association announcements</h3><p>Official updates will be shared here.</p></div></article>
@@ -839,7 +873,6 @@ window.addEventListener('DOMContentLoaded', async ()=>{
   titleEl.innerHTML='';
   descEl.textContent='';
 
-  // Total duration ~10 seconds across all hero lines
   await typeSingleChar(brandEl, "MLS Students' Association", 55);
   typeSingleChar(subEl, "UNIVERSITY OF SRI JAYEWARDENEPURA", 48);
   await typeSingleChar(eyeEl, "Faculty of Allied Health Sciences · USJ", 45);
@@ -847,7 +880,7 @@ window.addEventListener('DOMContentLoaded', async ()=>{
   await typeSingleChar(descEl, descText, 26);
 });
 
-// 1. Scroll progress bar + Biconcave RBC / WBC / Bacteria / Fungus scroll & drift motion
+// 1. Scroll progress bar + realistic blue cells/microbes slow scroll drift
 const progressBar=document.getElementById('scrollProgress');
 const bioScrollTrack=document.getElementById('bioScrollTrack');
 const rbcEls=document.querySelectorAll('.rbc-1,.rbc-2,.rbc-3,.rbc-4');
@@ -861,22 +894,22 @@ function updateScrollBar(){
   progressBar.style.width=percent+'%';
 
   if(bioScrollTrack){
-    const downShift = (scrollTop * 0.22) % 240;
-    const sideShift = Math.sin(scrollTop * 0.008) * 32;
+    const downShift = (scrollTop * 0.16) % 200;
+    const sideShift = Math.sin(scrollTop * 0.006) * 26;
     bioScrollTrack.style.transform=`translate3d(${sideShift}px, ${downShift}px, 0)`;
   }
 
   rbcEls.forEach((el, i)=>{
     const dir = i % 2 === 0 ? 1 : -1;
-    const xMove = Math.sin(scrollTop * 0.01 + i) * 28 * dir;
-    const yMove = (scrollTop * 0.12) % 140;
+    const xMove = Math.sin(scrollTop * 0.008 + i) * 22 * dir;
+    const yMove = (scrollTop * 0.09) % 120;
     el.style.marginLeft = xMove + 'px';
     el.style.marginTop = yMove + 'px';
   });
 
   bacFungEls.forEach((el, i)=>{
     const dir = i % 2 === 0 ? 1 : -1;
-    const xDart = Math.cos(scrollTop * 0.014 + i) * 45 * dir;
+    const xDart = Math.cos(scrollTop * 0.01 + i) * 34 * dir;
     el.style.marginLeft = xDart + 'px';
   });
 }
