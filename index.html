@@ -55,13 +55,6 @@ a:focus-visible,button:focus-visible{
   mask-image:radial-gradient(circle at 50% 35%,rgba(0,0,0,.92) 0%,rgba(0,0,0,.35) 85%,transparent 100%);
 }
 
-/* Water Wave Text Ripple Class */
-.water-wave-text{
-  display:inline-block;
-  filter:url(#waterWaveFilter);
-  transition:filter .35s ease,transform .22s ease;
-}
-
 /* Realistic Neon-Tinted Cells, Bacteria & Fungus Slow Drift Layer */
 .bio-float-layer{
   position:fixed;
@@ -286,34 +279,6 @@ header{
   transition:transform .2s ease,background .2s ease;
 }
 .menu:active{transform:scale(.92);background:rgba(0,245,255,.25)}
-
-/* Expanding Neon Water Ripple Rings on Tap/Click */
-.ripple-wave{
-  position:absolute;
-  border-radius:50%;
-  transform:scale(0);
-  animation:waterRingExpand .95s cubic-bezier(.16,1,.3,1) forwards;
-  border:2.5px solid rgba(0,245,255,.95);
-  background:radial-gradient(circle,rgba(0,245,255,.35) 0%,rgba(56,189,248,.14) 55%,rgba(2,132,199,0) 78%);
-  box-shadow:0 0 24px rgba(0,245,255,.72),inset 0 0 14px rgba(165,243,252,.5);
-  pointer-events:none;
-  z-index:30;
-}
-.ripple-wave.secondary-ring{
-  animation-delay:.11s;
-  border-width:1.8px;
-  border-color:rgba(56,189,248,.82);
-}
-@keyframes waterRingExpand{
-  0%{
-    transform:scale(0);
-    opacity:1;
-  }
-  100%{
-    transform:scale(5.4);
-    opacity:0;
-  }
-}
 
 /* Scroll Reveal Animations */
 .reveal{
@@ -685,16 +650,6 @@ footer{background:#010308;color:#bae6fd;padding:45px 0 25px;border-top:2px solid
 </style>
 </head>
 <body>
-<!-- SVG Water Wave Displacement Filter for Text -->
-<svg width="0" height="0" style="position:fixed;pointer-events:none;z-index:-1" aria-hidden="true">
-  <defs>
-    <filter id="waterWaveFilter" x="-15%" y="-25%" width="130%" height="150%">
-      <feTurbulence id="waterTurbulence" type="turbulence" baseFrequency="0.015 0.06" numOctaves="2" seed="3" result="turbulence"/>
-      <feDisplacementMap id="waterDisplacement" in="SourceGraphic" in2="turbulence" scale="0" xChannelSelector="R" yChannelSelector="G"/>
-    </filter>
-  </defs>
-</svg>
-
 <div class="lab-grid-overlay" aria-hidden="true"></div>
 <div class="scroll-progress" id="scrollProgress"></div>
 
@@ -1024,85 +979,11 @@ revealEls.forEach((el,idx)=>{
   observer.observe(el);
 });
 
-// 2. Water Ripple Ring + Text Wave Motion on Tap/Click anywhere
-const displacementEl=document.getElementById('waterDisplacement');
-let waveRafId=null;
-
-function triggerTextWaterWave(clickX, clickY){
-  const textTargets=document.querySelectorAll('h1,h2,h3,p,.eyebrow,.kicker,.stat strong,.stat span,.pill,.tag');
-  const nearbyTexts=[];
-
-  textTargets.forEach((el)=>{
-    const rect=el.getBoundingClientRect();
-    const cx=rect.left + rect.width/2;
-    const cy=rect.top + rect.height/2;
-    const dist=Math.hypot(cx - clickX, cy - clickY);
-    if(dist < 520){
-      nearbyTexts.push({el, dist});
-    }
-  });
-
-  nearbyTexts.forEach(({el, dist})=>{
-    const delay=Math.min(260, Math.round(dist * 0.35));
-    setTimeout(()=>{
-      el.classList.add('water-wave-text');
-      el.style.transform='translateY(-2.5px) skewX(-3deg)';
-      setTimeout(()=>{
-        el.style.transform='translateY(2px) skewX(3deg)';
-      },140);
-      setTimeout(()=>{
-        el.style.transform='translateY(0) skewX(0deg)';
-      },300);
-      setTimeout(()=>{
-        el.classList.remove('water-wave-text');
-        el.style.transform='';
-      },780);
-    }, delay);
-  });
-
-  if(displacementEl){
-    if(waveRafId) cancelAnimationFrame(waveRafId);
-    const start=performance.now();
-    const duration=850;
-    function stepWave(now){
-      const t=Math.min(1, (now - start)/duration);
-      const waveAmp=Math.sin(t * Math.PI * 3) * (1 - t) * 14;
-      displacementEl.setAttribute('scale', Math.abs(waveAmp).toFixed(2));
-      if(t < 1){
-        waveRafId=requestAnimationFrame(stepWave);
-      }else{
-        displacementEl.setAttribute('scale', '0');
-      }
-    }
-    waveRafId=requestAnimationFrame(stepWave);
-  }
-}
-
+// 2. Lightweight Tap Pulse on Interactive Boxes (no heavy SVG wave or ripple DOM elements)
 document.addEventListener('click',(e)=>{
   if(navLinksEl && navLinksEl.classList.contains('open') && !e.target.closest('header')){
     toggleNavMenu(false);
   }
-
-  const ripple1=document.createElement('span');
-  ripple1.className='ripple-wave';
-  const size=92;
-  ripple1.style.width=size+'px';
-  ripple1.style.height=size+'px';
-  ripple1.style.left=(e.pageX-size/2)+'px';
-  ripple1.style.top=(e.pageY-size/2)+'px';
-  document.body.appendChild(ripple1);
-
-  const ripple2=document.createElement('span');
-  ripple2.className='ripple-wave secondary-ring';
-  ripple2.style.width=size+'px';
-  ripple2.style.height=size+'px';
-  ripple2.style.left=(e.pageX-size/2)+'px';
-  ripple2.style.top=(e.pageY-size/2)+'px';
-  document.body.appendChild(ripple2);
-
-  setTimeout(()=>{ripple1.remove();ripple2.remove();},1050);
-
-  triggerTextWaterWave(e.clientX, e.clientY);
 
   const targetBox=e.target.closest('.card,.stat,.cta,.about-panel,.btn,.nav-cta');
   if(targetBox){
