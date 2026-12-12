@@ -33,6 +33,23 @@ body{
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1160px,calc(100% - 40px));margin:auto;position:relative;z-index:2}
 
+/* Typewriter Blinking Cursor */
+.typing-cursor::after{
+  content:"|";
+  display:inline-block;
+  margin-left:3px;
+  color:#38bdf8;
+  font-weight:400;
+  animation:cursorBlink .72s step-end infinite;
+}
+.brand .typing-cursor::after{
+  color:#0284c7;
+}
+@keyframes cursorBlink{
+  0%,100%{opacity:1}
+  50%{opacity:0}
+}
+
 /* Animated Blue Background Layer for Sections */
 .blue-bg-anim{
   position:relative;
@@ -113,7 +130,7 @@ header{
   transform:scale(1.06) rotate(-3deg);
   box-shadow:0 0 0 4px rgba(56,189,248,.28),0 10px 22px rgba(2,132,199,.35);
 }
-.brand small{display:block;font-size:10px;letter-spacing:.12em;color:#0369a1;font-weight:700;margin-top:3px}
+.brand small{display:block;font-size:10px;letter-spacing:.12em;color:#0369a1;font-weight:700;margin-top:3px;min-height:13px}
 .links{display:flex;align-items:center;gap:25px;font-size:13px;font-weight:700;color:#0f2e4c}
 .links a{position:relative;padding:6px 0;transition:color .25s ease}
 .links a:after{
@@ -237,10 +254,10 @@ header{
   to{transform:rotate(360deg)}
 }
 .hero-grid{min-height:590px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:76px 0;position:relative;z-index:1}
-.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:900;color:#7dd3fc}
-.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}
+.eyebrow{font-size:11px;letter-spacing:.18em;text-transform:uppercase;font-weight:900;color:#7dd3fc;min-height:16px}
+.hero h1{font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.055em;margin:18px 0;min-height:3.1em}
 .hero h1 span{color:#38bdf8;text-shadow:0 0 26px rgba(56,189,248,.45)}
-.hero p{color:#d8ecfa;line-height:1.8;max-width:570px;font-size:16px}
+.hero p{color:#d8ecfa;line-height:1.8;max-width:570px;font-size:16px;min-height:5.4em}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .btn.secondary{
   background:rgba(2,132,199,.22);
@@ -490,7 +507,7 @@ footer{background:#041225;color:#d7e5ef;padding:45px 0 25px;border-top:2px solid
   .grid3{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr}
   .stat{padding:15px}
-  .hero h1{font-size:47px}
+  .hero h1{font-size:47px;min-height:3.15em}
   .hero-grid{min-height:0}
   .hero-art{min-height:250px}
   .cta{padding:30px;align-items:flex-start;flex-direction:column}
@@ -501,13 +518,18 @@ footer{background:#041225;color:#d7e5ef;padding:45px 0 25px;border-top:2px solid
 <body>
 <div class="scroll-progress" id="scrollProgress"></div>
 <header><div class="wrap nav">
-<a class="brand" href="#home"><img class="logo-img" src="logo.png.jpg" alt="MLSSA USJ Logo"><span>MLS Students' Association<small>UNIVERSITY OF SRI JAYEWARDENEPURA</small></span></a>
+<a class="brand" href="#home"><img class="logo-img" src="logo.png.jpg" alt="MLSSA USJ Logo"><span><span id="typeBrand">MLS Students' Association</span><small id="typeSub">UNIVERSITY OF SRI JAYEWARDENEPURA</small></span></a>
 <nav class="links" id="navlinks"><a href="#home">Home</a><a href="#about">About</a><a href="#activities">Activities</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
 <a class="nav-cta" href="#contact">Get in touch ↗</a><button class="menu" aria-label="Open navigation" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="wrap hero-grid">
-<div class="reveal from-left"><div class="eyebrow">Faculty of Allied Health Sciences · USJ</div><h1>Science that<br><span>connects.</span><br>People who care.</h1><p>Welcome to the MLS Students' Association of the University of Sri Jayewardenepura — a student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p><div class="actions"><a class="btn" href="#about">Discover our association ↗</a><a class="btn secondary" href="#magazine">Upcoming magazine</a></div></div>
+<div>
+  <div class="eyebrow" id="typeEyebrow">Faculty of Allied Health Sciences · USJ</div>
+  <h1 id="typeHeroTitle">Science that<br><span>connects.</span><br>People who care.</h1>
+  <p id="typeHeroDesc">Welcome to the MLS Students' Association of the University of Sri Jayewardenepura — a student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p>
+  <div class="actions"><a class="btn" href="#about">Discover our association ↗</a><a class="btn secondary" href="#magazine">Upcoming magazine</a></div>
+</div>
 <div class="hero-art reveal from-right"><div class="orb"><div class="orb-core">⚕</div></div><div class="float-card fc1"><b>MLS</b>Learn · Lead · Innovate</div><div class="float-card fc2"><b>AHS · USJ</b>Allied Health Sciences</div></div>
 </div></section>
 <div class="wrap stats reveal"><div class="stat"><strong>Learn</strong><span>Academic excellence</span></div><div class="stat"><strong>Connect</strong><span>Student community</span></div><div class="stat"><strong>Contribute</strong><span>Impact beyond campus</span></div></div>
@@ -533,6 +555,90 @@ footer{background:#041225;color:#d7e5ef;padding:45px 0 25px;border-top:2px solid
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+
+// 0. Typewriter Animation on Page Load
+function typePlainText(el, text, speed){
+  return new Promise((resolve)=>{
+    if(!el){resolve();return;}
+    el.textContent='';
+    el.classList.add('typing-cursor');
+    let i=0;
+    const timer=setInterval(()=>{
+      el.textContent+=text.charAt(i);
+      i++;
+      if(i>=text.length){
+        clearInterval(timer);
+        el.classList.remove('typing-cursor');
+        resolve();
+      }
+    },speed);
+  });
+}
+
+function typeHeroHeadline(el, speed){
+  return new Promise((resolve)=>{
+    if(!el){resolve();return;}
+    const segments=[
+      {text:'Science that', span:false},
+      {br:true},
+      {text:'connects.', span:true},
+      {br:true},
+      {text:'People who care.', span:false}
+    ];
+    el.innerHTML='';
+    el.classList.add('typing-cursor');
+    let segIdx=0, charIdx=0, currentSpan=null;
+    const timer=setInterval(()=>{
+      if(segIdx>=segments.length){
+        clearInterval(timer);
+        el.classList.remove('typing-cursor');
+        resolve();
+        return;
+      }
+      const seg=segments[segIdx];
+      if(seg.br){
+        el.appendChild(document.createElement('br'));
+        segIdx++;
+        charIdx=0;
+        currentSpan=null;
+        return;
+      }
+      if(seg.span && !currentSpan){
+        currentSpan=document.createElement('span');
+        el.appendChild(currentSpan);
+      }
+      const target=seg.span?currentSpan:el;
+      target.appendChild(document.createTextNode(seg.text.charAt(charIdx)));
+      charIdx++;
+      if(charIdx>=seg.text.length){
+        segIdx++;
+        charIdx=0;
+        currentSpan=null;
+      }
+    },speed);
+  });
+}
+
+window.addEventListener('DOMContentLoaded', async ()=>{
+  const brandEl=document.getElementById('typeBrand');
+  const subEl=document.getElementById('typeSub');
+  const eyeEl=document.getElementById('typeEyebrow');
+  const titleEl=document.getElementById('typeHeroTitle');
+  const descEl=document.getElementById('typeHeroDesc');
+
+  const descText=descEl.textContent.trim();
+  brandEl.textContent='';
+  subEl.textContent='';
+  eyeEl.textContent='';
+  titleEl.innerHTML='';
+  descEl.textContent='';
+
+  await typePlainText(brandEl, "MLS Students' Association", 34);
+  typePlainText(subEl, "UNIVERSITY OF SRI JAYEWARDENEPURA", 20);
+  await typePlainText(eyeEl, "Faculty of Allied Health Sciences · USJ", 24);
+  await typeHeroHeadline(titleEl, 42);
+  await typePlainText(descEl, descText, 12);
+});
 
 // 1. Scroll progress bar + reveal animation on scroll
 const progressBar=document.getElementById('scrollProgress');
