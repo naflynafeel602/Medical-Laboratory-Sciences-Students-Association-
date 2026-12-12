@@ -1,4 +1,4 @@
-# MLS Students' Association – USJ
+# Medical Laboratory Sciences Students' Association – USJ
 
 A responsive first-stage website prototype using the MLS brand palette:
 - Navy: #071B35
