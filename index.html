@@ -321,7 +321,29 @@ header{
 }
 .orb:before,.orb:after{content:"";position:absolute;border:1px solid #a8f4ff88;border-radius:50%;inset:12%;transform:rotate(35deg) scaleX(1.35)}
 .orb:after{transform:rotate(-35deg) scaleX(1.35)}
-.orb-core{position:absolute;inset:0;display:grid;place-items:center;font-size:74px;filter:drop-shadow(0 10px 24px rgba(56,189,248,.65))}
+.orb-core{
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  z-index:2;
+}
+.orb-logo{
+  width:136px;
+  height:136px;
+  border-radius:50%;
+  object-fit:cover;
+  mix-blend-mode:multiply;
+  filter:contrast(1.18) brightness(1.06) drop-shadow(0 6px 18px rgba(56,189,248,.65));
+  -webkit-mask-image:radial-gradient(circle,#000 66%,rgba(0,0,0,.6) 78%,transparent 98%);
+  mask-image:radial-gradient(circle,#000 66%,rgba(0,0,0,.6) 78%,transparent 98%);
+  animation:logoSpin300 7s ease-in-out infinite;
+}
+@keyframes logoSpin300{
+  0%{transform:rotate(0deg)}
+  83.333%{transform:rotate(300deg)}
+  100%{transform:rotate(0deg)}
+}
 .float-card{
   position:absolute;
   background:linear-gradient(145deg,#e0f2fe,#bae6fd);
@@ -332,6 +354,7 @@ header{
   box-shadow:0 14px 32px rgba(2,132,199,.28);
   font-size:12px;
   font-weight:800;
+  z-index:3;
 }
 .float-card b{display:block;font-size:18px;color:#0369a1}
 .fc1{top:15%;left:-2%}
@@ -531,6 +554,7 @@ footer{background:#041225;color:#d7e5ef;padding:45px 0 25px;border-top:2px solid
   .hero-grid{grid-template-columns:1fr;padding:65px 0 85px;gap:10px}
   .hero-art{min-height:280px}
   .orb{width:250px}
+  .orb-logo{width:104px;height:104px}
   .fc1{left:4%}
   .fc2{right:4%}
   .grid3{grid-template-columns:1fr 1fr}
@@ -556,23 +580,19 @@ footer{background:#041225;color:#d7e5ef;padding:45px 0 25px;border-top:2px solid
 
 <!-- Floating RBC, Bacteria & Pathology Cells Background Layer -->
 <div class="bio-float-layer" id="bioFloatLayer" aria-hidden="true">
-  <!-- RBC 1 -->
   <svg class="bio-cell rbc-1" viewBox="0 0 100 100">
     <defs><radialGradient id="rbcGrad1" cx="35%" cy="35%"><stop offset="0%" stop-color="#38bdf8" stop-opacity=".45"/><stop offset="65%" stop-color="#0284c7" stop-opacity=".28"/><stop offset="100%" stop-color="#0369a1" stop-opacity=".16"/></radialGradient></defs>
     <circle cx="50" cy="50" r="42" fill="url(#rbcGrad1)" stroke="#0284c7" stroke-opacity=".32" stroke-width="2"/>
     <ellipse cx="50" cy="50" rx="22" ry="18" fill="#e0f2fe" fill-opacity=".35" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
   </svg>
-  <!-- RBC 2 -->
   <svg class="bio-cell rbc-2" viewBox="0 0 100 100">
     <circle cx="50" cy="50" r="40" fill="#13b9d5" fill-opacity=".22" stroke="#0284c7" stroke-opacity=".32" stroke-width="2"/>
     <ellipse cx="50" cy="50" rx="20" ry="16" fill="#0284c7" fill-opacity=".14" stroke="#38bdf8" stroke-opacity=".35" stroke-width="1.5"/>
   </svg>
-  <!-- RBC 3 -->
   <svg class="bio-cell rbc-3" viewBox="0 0 100 100">
     <circle cx="50" cy="50" r="43" fill="#0284c7" fill-opacity=".20" stroke="#0369a1" stroke-opacity=".30" stroke-width="2"/>
     <ellipse cx="50" cy="50" rx="24" ry="19" fill="#bae6fd" fill-opacity=".32"/>
   </svg>
-  <!-- Rod Bacteria (Bacillus) -->
   <svg class="bio-cell bac-1" viewBox="0 0 140 70">
     <rect x="16" y="18" width="108" height="34" rx="17" fill="#0284c7" fill-opacity=".22" stroke="#0369a1" stroke-opacity=".35" stroke-width="2"/>
     <circle cx="44" cy="35" r="5" fill="#0369a1" fill-opacity=".32"/>
@@ -580,25 +600,21 @@ footer{background:#041225;color:#d7e5ef;padding:45px 0 25px;border-top:2px solid
     <circle cx="96" cy="38" r="5" fill="#0369a1" fill-opacity=".32"/>
     <path d="M124 35 Q134 25 138 35 T136 45" fill="none" stroke="#0284c7" stroke-opacity=".35" stroke-width="1.8" stroke-linecap="round"/>
   </svg>
-  <!-- Cocci Chain Microorganism -->
   <svg class="bio-cell bac-2" viewBox="0 0 130 60">
     <circle cx="24" cy="32" r="13" fill="#38bdf8" fill-opacity=".28" stroke="#0284c7" stroke-opacity=".35" stroke-width="1.8"/>
     <circle cx="50" cy="28" r="13" fill="#0284c7" fill-opacity=".24" stroke="#0284c7" stroke-opacity=".35" stroke-width="1.8"/>
     <circle cx="76" cy="33" r="13" fill="#38bdf8" fill-opacity=".28" stroke="#0284c7" stroke-opacity=".35" stroke-width="1.8"/>
     <circle cx="102" cy="29" r="13" fill="#13b9d5" fill-opacity=".24" stroke="#0284c7" stroke-opacity=".35" stroke-width="1.8"/>
   </svg>
-  <!-- Pathology / Nucleated Cell -->
   <svg class="bio-cell path-1" viewBox="0 0 110 110">
     <path d="M55 12 C78 12 96 30 96 54 C96 79 77 98 52 98 C27 98 12 78 14 53 C16 29 33 12 55 12 Z" fill="#0ea5e9" fill-opacity=".18" stroke="#0284c7" stroke-opacity=".35" stroke-width="2"/>
     <path d="M40 42 C48 34 64 38 66 50 C68 62 56 72 44 68 C34 64 33 50 40 42 Z" fill="#0369a1" fill-opacity=".32" stroke="#071b35" stroke-opacity=".25" stroke-width="1.5"/>
   </svg>
-  <!-- Pathology Cell 2 -->
   <svg class="bio-cell path-2" viewBox="0 0 100 100">
     <circle cx="50" cy="50" r="38" fill="#38bdf8" fill-opacity=".20" stroke="#0284c7" stroke-opacity=".32" stroke-width="1.8"/>
     <circle cx="44" cy="46" r="11" fill="#0369a1" fill-opacity=".30"/>
     <circle cx="60" cy="56" r="8" fill="#0284c7" fill-opacity=".28"/>
   </svg>
-  <!-- Flagellated Microbe -->
   <svg class="bio-cell micro-1" viewBox="0 0 120 80">
     <ellipse cx="44" cy="40" rx="24" ry="18" fill="#0284c7" fill-opacity=".22" stroke="#0369a1" stroke-opacity=".35" stroke-width="1.8"/>
     <circle cx="44" cy="40" r="7" fill="#38bdf8" fill-opacity=".38"/>
@@ -619,7 +635,7 @@ footer{background:#041225;color:#d7e5ef;padding:45px 0 25px;border-top:2px solid
   <p id="typeHeroDesc">Welcome to the MLS Students' Association of the University of Sri Jayewardenepura — a student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p>
   <div class="actions"><a class="btn" href="#about">Discover our association ↗</a><a class="btn secondary" href="#magazine">Upcoming magazine</a></div>
 </div>
-<div class="hero-art reveal from-right"><div class="orb"><div class="orb-core">⚕</div></div><div class="float-card fc1"><b>MLS</b>Learn · Lead · Innovate</div><div class="float-card fc2"><b>AHS · USJ</b>Allied Health Sciences</div></div>
+<div class="hero-art reveal from-right"><div class="orb"><div class="orb-core"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA USJ Spinning Logo"></div></div><div class="float-card fc1"><b>MLS</b>Learn · Lead · Innovate</div><div class="float-card fc2"><b>AHS · USJ</b>Allied Health Sciences</div></div>
 </div></section>
 <div class="wrap stats reveal"><div class="stat"><strong>Learn</strong><span>Academic excellence</span></div><div class="stat"><strong>Connect</strong><span>Student community</span></div><div class="stat"><strong>Contribute</strong><span>Impact beyond campus</span></div></div>
 <section class="blue-bg-anim" id="about"><div class="wrap about-grid"><div class="reveal from-left"><div class="kicker">Who we are</div><h2 style="font-size:clamp(32px,4vw,46px);letter-spacing:-.05em;color:#071b35;line-height:1.1">A community built around science and service.</h2><p style="color:#2c4963;line-height:1.85;font-size:14px">The MLS Students' Association brings together Medical Laboratory Science undergraduates to encourage academic growth, professional awareness, teamwork and meaningful contributions to society.</p><a class="text-link" href="#contact">Connect with the association ↗</a></div><div class="about-panel reveal from-right"><span class="pill">Our purpose</span><h3>Empowering the next generation of laboratory professionals.</h3><p>Creating opportunities to learn, share ideas, build professional skills and make a positive difference.</p></div></div></section>
