@@ -429,13 +429,12 @@ header{
   border-color:#00f5ff;
 }
 
-/* Metallic 3D Y-Axis Spin with Dynamic Specular Sheen */
+/* Full Logo Continuous 0° -> 300° Loop Rotation (Original Style) */
 .hero-art{
   min-height:350px;
   position:relative;
   display:grid;
   place-items:center;
-  perspective:950px;
 }
 .orb{
   width:min(350px,75vw);
@@ -446,29 +445,22 @@ header{
   position:relative;
   display:grid;
   place-items:center;
-  transform-style:preserve-3d;
 }
 .orb:before,.orb:after{content:"";position:absolute;border:1px solid #00f5ff88;border-radius:50%;inset:12%;transform:rotate(35deg) scaleX(1.35);pointer-events:none}
 .orb:after{transform:rotate(-35deg) scaleX(1.35)}
-
 .orb-logo-spinner{
   width:196px;
   height:196px;
   border-radius:50%;
-  background:linear-gradient(145deg,#f8fafc 0%,#cbd5e1 45%,#475569 100%);
-  border:3px solid rgba(226,232,240,.95);
-  box-shadow:
-    0 0 38px rgba(0,245,255,.65),
-    0 18px 34px rgba(0,0,0,.75),
-    inset 0 2px 6px rgba(255,255,255,.85);
+  background:#e0f2fe;
+  border:3px solid rgba(0,245,255,.95);
+  box-shadow:0 0 38px rgba(0,245,255,.8);
   overflow:hidden;
   display:grid;
   place-items:center;
   position:relative;
   z-index:2;
-  transform-style:preserve-3d;
-  will-change:transform,filter;
-  animation:metallicSpin3DY 5.2s linear infinite;
+  animation:fullLogoLoop300 4.5s linear infinite;
 }
 .orb-logo{
   width:100%;
@@ -476,54 +468,12 @@ header{
   object-fit:cover;
   border-radius:50%;
   mix-blend-mode:multiply;
-  filter:contrast(1.2) saturate(1.12);
+  filter:contrast(1.16) saturate(1.15);
   display:block;
-  backface-visibility:visible;
 }
-.orb-metallic-sheen{
-  position:absolute;
-  inset:0;
-  border-radius:50%;
-  pointer-events:none;
-  background:linear-gradient(
-    115deg,
-    rgba(255,255,255,0) 20%,
-    rgba(255,255,255,.62) 48%,
-    rgba(148,163,184,.25) 62%,
-    rgba(15,23,42,.38) 85%
-  );
-  animation:sheenSweep3D 5.2s linear infinite;
-}
-
-@keyframes metallicSpin3DY{
-  0%{
-    transform:rotateY(0deg);
-    filter:brightness(1.18) contrast(1.12);
-  }
-  25%{
-    transform:rotateY(90deg);
-    filter:brightness(.72) contrast(1.25);
-  }
-  50%{
-    transform:rotateY(180deg);
-    filter:brightness(1.08) contrast(1.15);
-  }
-  75%{
-    transform:rotateY(270deg);
-    filter:brightness(.76) contrast(1.25);
-  }
-  100%{
-    transform:rotateY(360deg);
-    filter:brightness(1.18) contrast(1.12);
-  }
-}
-
-@keyframes sheenSweep3D{
-  0%{transform:translateX(-35%) scale(1.15);opacity:.85}
-  25%{transform:translateX(25%) scale(1.15);opacity:.45}
-  50%{transform:translateX(-20%) scale(1.15);opacity:.75}
-  75%{transform:translateX(35%) scale(1.15);opacity:.45}
-  100%{transform:translateX(-35%) scale(1.15);opacity:.85}
+@keyframes fullLogoLoop300{
+  0%{transform:rotate(0deg)}
+  100%{transform:rotate(300deg)}
 }
 
 .float-card{
@@ -927,7 +877,6 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
   <div class="orb">
     <div class="orb-logo-spinner">
       <img class="orb-logo" src="logo.png.jpg" alt="MLSSA USJ Logo">
-      <div class="orb-metallic-sheen" aria-hidden="true"></div>
     </div>
   </div>
   <div class="float-card fc1"><b>MLS</b>Learn · Lead · Innovate</div>
