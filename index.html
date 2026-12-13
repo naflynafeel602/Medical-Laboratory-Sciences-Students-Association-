@@ -84,6 +84,15 @@ body{
   -webkit-font-smoothing:antialiased;
   transition:background .35s ease,color .3s ease;
 }
+body.tab-hidden .bio-cell,
+body.tab-hidden .orb-logo-spinner,
+body.tab-hidden .spark-dot,
+body.tab-hidden .hero:after,
+body.tab-hidden .blue-bg-anim::before,
+body.tab-hidden .blue-bg-anim::after,
+body.tab-hidden .about-panel::before{
+  animation-play-state:paused !important;
+}
 ::selection{background:rgba(0,245,255,.28);color:#ffffff}
 a{color:inherit;text-decoration:none}
 a:focus-visible,button:focus-visible,select:focus-visible{
@@ -287,8 +296,8 @@ header{
   background:linear-gradient(90deg,#38bdf8,var(--accent-text));
   transition:width .25s ease;
 }
-.links a:hover{color:var(--accent-text)}
-.links a:hover:after{width:100%}
+.links a:hover,.links a.active{color:var(--accent-text);text-shadow:var(--accent-glow)}
+.links a:hover:after,.links a.active:after{width:100%}
 
 .nav-right{display:flex;align-items:center;gap:10px}
 
@@ -753,7 +762,7 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
     color:var(--muted);
     transition:background .2s ease,color .2s ease;
   }
-  .mobile-quickjump a:hover,.mobile-quickjump a:active{
+  .mobile-quickjump a:hover,.mobile-quickjump a:active,.mobile-quickjump a.active{
     background:rgba(0,245,255,.14);
     color:var(--accent-text);
   }
@@ -892,8 +901,8 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
 </div>
 
 <header><div class="wrap nav">
-<a class="brand" href="#home"><img class="logo-img" src="logo.png.jpg" alt="MLSSA USJ Logo"><span><span id="typeBrand">MLS Students' Association</span><small id="typeSub">UNIVERSITY OF SRI JAYEWARDENEPURA</small></span></a>
-<nav class="links" id="navlinks" aria-label="Primary navigation"><a href="#home">Home</a><a href="#about">About</a><a href="#activities">Activities</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
+<a class="brand" href="#home" id="brandTopLink" aria-label="Scroll to top"><img class="logo-img" src="logo.png.jpg" alt="MLSSA USJ Logo"><span><span id="typeBrand">MLS Students' Association</span><small id="typeSub">UNIVERSITY OF SRI JAYEWARDENEPURA</small></span></a>
+<nav class="links" id="navlinks" aria-label="Primary navigation"><a href="#home" class="active">Home</a><a href="#about">About</a><a href="#activities">Activities</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
 <div class="nav-right">
   <select class="theme-select" id="themeSelect" aria-label="Select color theme" onchange="setSiteTheme(this.value)">
     <option value="dark">Dark Neon</option>
@@ -960,6 +969,21 @@ document.getElementById('year').textContent=new Date().getFullYear();
 
 const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Pause background CSS animations when browser tab is hidden
+document.addEventListener('visibilitychange', ()=>{
+  document.body.classList.toggle('tab-hidden', document.hidden);
+});
+
+// Brand quick scroll top
+const brandTopLinkEl=document.getElementById('brandTopLink');
+if(brandTopLinkEl){
+  brandTopLinkEl.addEventListener('click',(e)=>{
+    e.preventDefault();
+    window.scrollTo({top:0,behavior:prefersReducedMotion?'auto':'smooth'});
+    if(history.replaceState) history.replaceState(null,'','#home');
+  });
+}
+
 // Theme Switcher (Dark Neon / Light Theme)
 const themeSelectEl=document.getElementById('themeSelect');
 const metaThemeEl=document.querySelector('meta[name="theme-color"]');
@@ -1004,6 +1028,28 @@ document.addEventListener('keydown',(e)=>{
     if(target) target.scrollIntoView({behavior:prefersReducedMotion?'auto':'smooth'});
   }
 });
+
+// Active Nav Link Highlight on Scroll
+const navAnchors=document.querySelectorAll('#navlinks a');
+const quickJumpAnchors=document.querySelectorAll('.mobile-quickjump a');
+const trackedSections=sectionIds.map(id=>document.getElementById(id)).filter(Boolean);
+
+function updateActiveNavLink(){
+  const scrollPos=(window.scrollY||document.documentElement.scrollTop)+140;
+  let currentId='home';
+  for(const sec of trackedSections){
+    if(sec.offsetTop<=scrollPos) currentId=sec.id;
+  }
+  if((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24)){
+    currentId='contact';
+  }
+  navAnchors.forEach((a)=>{
+    a.classList.toggle('active', a.getAttribute('href')==='#'+currentId);
+  });
+  quickJumpAnchors.forEach((a)=>{
+    a.classList.toggle('active', a.getAttribute('href')==='#'+currentId);
+  });
+}
 
 // 0. Smooth Typewriter Animation + Replay on Hero Tap
 function typeSingleChar(el, text, intervalMs){
@@ -1115,7 +1161,7 @@ const revealEls=document.querySelectorAll('.reveal');
 let pointerOffsetX=0, pointerOffsetY=0;
 
 function applyBioTransform(){
-  if(!bioScrollTrack || prefersReducedMotion) return;
+  if(!bioScrollTrack || prefersReducedMotion || document.hidden) return;
   const scrollTop=window.scrollY||document.documentElement.scrollTop;
   const downShift = (scrollTop * 0.16) % 200;
   const sideShift = Math.sin(scrollTop * 0.006) * 26 + pointerOffsetX;
@@ -1128,7 +1174,9 @@ function updateScrollBar(){
   const percent=docHeight>0?(scrollTop/docHeight)*100:0;
   progressBar.style.width=percent+'%';
 
-  if(prefersReducedMotion) return;
+  updateActiveNavLink();
+
+  if(prefersReducedMotion || document.hidden) return;
 
   applyBioTransform();
 
@@ -1148,7 +1196,7 @@ function updateScrollBar(){
 }
 window.addEventListener('scroll',updateScrollBar,{passive:true});
 window.addEventListener('pointermove',(e)=>{
-  if(prefersReducedMotion) return;
+  if(prefersReducedMotion || document.hidden) return;
   const nx=(e.clientX / Math.max(1, window.innerWidth)) - 0.5;
   const ny=(e.clientY / Math.max(1, window.innerHeight)) - 0.5;
   pointerOffsetX = -nx * 18;
