@@ -265,7 +265,7 @@ header{
   border-bottom:1px solid var(--header-border);
   box-shadow:0 8px 28px rgba(0,0,0,.35);
 }
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--accent-text);text-shadow:var(--accent-glow);letter-spacing:-.03em}
 .logo-img{
   width:46px;
@@ -283,8 +283,8 @@ header{
   box-shadow:0 0 0 4px rgba(0,245,255,.22),0 10px 24px rgba(0,245,255,.5);
 }
 .brand small{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-top:3px;min-height:13px}
-.links{display:flex;align-items:center;gap:22px;font-size:13px;font-weight:700;color:var(--muted)}
-.links a{position:relative;padding:6px 0;transition:color .25s ease}
+.links{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:700;color:var(--muted)}
+.links a{position:relative;padding:6px 0;transition:color .25s ease;white-space:nowrap}
 .links a:after{
   content:"";
   position:absolute;
@@ -543,6 +543,7 @@ section{padding:88px 0;position:relative;z-index:2}
 .section-head p{max-width:470px;color:var(--muted-ink);line-height:1.7;font-size:14px;margin:0}
 
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .card{
   background:var(--card-bg);
   backdrop-filter:blur(14px);
@@ -595,6 +596,82 @@ section{padding:88px 0;position:relative;z-index:2}
   transition:transform .2s ease,color .2s ease;
 }
 .text-link:hover{color:var(--accent-text);transform:translateX(4px)}
+
+/* Members Section Styling */
+.members-subhead{
+  margin:38px 0 18px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.members-subhead h3{
+  margin:0;
+  font-size:20px;
+  letter-spacing:-.02em;
+  color:var(--ink);
+}
+.members-badge{
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent-text);
+  background:rgba(0,245,255,.10);
+  border:1px solid var(--card-border);
+  padding:6px 12px;
+  border-radius:999px;
+}
+.member-card{
+  text-align:center;
+  padding:22px 18px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.member-role{
+  font-size:10px;
+  font-weight:900;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--accent-text);
+  text-shadow:var(--accent-glow);
+  margin-bottom:14px;
+}
+.member-avatar-ring{
+  width:104px;
+  height:104px;
+  border-radius:50%;
+  padding:3px;
+  background:linear-gradient(135deg,#00f5ff,#0284c7);
+  box-shadow:0 0 22px rgba(0,245,255,.28);
+  margin-bottom:14px;
+  flex-shrink:0;
+}
+.member-avatar{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center top;
+  background:#e0f2fe;
+  display:block;
+}
+.member-name{
+  margin:0 0 4px;
+  font-size:15px;
+  font-weight:800;
+  color:var(--ink) !important;
+  text-shadow:none !important;
+  line-height:1.3;
+}
+.member-meta{
+  font-size:11px;
+  font-weight:700;
+  color:var(--muted-ink);
+  letter-spacing:.04em;
+}
 
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
 .about-panel{
@@ -717,6 +794,11 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 }
 
+@media(max-width:1024px){
+  .links{gap:13px;font-size:12px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+}
+
 @media(max-width:860px){
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
   .links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--header-bg);padding:20px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--header-border)}
@@ -737,12 +819,12 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
     display:flex;
     align-items:center;
     justify-content:space-between;
-    gap:6px;
+    gap:4px;
     position:fixed;
     left:50%;
     bottom:calc(12px + env(safe-area-inset-bottom,0px));
     transform:translateX(-50%);
-    width:min(420px,calc(100% - 24px));
+    width:min(460px,calc(100% - 20px));
     padding:6px;
     border-radius:999px;
     background:var(--quickjump-bg);
@@ -755,9 +837,9 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
   .mobile-quickjump a{
     flex:1;
     text-align:center;
-    padding:7px 8px;
+    padding:7px 6px;
     border-radius:999px;
-    font-size:11px;
+    font-size:10.5px;
     font-weight:800;
     color:var(--muted);
     transition:background .2s ease,color .2s ease;
@@ -770,7 +852,7 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
 }
 @media(max-width:540px){
   .wrap{width:min(100% - 30px,1160px)}
-  .grid3{grid-template-columns:1fr}
+  .grid3,.grid4{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr}
   .stat{padding:15px}
   .hero h1{font-size:47px;min-height:3.15em}
@@ -902,7 +984,7 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
 
 <header><div class="wrap nav">
 <a class="brand" href="#home" id="brandTopLink" aria-label="Scroll to top"><img class="logo-img" src="logo.png.jpg" alt="MLSSA USJ Logo"><span><span id="typeBrand">MLS Students' Association</span><small id="typeSub">UNIVERSITY OF SRI JAYEWARDENEPURA</small></span></a>
-<nav class="links" id="navlinks" aria-label="Primary navigation"><a href="#home" class="active">Home</a><a href="#about">About</a><a href="#activities">Activities</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
+<nav class="links" id="navlinks" aria-label="Primary navigation"><a href="#home" class="active">Home</a><a href="#about">About</a><a href="#activities">Activities</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
 <div class="nav-right">
   <select class="theme-select" id="themeSelect" aria-label="Select color theme" onchange="setSiteTheme(this.value)">
     <option value="dark">Dark Neon</option>
@@ -945,6 +1027,130 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
 <article class="card reveal"><div class="icon">🤝</div><h3>Community Outreach</h3><p>Awareness campaigns, volunteering and initiatives that connect laboratory science with public health.</p><a class="text-link" href="#contact">Discover more ↗</a></article>
 <article class="card reveal"><div class="icon">🎓</div><h3>Student Life</h3><p>Student engagement, collaborations, celebrations and opportunities to build lasting connections.</p><a class="text-link" href="#contact">Discover more ↗</a></article>
 </div></div></section>
+
+<!-- Members Section: Council Members & Committee Members (2026 / 2027) -->
+<section class="blue-bg-anim" id="members">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <div class="kicker">Leadership & Representation</div>
+        <h2>Members · 2026 / 2027</h2>
+      </div>
+      <p>Council Members and batch Committee Members leading the MLS Students' Association, University of Sri Jayewardenepura.</p>
+    </div>
+
+    <div class="members-subhead reveal">
+      <h3>Council Members</h3>
+      <span class="members-badge">Executive Council · 2026 / 2027</span>
+    </div>
+    <div class="grid4">
+      <article class="card member-card reveal">
+        <div class="member-role">President</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Vikasitha Chiranjaya"></div>
+        <h4 class="member-name">Vikasitha Chiranjaya</h4>
+        <span class="member-meta">MLSSA · USJ</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">Vice President</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Dinethma Hatharasinghe"></div>
+        <h4 class="member-name">Dinethma Hatharasinghe</h4>
+        <span class="member-meta">MLSSA · USJ</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">Secretary</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Pasindu Malshan"></div>
+        <h4 class="member-name">Pasindu Malshan</h4>
+        <span class="member-meta">MLSSA · USJ</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">Assistant Secretary</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Minoli Nimnadi"></div>
+        <h4 class="member-name">Minoli Nimnadi</h4>
+        <span class="member-meta">MLSSA · USJ</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">Senior Treasurer</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Dr. B. A. Gayashan Chathuranga"></div>
+        <h4 class="member-name">Dr. B. A. Gayashan Chathuranga</h4>
+        <span class="member-meta">MLSSA · USJ</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">Junior Treasurer</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Rashmi Ravindya"></div>
+        <h4 class="member-name">Rashmi Ravindya</h4>
+        <span class="member-meta">MLSSA · USJ</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">Graphic Editor</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Reshan Lakshitha"></div>
+        <h4 class="member-name">Reshan Lakshitha</h4>
+        <span class="member-meta">MLSSA · USJ</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">Content Editor</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Poorna Miyusara"></div>
+        <h4 class="member-name">Poorna Miyusara</h4>
+        <span class="member-meta">MLSSA · USJ</span>
+      </article>
+    </div>
+
+    <div class="members-subhead reveal">
+      <h3>Committee Members</h3>
+      <span class="members-badge">1st – 4th Year · 2026 / 2027</span>
+    </div>
+    <div class="grid4">
+      <article class="card member-card reveal">
+        <div class="member-role">1st Year</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Lakdin Dahanayake"></div>
+        <h4 class="member-name">Lakdin Dahanayake</h4>
+        <span class="member-meta">Committee Member</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">1st Year</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Hansi Agalakada"></div>
+        <h4 class="member-name">Hansi Agalakada</h4>
+        <span class="member-meta">Committee Member</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">2nd Year</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Dinuka Dewinda"></div>
+        <h4 class="member-name">Dinuka Dewinda</h4>
+        <span class="member-meta">Committee Member</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">2nd Year</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Fathima Misna"></div>
+        <h4 class="member-name">Fathima Misna</h4>
+        <span class="member-meta">Committee Member</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">3rd Year</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Muheeba Mulafar"></div>
+        <h4 class="member-name">Muheeba Mulafar</h4>
+        <span class="member-meta">Committee Member</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">3rd Year</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Dasini Nethanya"></div>
+        <h4 class="member-name">Dasini Nethanya</h4>
+        <span class="member-meta">Committee Member</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">4th Year</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Minindu Tharinda"></div>
+        <h4 class="member-name">Minindu Tharinda</h4>
+        <span class="member-meta">Committee Member</span>
+      </article>
+      <article class="card member-card reveal">
+        <div class="member-role">4th Year</div>
+        <div class="member-avatar-ring"><img class="member-avatar" src="logo.png.jpg" alt="Erandi Dissanayake"></div>
+        <h4 class="member-name">Erandi Dissanayake</h4>
+        <span class="member-meta">Committee Member</span>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section class="blue-bg-anim" id="magazine"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">Upcoming Publication</div><h2>MLS Digital Magazine</h2></div><p>Our official digital magazine has not been released yet — stay tuned for our upcoming first edition.</p></div><div class="grid3">
 <article class="card issue reveal"><div class="cover"><small>MLS ASSOCIATION · UPCOMING</small><strong>COMING<br>SOON</strong><em>First digital edition in preparation · Not yet released</em></div><div class="issue-info"><div class="tag">Status · Not yet released</div><h3>Official MLS Magazine</h3><p>Not released yet. Our upcoming digital publication will feature student articles and scientific insights.</p><a class="text-link" href="mailto:mlssausjp@gmail.com?subject=MLS%20Magazine%20Contribution%20Enquiry">Enquire about contributing ↗</a></div></article>
 <article class="card reveal"><div class="icon">🧬</div><h3>Research & Science</h3><p>Upcoming scientific articles and topics from laboratory medicine — launching with our first issue.</p><a class="text-link" href="mailto:mlssausjp@gmail.com?subject=MLS%20Magazine%20Scientific%20Article">Coming soon · Share topic ↗</a></article>
@@ -959,11 +1165,11 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
 </main>
 <nav class="mobile-quickjump" aria-label="Quick section jump">
   <a href="#about">About</a>
+  <a href="#members">Members</a>
   <a href="#magazine">Magazine</a>
-  <a href="#events">Events</a>
   <a href="#contact">Contact</a>
 </nav>
-<footer><div class="wrap"><div class="foot"><div><a class="brand" href="#home" style="color:#00f5ff"><img class="logo-img" src="logo.png.jpg" alt="MLSSA USJ Logo"><span>MLS Students' Association<small style="color:#38bdf8">UNIVERSITY OF SRI JAYEWARDENEPURA</small></span></a><p>A student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p></div><div class="foot-links"><a href="#about">About</a><a href="#activities">Activities</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="mailto:mlssausjp@gmail.com">mlssausjp@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="copyright">© <span id="year"></span> MLS Students' Association – USJ. All rights reserved. <span style="float:right">Built for the MLS community.</span></div></div></footer>
+<footer><div class="wrap"><div class="foot"><div><a class="brand" href="#home" style="color:#00f5ff"><img class="logo-img" src="logo.png.jpg" alt="MLSSA USJ Logo"><span>MLS Students' Association<small style="color:#38bdf8">UNIVERSITY OF SRI JAYEWARDENEPURA</small></span></a><p>A student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p></div><div class="foot-links"><a href="#about">About</a><a href="#activities">Activities</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="mailto:mlssausjp@gmail.com">mlssausjp@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="copyright">© <span id="year"></span> MLS Students' Association – USJ. All rights reserved. <span style="float:right">Built for the MLS community.</span></div></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 
@@ -999,7 +1205,7 @@ try{
   if(savedTheme) setSiteTheme(savedTheme);
 }catch(_){}
 
-// Navigation Menu & Keyboard Shortcuts (H = Home, 1-6 = Sections, Escape = Close Menu)
+// Navigation Menu & Keyboard Shortcuts (H = Home, 1-7 = Sections, Escape = Close Menu)
 const navLinksEl=document.getElementById('navlinks');
 const menuBtnEl=document.getElementById('menuBtn');
 function toggleNavMenu(forceState){
@@ -1009,7 +1215,7 @@ function toggleNavMenu(forceState){
 }
 document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>toggleNavMenu(false)));
 
-const sectionIds=['home','about','activities','magazine','events','contact'];
+const sectionIds=['home','about','activities','members','magazine','events','contact'];
 document.addEventListener('keydown',(e)=>{
   const tag=e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
   if(tag==='input' || tag==='textarea' || tag==='select' || e.metaKey || e.ctrlKey || e.altKey) return;
