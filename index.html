@@ -270,8 +270,10 @@ header{
   border-bottom:1px solid var(--header-border);
   box-shadow:0 8px 28px rgba(0,0,0,.35);
 }
-.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--accent-text);text-shadow:var(--accent-glow);letter-spacing:-.03em}
+.nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:800;color:var(--accent-text);text-shadow:var(--accent-glow);letter-spacing:-.03em;min-width:0}
+.brand > span{min-width:0}
+.brand > span > span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .logo-img{
   width:46px;
   height:46px;
@@ -287,7 +289,7 @@ header{
   transform:scale(1.06) rotate(-3deg);
   box-shadow:0 0 0 4px rgba(0,245,255,.22),0 10px 24px rgba(0,245,255,.5);
 }
-.brand small{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-top:3px;min-height:13px}
+.brand small{display:block;font-size:10px;letter-spacing:.12em;color:var(--muted);font-weight:700;margin-top:3px;min-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .links{display:flex;align-items:center;gap:18px;font-size:13px;font-weight:700;color:var(--muted)}
 .links a{position:relative;padding:6px 0;transition:color .25s ease;white-space:nowrap}
 .links a:after{
@@ -304,7 +306,7 @@ header{
 .links a:hover,.links a.active{color:var(--accent-text);text-shadow:var(--accent-glow)}
 .links a:hover:after,.links a.active:after{width:100%}
 
-.nav-right{display:flex;align-items:center;gap:10px}
+.nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
 
 /* Theme Selector Control */
 .theme-select{
@@ -312,7 +314,7 @@ header{
   color:var(--accent-text);
   border:1px solid var(--line);
   border-radius:999px;
-  padding:8px 13px;
+  padding:8px 12px;
   font-size:12px;
   font-weight:800;
   cursor:pointer;
@@ -330,7 +332,7 @@ header{
   font-weight:800;
   font-size:13px;
   border-radius:999px;
-  padding:12px 18px;
+  padding:12px 20px;
   display:inline-flex;
   align-items:center;
   justify-content:center;
@@ -352,8 +354,8 @@ header{
   background:rgba(2,132,199,.16);
   border-radius:12px;
   border:1px solid var(--line);
-  font-size:24px;
-  padding:4px 10px;
+  font-size:22px;
+  padding:5px 10px;
   color:var(--accent-text);
   cursor:pointer;
   transition:transform .2s ease,background .2s ease;
@@ -601,25 +603,27 @@ section{padding:88px 0;position:relative;z-index:2}
 }
 .text-link:hover{color:var(--accent-text);transform:translateX(4px)}
 
-/* Compact Members Trigger Box on Page */
+/* Clean Members Entry Box with Bottom Action */
 .members-entry-box{
   background:var(--card-bg);
   backdrop-filter:blur(14px);
   border:1px solid var(--card-border);
   border-radius:24px;
-  padding:32px;
+  padding:28px;
   display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:24px;
-  flex-wrap:wrap;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:20px;
   box-shadow:0 16px 38px rgba(2,132,199,.16);
+}
+.members-entry-top{
+  width:100%;
 }
 .members-entry-meta{
   display:flex;
   gap:10px;
   flex-wrap:wrap;
-  margin-top:12px;
+  margin-top:14px;
 }
 .members-chip{
   font-size:11px;
@@ -627,8 +631,19 @@ section{padding:88px 0;position:relative;z-index:2}
   color:var(--accent-text);
   background:rgba(0,245,255,.09);
   border:1px solid var(--card-border);
-  padding:6px 12px;
+  padding:6px 13px;
   border-radius:999px;
+  white-space:nowrap;
+}
+.members-entry-footer{
+  width:100%;
+  padding-top:18px;
+  border-top:1px solid var(--line);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
 }
 
 /* Members Modal Overlay & Drawer */
@@ -659,7 +674,7 @@ section{padding:88px 0;position:relative;z-index:2}
   overflow:hidden;
 }
 .members-modal-head{
-  padding:22px 26px;
+  padding:20px 24px;
   border-bottom:1px solid var(--line);
   display:flex;
   align-items:center;
@@ -668,7 +683,7 @@ section{padding:88px 0;position:relative;z-index:2}
 }
 .members-modal-head h3{
   margin:0;
-  font-size:20px;
+  font-size:19px;
   color:var(--accent-text);
   text-shadow:var(--accent-glow);
 }
@@ -701,7 +716,7 @@ section{padding:88px 0;position:relative;z-index:2}
 .members-tabs{
   display:flex;
   gap:10px;
-  padding:14px 26px;
+  padding:14px 24px;
   border-bottom:1px solid var(--line);
   flex-wrap:wrap;
 }
@@ -722,7 +737,7 @@ section{padding:88px 0;position:relative;z-index:2}
   border-color:rgba(125,211,252,.65);
 }
 .members-modal-body{
-  padding:22px 26px 28px;
+  padding:20px 24px 26px;
   overflow-y:auto;
 }
 .members-list-grid{
@@ -734,26 +749,37 @@ section{padding:88px 0;position:relative;z-index:2}
   background:var(--card-bg);
   border:1px solid var(--card-border);
   border-radius:16px;
-  padding:14px 16px;
+  padding:12px 14px;
   display:flex;
   align-items:center;
-  justify-content:space-between;
   gap:12px;
 }
+.member-item-photo{
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:center top;
+  background:#e0f2fe;
+  border:1.5px solid var(--accent-text);
+  flex-shrink:0;
+}
+.member-item-info{
+  min-width:0;
+}
 .member-item-name{
-  font-size:14px;
+  font-size:13.5px;
   font-weight:800;
   color:var(--ink);
   line-height:1.3;
 }
 .member-item-role{
-  font-size:10.5px;
+  font-size:10px;
   font-weight:900;
   letter-spacing:.08em;
   text-transform:uppercase;
   color:var(--accent-text);
-  text-align:right;
-  flex-shrink:0;
+  margin-top:2px;
 }
 
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
@@ -883,6 +909,11 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
 
 @media(max-width:860px){
   body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
+  .nav{gap:8px}
+  .logo-img{width:40px;height:40px}
+  .brand{gap:9px;font-size:14px}
+  .brand small{font-size:8.5px;letter-spacing:.08em}
+  .theme-select{padding:6px 10px;font-size:11px}
   .links{display:none;position:absolute;top:76px;left:0;right:0;background:var(--header-bg);padding:20px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--header-border)}
   .links.open{display:flex}
   .menu{display:inline-flex}
@@ -943,7 +974,7 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
   .hero h1{font-size:47px;min-height:3.15em}
   .hero-grid{min-height:0}
   .hero-art{min-height:250px}
-  .members-entry-box{padding:24px}
+  .members-entry-box{padding:22px}
   .cta{padding:30px;align-items:flex-start;flex-direction:column}
   section{padding:65px 0}
   .bio-cell.rbc-3,.bio-cell.rbc-4,.bio-cell.wbc-2,.bio-cell.bac-2,.bio-cell.bac-3,.bio-cell.fung-2{display:none}
@@ -1114,7 +1145,7 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
 <article class="card reveal"><div class="icon">🎓</div><h3>Student Life</h3><p>Student engagement, collaborations, celebrations and opportunities to build lasting connections.</p><a class="text-link" href="#contact">Discover more ↗</a></article>
 </div></div></section>
 
-<!-- Compact Members Section: Tap/Click to Open Council & Committee Directory -->
+<!-- Clean Members Section with Bottom Button -->
 <section class="blue-bg-anim" id="members">
   <div class="wrap">
     <div class="section-head reveal">
@@ -1122,20 +1153,23 @@ footer{background:var(--footer-bg);color:#bae6fd;padding:45px 0 25px;border-top:
         <div class="kicker">Leadership & Representation</div>
         <h2>Members · 2026 / 2027</h2>
       </div>
-      <p>Tap to open the full Council and Committee directory for the 2026 / 2027 term.</p>
+      <p>Tap below to view the Council and Committee members in a clean pop-up directory.</p>
     </div>
 
-    <div class="members-entry-box reveal" onclick="openMembersModal('council')" role="button" tabindex="0" aria-label="Open Council and Committee Members directory">
-      <div>
+    <div class="members-entry-box reveal">
+      <div class="members-entry-top">
         <div class="tag">2026 / 2027 Term · Directory</div>
-        <h3 style="margin:6px 0 6px;font-size:21px;color:var(--accent-text);text-shadow:var(--accent-glow)">Council & Committee Members</h3>
-        <p style="margin:0;color:var(--sub-ink);font-size:13px;line-height:1.6;max-width:520px">View the executive council roles and 1st–4th year batch committee representatives inside a clean pop-up view.</p>
-        <div class="members-meta">
+        <h3 style="margin:6px 0 8px;font-size:21px;color:var(--accent-text);text-shadow:var(--accent-glow)">Council & Committee Members</h3>
+        <p style="margin:0;color:var(--sub-ink);font-size:13px;line-height:1.65;max-width:540px">Executive council officers and batch committee representatives for the 2026 / 2027 term.</p>
+        <div class="members-entry-meta">
           <span class="members-chip">8 Council Roles</span>
-          <span class="members-chip">8 Committee Members (1st–4th Yr)</span>
+          <span class="members-chip">8 Committee Members</span>
         </div>
       </div>
-      <button type="button" class="btn" onclick="event.stopPropagation();openMembersModal('council')">Open Members ↗</button>
+      <div class="members-entry-footer">
+        <span style="font-size:12px;color:var(--muted-ink);font-weight:700">Tap to open member list</span>
+        <button type="button" class="btn" onclick="openMembersModal('council')">Open Members ↗</button>
+      </div>
     </div>
   </div>
 </section>
@@ -1188,27 +1222,27 @@ document.addEventListener('visibilitychange', ()=>{
   document.body.classList.toggle('tab-hidden', document.hidden);
 });
 
-// Members Directory Modal Data & Controls
+// Members Directory Modal Data & Controls (Replace `photo` path with each member's cropped image file)
 const councilMembersList=[
-  {name:'Vikasitha Chiranjaya', role:'President'},
-  {name:'Dinethma Hatharasinghe', role:'Vice President'},
-  {name:'Pasindu Malshan', role:'Secretary'},
-  {name:'Minoli Nimnadi', role:'Assistant Secretary'},
-  {name:'Dr. B. A. Gayashan Chathuranga', role:'Senior Treasurer'},
-  {name:'Rashmi Ravindya', role:'Junior Treasurer'},
-  {name:'Reshan Lakshitha', role:'Graphic Editor'},
-  {name:'Poorna Miyusara', role:'Content Editor'}
+  {name:'Vikasitha Chiranjaya', role:'President', photo:'logo.png.jpg'},
+  {name:'Dinethma Hatharasinghe', role:'Vice President', photo:'logo.png.jpg'},
+  {name:'Pasindu Malshan', role:'Secretary', photo:'logo.png.jpg'},
+  {name:'Minoli Nimnadi', role:'Assistant Secretary', photo:'logo.png.jpg'},
+  {name:'Dr. B. A. Gayashan Chathuranga', role:'Senior Treasurer', photo:'logo.png.jpg'},
+  {name:'Rashmi Ravindya', role:'Junior Treasurer', photo:'logo.png.jpg'},
+  {name:'Reshan Lakshitha', role:'Graphic Editor', photo:'logo.png.jpg'},
+  {name:'Poorna Miyusara', role:'Content Editor', photo:'logo.png.jpg'}
 ];
 
 const committeeMembersList=[
-  {name:'Lakdin Dahanayake', role:'1st Year'},
-  {name:'Hansi Agalakada', role:'1st Year'},
-  {name:'Dinuka Dewinda', role:'2nd Year'},
-  {name:'Fathima Misna', role:'2nd Year'},
-  {name:'Muheeba Mulafar', role:'3rd Year'},
-  {name:'Dasini Nethanya', role:'3rd Year'},
-  {name:'Minindu Tharinda', role:'4th Year'},
-  {name:'Erandi Dissanayake', role:'4th Year'}
+  {name:'Lakdin Dahanayake', role:'1st Year', photo:'logo.png.jpg'},
+  {name:'Hansi Agalakada', role:'1st Year', photo:'logo.png.jpg'},
+  {name:'Dinuka Dewinda', role:'2nd Year', photo:'logo.png.jpg'},
+  {name:'Fathima Misna', role:'2nd Year', photo:'logo.png.jpg'},
+  {name:'Muheeba Mulafar', role:'3rd Year', photo:'logo.png.jpg'},
+  {name:'Dasini Nethanya', role:'3rd Year', photo:'logo.png.jpg'},
+  {name:'Minindu Tharinda', role:'4th Year', photo:'logo.png.jpg'},
+  {name:'Erandi Dissanayake', role:'4th Year', photo:'logo.png.jpg'}
 ];
 
 const membersModalEl=document.getElementById('membersModal');
@@ -1221,8 +1255,11 @@ function renderMembersGroup(list){
   if(!membersModalBodyEl) return;
   const html=list.map(item=>`
     <div class="member-item-card">
-      <div class="member-item-name">${item.name}</div>
-      <div class="member-item-role">${item.role}</div>
+      <img class="member-item-photo" src="${item.photo}" alt="${item.name}">
+      <div class="member-item-info">
+        <div class="member-item-name">${item.name}</div>
+        <div class="member-item-role">${item.role}</div>
+      </div>
     </div>
   `).join('');
   membersModalBodyEl.innerHTML=`<div class="members-list-grid">${html}</div>`;
@@ -1259,13 +1296,6 @@ function closeMembersModal(){
     lastFocusedBeforeModal.focus();
   }
 }
-
-document.querySelector('.members-entry-box')?.addEventListener('keydown',(e)=>{
-  if(e.key==='Enter' || e.key===' '){
-    e.preventDefault();
-    openMembersModal('council');
-  }
-});
 
 // Brand quick scroll top
 const brandTopLinkEl=document.getElementById('brandTopLink');
