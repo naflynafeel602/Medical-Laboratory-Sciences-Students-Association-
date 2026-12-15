@@ -774,8 +774,8 @@ section{padding:86px 0;position:relative;z-index:2}
   gap:12px;
 }
 .member-item-photo{
-  width:50px;
-  height:50px;
+  width:52px;
+  height:52px;
   border-radius:50%;
   object-fit:cover;
   object-position:50% 18%;
@@ -1245,28 +1245,27 @@ document.addEventListener('visibilitychange', ()=>{
   document.body.classList.toggle('tab-hidden', document.hidden);
 });
 
-// Members Directory Modal Data & Controls
-// Replace each 'photo' value below with your uploaded white-background portrait file name in the repo root (e.g., 'vikasitha.jpg')
+// Members Directory Modal Data & Controls (matched to exact filenames in your GitHub repo)
 const councilMembersList=[
-  {name:'Vikasitha Chiranjaya', role:'President', photo:'logo.png.jpg'},
-  {name:'Dinethma Hatharasinghe', role:'Vice President', photo:'logo.png.jpg'},
+  {name:'Vikasitha Chiranjaya', role:'President', photo:'Vikasitha .JPEG'},
+  {name:'Dinethma Hatharasinghe', role:'Vice President', photo:'Dinethma .PNG'},
   {name:'Pasindu Malshan', role:'Secretary', photo:'logo.png.jpg'},
-  {name:'Minoli Nimnadi', role:'Assistant Secretary', photo:'logo.png.jpg'},
+  {name:'Minoli Nimnadi', role:'Assistant Secretary', photo:'R.M.Nimnadi.JPEG'},
   {name:'Dr. B. A. Gayashan Chathuranga', role:'Senior Treasurer', photo:'logo.png.jpg'},
-  {name:'Rashmi Ravindya', role:'Junior Treasurer', photo:'logo.png.jpg'},
+  {name:'Rashmi Ravindya', role:'Junior Treasurer', photo:'Rashmi.JPEG'},
   {name:'Reshan Lakshitha', role:'Graphic Editor', photo:'logo.png.jpg'},
   {name:'Poorna Miyusara', role:'Content Editor', photo:'logo.png.jpg'}
 ];
 
 const committeeMembersList=[
-  {name:'Lakdin Dahanayake', role:'1st Year', photo:'logo.png.jpg'},
-  {name:'Hansi Agalakada', role:'1st Year', photo:'logo.png.jpg'},
-  {name:'Dinuka Dewinda', role:'2nd Year', photo:'logo.png.jpg'},
-  {name:'Fathima Misna', role:'2nd Year', photo:'logo.png.jpg'},
-  {name:'Muheeba Mulafar', role:'3rd Year', photo:'logo.png.jpg'},
-  {name:'Dasini Nethanya', role:'3rd Year', photo:'logo.png.jpg'},
-  {name:'Minindu Tharinda', role:'4th Year', photo:'logo.png.jpg'},
-  {name:'Erandi Dissanayake', role:'4th Year', photo:'logo.png.jpg'}
+  {name:'Lakdin Dahanayake', role:'1st Year', photo:'Lakdin.JPEG'},
+  {name:'Hansi Agalakada', role:'1st Year', photo:'Hansi.JPEG'},
+  {name:'Dinuka Dewinda', role:'2nd Year', photo:'Dinuka .JPEG'},
+  {name:'Fathima Misna', role:'2nd Year', photo:'Misna.PNG'},
+  {name:'Muheeba Mulafar', role:'3rd Year', photo:'Muheeba .JPEG'},
+  {name:'Dasini Nethanya', role:'3rd Year', photo:'Dasini.PNG'},
+  {name:'Minindu Tharinda', role:'4th Year', photo:'Minindu Tharinda.JPEG'},
+  {name:'Erandi Dissanayake', role:'4th Year', photo:'Erandi .JPEG'}
 ];
 
 // Update names/roles/photos here when your Editorial Team list is finalized
@@ -1286,7 +1285,7 @@ function renderMembersGroup(list, isEditorial=false){
   if(!membersModalBodyEl) return;
   const html=list.map(item=>`
     <div class="member-item-card">
-      <img class="member-item-photo" src="${item.photo}" alt="${item.name}" loading="lazy">
+      <img class="member-item-photo" src="${encodeURI(item.photo)}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='logo.png.jpg';">
       <div class="member-item-info">
         <div class="member-item-name">${item.name}</div>
         <div class="member-item-role">${item.role}</div>
