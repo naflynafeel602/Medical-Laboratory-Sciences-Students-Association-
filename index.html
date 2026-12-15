@@ -774,13 +774,14 @@ section{padding:86px 0;position:relative;z-index:2}
   gap:12px;
 }
 .member-item-photo{
-  width:46px;
-  height:46px;
+  width:50px;
+  height:50px;
   border-radius:50%;
   object-fit:cover;
-  object-position:center top;
-  background:#e8f1f8;
-  border:1.5px solid var(--line);
+  object-position:50% 18%;
+  background:#ffffff;
+  border:1.5px solid var(--card-border);
+  box-shadow:0 4px 10px rgba(4,12,24,.18);
   flex-shrink:0;
 }
 .member-item-info{
@@ -1245,6 +1246,7 @@ document.addEventListener('visibilitychange', ()=>{
 });
 
 // Members Directory Modal Data & Controls
+// Replace each 'photo' value below with your uploaded white-background portrait file name in the repo root (e.g., 'vikasitha.jpg')
 const councilMembersList=[
   {name:'Vikasitha Chiranjaya', role:'President', photo:'logo.png.jpg'},
   {name:'Dinethma Hatharasinghe', role:'Vice President', photo:'logo.png.jpg'},
@@ -1267,7 +1269,7 @@ const committeeMembersList=[
   {name:'Erandi Dissanayake', role:'4th Year', photo:'logo.png.jpg'}
 ];
 
-// Update names/roles here when your Editorial Team list is finalized
+// Update names/roles/photos here when your Editorial Team list is finalized
 const editorialTeamList=[
   {name:'Editorial Team Member 1', role:'Editorial Board', photo:'logo.png.jpg'},
   {name:'Editorial Team Member 2', role:'Editorial Board', photo:'logo.png.jpg'}
@@ -1284,7 +1286,7 @@ function renderMembersGroup(list, isEditorial=false){
   if(!membersModalBodyEl) return;
   const html=list.map(item=>`
     <div class="member-item-card">
-      <img class="member-item-photo" src="${item.photo}" alt="${item.name}">
+      <img class="member-item-photo" src="${item.photo}" alt="${item.name}" loading="lazy">
       <div class="member-item-info">
         <div class="member-item-name">${item.name}</div>
         <div class="member-item-role">${item.role}</div>
