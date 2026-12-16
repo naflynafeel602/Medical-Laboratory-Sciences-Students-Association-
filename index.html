@@ -93,7 +93,9 @@ body.tab-hidden .spark-dot,
 body.tab-hidden .hero:after,
 body.tab-hidden .blue-bg-anim::before,
 body.tab-hidden .blue-bg-anim::after,
-body.tab-hidden .about-panel::before{
+body.tab-hidden .about-panel::before,
+body.tab-hidden .spotlight-ring,
+body.tab-hidden .spotlight-mini-orb{
   animation-play-state:paused !important;
 }
 body.modal-open{overflow:hidden}
@@ -765,20 +767,36 @@ section{padding:86px 0;position:relative;z-index:2}
   gap:12px;
 }
 .member-item-card{
+  width:100%;
+  text-align:left;
   background:var(--card-bg);
   border:1px solid var(--card-border);
   border-radius:16px;
   padding:12px 14px;
   display:flex;
   align-items:center;
+  justify-content:space-between;
   gap:12px;
+  cursor:pointer;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.member-item-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--accent-text);
+  background:var(--card-hover-bg);
+}
+.member-card-left{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  min-width:0;
 }
 .member-item-photo{
   width:52px;
   height:52px;
   border-radius:50%;
   object-fit:cover;
-  object-position:50% 18%;
+  object-position:50% 15%;
   background:#ffffff;
   border:1.5px solid var(--card-border);
   box-shadow:0 4px 10px rgba(4,12,24,.18);
@@ -801,6 +819,12 @@ section{padding:86px 0;position:relative;z-index:2}
   color:var(--accent-text);
   margin-top:2px;
 }
+.member-view-hint{
+  font-size:11px;
+  font-weight:800;
+  color:var(--muted);
+  flex-shrink:0;
+}
 .editorial-note{
   margin-top:16px;
   padding:14px 16px;
@@ -810,6 +834,147 @@ section{padding:86px 0;position:relative;z-index:2}
   font-size:12px;
   color:var(--muted-ink);
   line-height:1.6;
+}
+
+/* Member Spotlight View with Subtle Background Animation */
+.member-spotlight-box{
+  position:relative;
+  overflow:hidden;
+  border-radius:22px;
+  border:1px solid var(--card-border);
+  background:linear-gradient(150deg,rgba(12,28,50,.92),rgba(8,18,34,.96));
+  padding:28px 22px 26px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+}
+html[data-theme="light"] .member-spotlight-box{
+  background:linear-gradient(150deg,rgba(235,244,251,.96),rgba(217,232,245,.98));
+}
+.spotlight-anim-bg{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:0;
+}
+.spotlight-ring{
+  position:absolute;
+  width:240px;
+  height:240px;
+  border-radius:50%;
+  border:1px solid rgba(124,196,230,.20);
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-58%);
+  animation:spotlightPulse 5.5s ease-in-out infinite;
+}
+.spotlight-ring.ring-2{
+  width:295px;
+  height:295px;
+  border-style:dashed;
+  border-color:rgba(124,196,230,.14);
+  animation:spotlightSpin 18s linear infinite;
+}
+.spotlight-mini-orb{
+  position:absolute;
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(124,196,230,.45),rgba(29,111,165,.14));
+  border:1px solid rgba(124,196,230,.28);
+}
+.spotlight-mini-orb.o1{width:34px;height:34px;top:14%;left:14%;animation:miniFloatA 6s ease-in-out infinite}
+.spotlight-mini-orb.o2{width:24px;height:24px;top:20%;right:16%;animation:miniFloatB 5.2s ease-in-out infinite}
+.spotlight-mini-orb.o3{width:28px;height:28px;bottom:18%;left:18%;animation:miniFloatB 6.8s ease-in-out infinite}
+.spotlight-mini-orb.o4{width:20px;height:20px;bottom:22%;right:15%;animation:miniFloatA 5.8s ease-in-out infinite}
+
+@keyframes spotlightPulse{
+  0%,100%{transform:translate(-50%,-58%) scale(0.96);opacity:.65}
+  50%{transform:translate(-50%,-58%) scale(1.05);opacity:1}
+}
+@keyframes spotlightSpin{
+  from{transform:translate(-50%,-58%) rotate(0deg)}
+  to{transform:translate(-50%,-58%) rotate(360deg)}
+}
+@keyframes miniFloatA{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(8px,-10px)}
+}
+@keyframes miniFloatB{
+  0%,100%{transform:translate(0,0)}
+  50%{transform:translate(-9px,8px)}
+}
+
+.member-spotlight-content{
+  position:relative;
+  z-index:1;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+.member-spotlight-toprow{
+  width:100%;
+  display:flex;
+  justify-content:flex-start;
+  margin-bottom:14px;
+}
+.spotlight-back-btn{
+  padding:7px 14px;
+  border-radius:999px;
+  border:1px solid var(--line);
+  background:var(--card-bg);
+  color:var(--accent-text);
+  font-size:12px;
+  font-weight:800;
+  cursor:pointer;
+  transition:transform .2s ease,border-color .2s ease;
+}
+.spotlight-back-btn:hover{
+  transform:translateX(-2px);
+  border-color:var(--accent-text);
+}
+.member-spotlight-photo-wrap{
+  width:176px;
+  height:176px;
+  border-radius:50%;
+  padding:5px;
+  background:linear-gradient(135deg,rgba(124,196,230,.55),rgba(29,111,165,.25));
+  box-shadow:0 14px 32px rgba(4,12,24,.45);
+}
+.member-spotlight-photo{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+  object-position:50% 15%;
+  background:#ffffff;
+  display:block;
+}
+.member-spotlight-name{
+  margin:18px 0 6px;
+  font-size:22px;
+  font-weight:900;
+  color:var(--ink);
+  letter-spacing:-.02em;
+}
+.member-spotlight-role{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:rgba(124,196,230,.12);
+  border:1px solid var(--card-border);
+  font-size:11px;
+  font-weight:800;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--accent-text);
+}
+.member-spotlight-sub{
+  margin:12px 0 0;
+  font-size:12px;
+  color:var(--muted-ink);
+  font-weight:700;
 }
 
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
@@ -1219,7 +1384,7 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
       </div>
       <button type="button" class="modal-close-btn" id="closeMembersBtn" aria-label="Close members directory" onclick="closeMembersModal()">✕</button>
     </div>
-    <div class="members-tabs" role="tablist">
+    <div class="members-tabs" role="tablist" id="membersTabsBar">
       <button type="button" class="members-tab-btn active" id="tabCouncil" role="tab" aria-selected="true" onclick="switchMembersTab('council')">Council Members (8)</button>
       <button type="button" class="members-tab-btn" id="tabCommittee" role="tab" aria-selected="false" onclick="switchMembersTab('committee')">Committee Members (8)</button>
       <button type="button" class="members-tab-btn" id="tabEditorial" role="tab" aria-selected="false" onclick="switchMembersTab('editorial')">Editorial Team</button>
@@ -1276,21 +1441,36 @@ const editorialTeamList=[
 
 const membersModalEl=document.getElementById('membersModal');
 const membersModalBodyEl=document.getElementById('membersModalBody');
+const membersTabsBarEl=document.getElementById('membersTabsBar');
 const tabCouncilEl=document.getElementById('tabCouncil');
 const tabCommitteeEl=document.getElementById('tabCommittee');
 const tabEditorialEl=document.getElementById('tabEditorial');
 let lastFocusedBeforeModal=null;
+let currentMembersTab='council';
+let activeSpotlightMember=null;
 
-function renderMembersGroup(list, isEditorial=false){
+function getGroupByTab(tabName){
+  if(tabName==='editorial') return {list: editorialTeamList, isEditorial: true};
+  if(tabName==='committee') return {list: committeeMembersList, isEditorial: false};
+  return {list: councilMembersList, isEditorial: false};
+}
+
+function renderMembersGroup(list, isEditorial=false, tabName='council'){
   if(!membersModalBodyEl) return;
-  const html=list.map(item=>`
-    <div class="member-item-card">
-      <img class="member-item-photo" src="${encodeURI(item.photo)}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='logo.png.jpg';">
-      <div class="member-item-info">
-        <div class="member-item-name">${item.name}</div>
-        <div class="member-item-role">${item.role}</div>
-      </div>
-    </div>
+  if(membersTabsBarEl) membersTabsBarEl.style.display='flex';
+  activeSpotlightMember=null;
+
+  const html=list.map((item, idx)=>`
+    <button type="button" class="member-item-card" onclick="openMemberSpotlight('${tabName}', ${idx})">
+      <span class="member-card-left">
+        <img class="member-item-photo" src="${encodeURI(item.photo)}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='logo.png.jpg';">
+        <span class="member-item-info">
+          <span class="member-item-name" style="display:block">${item.name}</span>
+          <span class="member-item-role" style="display:block">${item.role}</span>
+        </span>
+      </span>
+      <span class="member-view-hint">View ↗</span>
+    </button>
   `).join('');
   const noteHtml = isEditorial
     ? `<div class="editorial-note">Editorial Team slot added — share the team members' names and roles anytime to fill these cards.</div>`
@@ -1298,7 +1478,43 @@ function renderMembersGroup(list, isEditorial=false){
   membersModalBodyEl.innerHTML=`<div class="members-list-grid">${html}</div>${noteHtml}`;
 }
 
+function openMemberSpotlight(tabName, index){
+  const {list} = getGroupByTab(tabName);
+  const member = list[index];
+  if(!member || !membersModalBodyEl) return;
+
+  activeSpotlightMember = {tabName, index};
+  if(membersTabsBarEl) membersTabsBarEl.style.display='none';
+
+  membersModalBodyEl.innerHTML=`
+    <div class="member-spotlight-box">
+      <div class="spotlight-anim-bg" aria-hidden="true">
+        <div class="spotlight-ring"></div>
+        <div class="spotlight-ring ring-2"></div>
+        <div class="spotlight-mini-orb o1"></div>
+        <div class="spotlight-mini-orb o2"></div>
+        <div class="spotlight-mini-orb o3"></div>
+        <div class="spotlight-mini-orb o4"></div>
+      </div>
+      <div class="member-spotlight-content">
+        <div class="member-spotlight-toprow">
+          <button type="button" class="spotlight-back-btn" id="spotlightBackBtn" onclick="switchMembersTab('${tabName}')">← Back to List</button>
+        </div>
+        <div class="member-spotlight-photo-wrap">
+          <img class="member-spotlight-photo" src="${encodeURI(member.photo)}" alt="${member.name}" onerror="this.onerror=null;this.src='logo.png.jpg';">
+        </div>
+        <h4 class="member-spotlight-name">${member.name}</h4>
+        <div class="member-spotlight-role">${member.role}</div>
+        <p class="member-spotlight-sub">MLSSA · 2026 / 2027 Term · University of Sri Jayewardenepura</p>
+      </div>
+    </div>
+  `;
+  const backBtn=document.getElementById('spotlightBackBtn');
+  if(backBtn) backBtn.focus();
+}
+
 function switchMembersTab(tabName){
+  currentMembersTab=tabName;
   const isCommittee=tabName==='committee';
   const isEditorial=tabName==='editorial';
   const isCouncil=!isCommittee && !isEditorial;
@@ -1316,13 +1532,8 @@ function switchMembersTab(tabName){
     tabEditorialEl.setAttribute('aria-selected',String(isEditorial));
   }
 
-  if(isEditorial){
-    renderMembersGroup(editorialTeamList, true);
-  }else if(isCommittee){
-    renderMembersGroup(committeeMembersList, false);
-  }else{
-    renderMembersGroup(councilMembersList, false);
-  }
+  const {list, isEditorial: flagEd} = getGroupByTab(tabName);
+  renderMembersGroup(list, flagEd, tabName);
 }
 
 function openMembersModal(tabName='council'){
@@ -1339,6 +1550,7 @@ function closeMembersModal(){
   if(!membersModalEl || !membersModalEl.classList.contains('open')) return;
   membersModalEl.classList.remove('open');
   document.body.classList.remove('modal-open');
+  activeSpotlightMember=null;
   if(lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus==='function'){
     lastFocusedBeforeModal.focus();
   }
@@ -1369,7 +1581,7 @@ try{
   if(savedTheme) setSiteTheme(savedTheme);
 }catch(_){}
 
-// Navigation Menu & Keyboard Shortcuts (H = Home, 1-7 = Sections, Escape = Close Menu/Modal)
+// Navigation Menu & Keyboard Shortcuts (H = Home, 1-7 = Sections, Escape = Close Menu/Modal or Return from Spotlight)
 const navLinksEl=document.getElementById('navlinks');
 const menuBtnEl=document.getElementById('menuBtn');
 function toggleNavMenu(forceState){
@@ -1383,7 +1595,11 @@ const sectionIds=['home','about','activities','members','magazine','events','con
 document.addEventListener('keydown',(e)=>{
   if(e.key==='Escape'){
     if(membersModalEl && membersModalEl.classList.contains('open')){
-      closeMembersModal();
+      if(activeSpotlightMember){
+        switchMembersTab(activeSpotlightMember.tabName);
+      }else{
+        closeMembersModal();
+      }
       return;
     }
     toggleNavMenu(false);
