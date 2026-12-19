@@ -801,6 +801,8 @@ section{padding:86px 0;position:relative;z-index:2}
   border:1.5px solid var(--card-border);
   box-shadow:0 4px 10px rgba(4,12,24,.18);
   flex-shrink:0;
+  -webkit-touch-callout:none;
+  user-select:none;
 }
 .member-item-info{
   min-width:0;
@@ -950,6 +952,8 @@ html[data-theme="light"] .member-spotlight-box{
   object-position:50% 15%;
   background:#ffffff;
   display:block;
+  -webkit-touch-callout:none;
+  user-select:none;
 }
 .member-spotlight-name{
   margin:18px 0 6px;
@@ -1081,6 +1085,45 @@ html[data-theme="light"] .member-spotlight-box{
 .cta h2{font-size:clamp(25px,4vw,38px);margin:0 0 8px;letter-spacing:-.04em;color:#8cc6e3}
 .cta p{color:#b7cee0;margin:0;font-size:14px;line-height:1.6}
 .social-row{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Floating Back-to-Top Arrow */
+.scroll-top-fab{
+  position:fixed;
+  right:18px;
+  bottom:calc(78px + env(safe-area-inset-bottom,0px));
+  width:44px;
+  height:44px;
+  border-radius:50%;
+  border:1px solid var(--card-border);
+  background:var(--float-bg);
+  color:var(--accent-text);
+  font-size:19px;
+  font-weight:900;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+  z-index:36;
+  box-shadow:0 10px 24px rgba(4,10,20,.34);
+  opacity:0;
+  transform:translateY(14px) scale(.92);
+  pointer-events:none;
+  transition:opacity .25s ease,transform .25s ease,border-color .2s ease;
+}
+.scroll-top-fab.show{
+  opacity:1;
+  transform:translateY(0) scale(1);
+  pointer-events:auto;
+}
+.scroll-top-fab:hover{
+  border-color:var(--accent-text);
+  transform:translateY(-2px);
+}
+@media(min-width:981px){
+  .scroll-top-fab{
+    right:26px;
+    bottom:26px;
+  }
+}
 
 /* Mobile Quick-Jump Pill Bar */
 .mobile-quickjump{
@@ -1392,6 +1435,8 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
     <div class="members-modal-body" id="membersModalBody"></div>
   </div>
 </div>
+
+<button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Scroll back to top" title="Back to top">↑</button>
 
 <nav class="mobile-quickjump" aria-label="Quick section jump">
   <a href="#about">About</a>
@@ -1743,13 +1788,20 @@ window.addEventListener('DOMContentLoaded', ()=>{
   if(titleEl) titleEl.addEventListener('click', runIntroTypewriter);
 });
 
-// Scroll progress bar + cells/microbes slow scroll & pointer depth
+// Scroll progress bar + Back-to-Top FAB + cells/microbes slow scroll & pointer depth
 const progressBar=document.getElementById('scrollProgress');
+const scrollTopFabEl=document.getElementById('scrollTopFab');
 const bioScrollTrack=document.getElementById('bioScrollTrack');
 const rbcEls=document.querySelectorAll('.rbc-1,.rbc-2,.rbc-3,.rbc-4');
 const bacFungEls=document.querySelectorAll('.bac-1,.bac-2,.bac-3,.fung-1,.fung-2');
 const revealEls=document.querySelectorAll('.reveal');
 let pointerOffsetX=0, pointerOffsetY=0;
+
+if(scrollTopFabEl){
+  scrollTopFabEl.addEventListener('click', ()=>{
+    window.scrollTo({top:0,behavior:prefersReducedMotion?'auto':'smooth'});
+  });
+}
 
 function applyBioTransform(){
   if(!bioScrollTrack || prefersReducedMotion || document.hidden) return;
@@ -1764,6 +1816,10 @@ function updateScrollBar(){
   const docHeight=document.documentElement.scrollHeight-window.innerHeight;
   const percent=docHeight>0?(scrollTop/docHeight)*100:0;
   progressBar.style.width=percent+'%';
+
+  if(scrollTopFabEl){
+    scrollTopFabEl.classList.toggle('show', scrollTop > 360);
+  }
 
   updateActiveNavLink();
 
@@ -1835,6 +1891,13 @@ document.addEventListener('click',(e)=>{
     void targetBox.offsetWidth;
     targetBox.classList.add('clicked-pop');
     setTimeout(()=>targetBox.classList.remove('clicked-pop'),500);
+  }
+});
+
+// Discourage casual right-click / long-press saving on member portraits (does not block OS screenshots)
+document.addEventListener('contextmenu',(e)=>{
+  if(e.target.closest('.member-item-photo, .member-spotlight-photo')){
+    e.preventDefault();
   }
 });
 </script>
