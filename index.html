@@ -650,12 +650,23 @@ section{padding:86px 0;position:relative;z-index:2}
 .members-chip{
   font-size:11px;
   font-weight:800;
+  font-family:inherit;
   color:var(--accent-text);
   background:rgba(124,196,230,.08);
   border:1px solid var(--card-border);
-  padding:6px 13px;
+  padding:7px 14px;
   border-radius:999px;
   white-space:nowrap;
+  cursor:pointer;
+  transition:transform .18s ease,border-color .2s ease,background .2s ease;
+}
+.members-chip:hover{
+  transform:translateY(-1px);
+  border-color:var(--accent-text);
+  background:rgba(124,196,230,.16);
+}
+.members-chip:active{
+  transform:scale(.96);
 }
 .members-entry-footer{
   width:100%;
@@ -838,7 +849,7 @@ section{padding:86px 0;position:relative;z-index:2}
   line-height:1.6;
 }
 
-/* Member Spotlight View with Subtle Background Animation */
+/* Member Spotlight View with Subtle Background Animation (Tap anywhere to return to list) */
 .member-spotlight-box{
   position:relative;
   overflow:hidden;
@@ -850,6 +861,7 @@ section{padding:86px 0;position:relative;z-index:2}
   flex-direction:column;
   align-items:center;
   text-align:center;
+  cursor:pointer;
 }
 html[data-theme="light"] .member-spotlight-box{
   background:linear-gradient(150deg,rgba(235,244,251,.96),rgba(217,232,245,.98));
@@ -1401,7 +1413,7 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
 <article class="card reveal"><div class="icon">🎓</div><h3>Student Life</h3><p>Student engagement, collaborations, celebrations and opportunities to build lasting connections.</p><a class="text-link" href="#contact">Discover more ↗</a></article>
 </div></div></section>
 
-<!-- Clean Members Section with Bottom Button -->
+<!-- Clean Members Section with Clickable Chips & Bottom Button -->
 <section class="blue-bg-anim" id="members">
   <div class="wrap">
     <div class="section-head reveal">
@@ -1409,7 +1421,7 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
         <div class="kicker">Leadership & Representation</div>
         <h2>Members · 2026 / 2027</h2>
       </div>
-      <p>Tap below to view Council Members, Committee Members, and the Editorial Team inside a clean pop-up directory.</p>
+      <p>Tap any group chip or Open Members to view Council Members, Committee Members, and the Editorial Team.</p>
     </div>
 
     <div class="members-entry-box reveal">
@@ -1418,9 +1430,9 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
         <h3 style="margin:6px 0 8px;font-size:21px;color:var(--accent-text)">Council, Committee & Editorial Team</h3>
         <p style="margin:0;color:var(--sub-ink);font-size:13px;line-height:1.65;max-width:560px">Executive council officers, batch committee representatives, and the editorial team for the 2026 / 2027 term.</p>
         <div class="members-entry-meta">
-          <span class="members-chip">Council Members (8)</span>
-          <span class="members-chip">Committee Members (8)</span>
-          <span class="members-chip">Editorial Team</span>
+          <button type="button" class="members-chip" onclick="openMembersModal('council')">Council Members (8)</button>
+          <button type="button" class="members-chip" onclick="openMembersModal('committee')">Committee Members (8)</button>
+          <button type="button" class="members-chip" onclick="openMembersModal('editorial')">Editorial Team</button>
         </div>
       </div>
       <div class="members-entry-footer">
@@ -1565,7 +1577,7 @@ function openMemberSpotlight(tabName, index){
   if(membersTabsBarEl) membersTabsBarEl.style.display='none';
 
   membersModalBodyEl.innerHTML=`
-    <div class="member-spotlight-box">
+    <div class="member-spotlight-box" role="button" tabindex="0" aria-label="Tap anywhere to return to members list" onclick="switchMembersTab('${tabName}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchMembersTab('${tabName}');}">
       <div class="spotlight-anim-bg" aria-hidden="true">
         <div class="spotlight-ring"></div>
         <div class="spotlight-ring ring-2"></div>
@@ -1576,14 +1588,14 @@ function openMemberSpotlight(tabName, index){
       </div>
       <div class="member-spotlight-content">
         <div class="member-spotlight-toprow">
-          <button type="button" class="spotlight-back-btn" id="spotlightBackBtn" onclick="switchMembersTab('${tabName}')">← Back to List</button>
+          <button type="button" class="spotlight-back-btn" id="spotlightBackBtn" onclick="event.stopPropagation();switchMembersTab('${tabName}')">← Back to List</button>
         </div>
         <div class="member-spotlight-photo-wrap">
           <img class="member-spotlight-photo" src="${encodeURI(member.photo)}" alt="${member.name}" onerror="this.onerror=null;this.src='logo.png.jpg';">
         </div>
         <h4 class="member-spotlight-name">${member.name}</h4>
         <div class="member-spotlight-role">${member.role}</div>
-        <p class="member-spotlight-sub">MLSSA · 2026 / 2027 Term · University of Sri Jayewardenepura</p>
+        <p class="member-spotlight-sub">Tap anywhere to view other members · 2026 / 2027</p>
       </div>
     </div>
   `;
