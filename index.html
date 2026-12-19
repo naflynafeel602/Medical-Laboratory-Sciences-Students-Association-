@@ -1086,19 +1086,18 @@ html[data-theme="light"] .member-spotlight-box{
 .cta p{color:#b7cee0;margin:0;font-size:14px;line-height:1.6}
 .social-row{display:flex;gap:12px;flex-wrap:wrap}
 
-/* Floating Back-to-Top Arrow */
+/* Floating Back-to-Top Arrow with Circular Scroll Progress Ring */
 .scroll-top-fab{
   position:fixed;
   right:18px;
   bottom:calc(78px + env(safe-area-inset-bottom,0px));
-  width:44px;
-  height:44px;
+  width:48px;
+  height:48px;
+  padding:0;
   border-radius:50%;
-  border:1px solid var(--card-border);
+  border:none;
   background:var(--float-bg);
   color:var(--accent-text);
-  font-size:19px;
-  font-weight:900;
   display:grid;
   place-items:center;
   cursor:pointer;
@@ -1107,7 +1106,7 @@ html[data-theme="light"] .member-spotlight-box{
   opacity:0;
   transform:translateY(14px) scale(.92);
   pointer-events:none;
-  transition:opacity .25s ease,transform .25s ease,border-color .2s ease;
+  transition:opacity .25s ease,transform .25s ease;
 }
 .scroll-top-fab.show{
   opacity:1;
@@ -1115,8 +1114,36 @@ html[data-theme="light"] .member-spotlight-box{
   pointer-events:auto;
 }
 .scroll-top-fab:hover{
-  border-color:var(--accent-text);
   transform:translateY(-2px);
+}
+.scroll-ring-svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  transform:rotate(-90deg);
+  pointer-events:none;
+}
+.scroll-ring-track{
+  fill:none;
+  stroke:var(--card-border);
+  stroke-width:3;
+}
+.scroll-ring-fill{
+  fill:none;
+  stroke:var(--accent-text);
+  stroke-width:3;
+  stroke-linecap:round;
+  stroke-dasharray:125.66;
+  stroke-dashoffset:125.66;
+  transition:stroke-dashoffset .08s linear;
+}
+.scroll-top-arrow{
+  position:relative;
+  z-index:1;
+  font-size:18px;
+  font-weight:900;
+  line-height:1;
 }
 @media(min-width:981px){
   .scroll-top-fab{
@@ -1436,7 +1463,13 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
   </div>
 </div>
 
-<button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Scroll back to top" title="Back to top">↑</button>
+<button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Scroll back to top" title="Back to top">
+  <svg class="scroll-ring-svg" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="scroll-ring-track" cx="24" cy="24" r="20"></circle>
+    <circle class="scroll-ring-fill" id="scrollRingFill" cx="24" cy="24" r="20"></circle>
+  </svg>
+  <span class="scroll-top-arrow">↑</span>
+</button>
 
 <nav class="mobile-quickjump" aria-label="Quick section jump">
   <a href="#about">About</a>
@@ -1788,14 +1821,21 @@ window.addEventListener('DOMContentLoaded', ()=>{
   if(titleEl) titleEl.addEventListener('click', runIntroTypewriter);
 });
 
-// Scroll progress bar + Back-to-Top FAB + cells/microbes slow scroll & pointer depth
+// Scroll progress bar + Back-to-Top FAB ring + cells/microbes slow scroll & pointer depth
 const progressBar=document.getElementById('scrollProgress');
 const scrollTopFabEl=document.getElementById('scrollTopFab');
+const scrollRingFillEl=document.getElementById('scrollRingFill');
+const SCROLL_RING_CIRCUMFERENCE = 2 * Math.PI * 20;
 const bioScrollTrack=document.getElementById('bioScrollTrack');
 const rbcEls=document.querySelectorAll('.rbc-1,.rbc-2,.rbc-3,.rbc-4');
 const bacFungEls=document.querySelectorAll('.bac-1,.bac-2,.bac-3,.fung-1,.fung-2');
 const revealEls=document.querySelectorAll('.reveal');
 let pointerOffsetX=0, pointerOffsetY=0;
+
+if(scrollRingFillEl){
+  scrollRingFillEl.style.strokeDasharray = SCROLL_RING_CIRCUMFERENCE.toFixed(2);
+  scrollRingFillEl.style.strokeDashoffset = SCROLL_RING_CIRCUMFERENCE.toFixed(2);
+}
 
 if(scrollTopFabEl){
   scrollTopFabEl.addEventListener('click', ()=>{
@@ -1819,6 +1859,11 @@ function updateScrollBar(){
 
   if(scrollTopFabEl){
     scrollTopFabEl.classList.toggle('show', scrollTop > 360);
+  }
+  if(scrollRingFillEl){
+    const clamped = Math.max(0, Math.min(1, percent / 100));
+    const offset = SCROLL_RING_CIRCUMFERENCE * (1 - clamped);
+    scrollRingFillEl.style.strokeDashoffset = offset.toFixed(2);
   }
 
   updateActiveNavLink();
