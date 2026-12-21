@@ -4,442 +4,202 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#07111f">
-<meta name="description" content="Medical Laboratory Sciences Students’ Association, University of Sri Jayewardenepura. Connecting students through science, learning and collaboration.">
+<meta name="description" content="Medical Laboratory Sciences Students’ Association, University of Sri Jayewardenepura.">
 <title>Medical Laboratory Sciences Students’ Association, University of Sri Jayewardenepura</title>
-
-<!-- Favicon -->
 <link rel="icon" type="image/jpeg" href="logo.png.jpg">
 <link rel="apple-touch-icon" href="logo.png.jpg">
-
-<!-- Open Graph / Social Share Preview -->
-<meta property="og:type" content="website">
-<meta property="og:title" content="MLSSA · University of Sri Jayewardenepura">
-<meta property="og:description" content="Medical Laboratory Sciences Students’ Association, Faculty of Allied Health Sciences, USJ. Learn · Connect · Contribute.">
-<meta property="og:image" content="banner.png.PNG">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="MLSSA · University of Sri Jayewardenepura">
-<meta name="twitter:description" content="Medical Laboratory Sciences Students’ Association, Faculty of Allied Health Sciences, USJ.">
-<meta name="twitter:image" content="banner.png.PNG">
-
 <style>
 :root{
-  --navy:#07111f;
-  --navy2:#0b192d;
-  --blue:#1d6fa5;
-  --blue-deep:#15527a;
-  --blue-bright:#5aa9d6;
-  --cyan:#67b8de;
-  --ice:#dcebf5;
-  --ink:#e2edf5;
-  --muted:#8ab8d4;
-  --white:#ffffff;
-  --line:rgba(103,184,222,.18);
-  --shadow:0 16px 40px rgba(4,12,24,.38);
-  --bg-grad:radial-gradient(circle at 18% 12%,rgba(56,139,189,.08) 0,transparent 42%),
-             radial-gradient(circle at 82% 28%,rgba(29,111,165,.07) 0,transparent 46%),
-             linear-gradient(165deg,#060e1a 0%,#091526 48%,#0c1b30 82%,#07101d 100%);
-  --header-bg:rgba(7,16,30,.92);
-  --header-border:rgba(103,184,222,.16);
+  --navy:#07111f;--blue:#1d6fa5;--cyan:#67b8de;--ink:#e2edf5;--muted:#8ab8d4;
+  --line:rgba(103,184,222,.18);--shadow:0 16px 40px rgba(4,12,24,.38);
+  --bg-grad:linear-gradient(165deg,#060e1a 0%,#091526 48%,#0c1b30 82%,#07101d 100%);
+  --header-bg:rgba(7,16,30,.92);--header-border:rgba(103,184,222,.16);
   --section-bg:linear-gradient(145deg,rgba(8,18,33,.90) 0%,rgba(12,26,46,.86) 55%,rgba(7,15,28,.93) 100%);
-  --card-bg:rgba(10,22,40,.84);
-  --card-hover-bg:rgba(14,30,54,.94);
-  --card-border:rgba(103,184,222,.20);
-  --stat-bg:rgba(9,20,37,.92);
-  --float-bg:rgba(10,22,40,.92);
-  --grid-line:rgba(103,184,222,.024);
-  --accent-text:#7cc4e6;
-  --accent-glow:none;
-  --sub-ink:#b6cde0;
-  --muted-ink:#89acc7;
-  --footer-bg:#050b14;
-  --quickjump-bg:rgba(9,20,37,.94);
-  --modal-backdrop:rgba(4,10,18,.78);
-  --modal-surface:linear-gradient(155deg,#081426 0%,#0d213c 65%,#071222 100%);
+  --card-bg:rgba(10,22,40,.84);--card-hover-bg:rgba(14,30,54,.94);--card-border:rgba(103,184,222,.20);
+  --stat-bg:rgba(9,20,37,.92);--float-bg:rgba(10,22,40,.92);--accent-text:#7cc4e6;
+  --sub-ink:#b6cde0;--muted-ink:#89acc7;--footer-bg:#050b14;--quickjump-bg:rgba(9,20,37,.94);
+  --modal-backdrop:rgba(4,10,18,.78);--modal-surface:linear-gradient(155deg,#081426 0%,#0d213c 65%,#071222 100%);
 }
-
 html[data-theme="light"]{
-  --navy:#0b223d;
-  --navy2:#133359;
-  --blue:#1d6fa5;
-  --blue-deep:#15527a;
-  --blue-bright:#388ec4;
-  --cyan:#1d6fa5;
-  --ice:#e6f0f7;
-  --ink:#0d233a;
-  --muted:#1d5f8a;
-  --white:#ffffff;
-  --line:rgba(29,111,165,.18);
-  --shadow:0 14px 34px rgba(13,35,58,.10);
+  --ink:#0d233a;--muted:#1d5f8a;--line:rgba(29,111,165,.18);--shadow:0 14px 34px rgba(13,35,58,.10);
   --bg-grad:linear-gradient(160deg,#e8f1f8 0%,#dce9f3 42%,#e4eff7 75%,#d5e5f2 100%);
-  --header-bg:rgba(232,241,248,.94);
-  --header-border:rgba(29,111,165,.18);
+  --header-bg:rgba(232,241,248,.94);--header-border:rgba(29,111,165,.18);
   --section-bg:linear-gradient(145deg,rgba(235,243,249,.86) 0%,rgba(218,232,243,.80) 55%,rgba(227,238,247,.88) 100%);
-  --card-bg:rgba(244,248,252,.90);
-  --card-hover-bg:rgba(235,244,250,.98);
-  --card-border:rgba(29,111,165,.22);
-  --stat-bg:rgba(244,248,252,.95);
-  --float-bg:rgba(244,248,252,.95);
-  --grid-line:rgba(29,111,165,.04);
-  --accent-text:#165e8c;
-  --accent-glow:none;
-  --sub-ink:#324e68;
-  --muted-ink:#486682;
-  --footer-bg:#071526;
-  --quickjump-bg:rgba(244,248,252,.95);
-  --modal-backdrop:rgba(11,34,61,.50);
-  --modal-surface:linear-gradient(155deg,#f2f7fb 0%,#e3eef6 65%,#d8e7f2 100%);
+  --card-bg:rgba(244,248,252,.90);--card-hover-bg:rgba(235,244,250,.98);--card-border:rgba(29,111,165,.22);
+  --stat-bg:rgba(244,248,252,.95);--float-bg:rgba(244,248,252,.95);--accent-text:#165e8c;
+  --sub-ink:#324e68;--muted-ink:#486682;--footer-bg:#071526;--quickjump-bg:rgba(244,248,252,.95);
+  --modal-backdrop:rgba(11,34,61,.50);--modal-surface:linear-gradient(155deg,#f2f7fb 0%,#e3eef6 65%,#d8e7f2 100%);
 }
-
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 section[id],div[id]{scroll-margin-top:98px}
-body{
-  margin:0;
-  min-height:100dvh;
-  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  color:var(--ink);
-  background:var(--bg-grad);
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
-  transition:background .35s ease,color .3s ease;
-}
-body.tab-hidden .bio-cell,
-body.tab-hidden .spark-dot,
-body.tab-hidden .hero:after,
-body.tab-hidden .blue-bg-anim::before,
-body.tab-hidden .blue-bg-anim::after,
-body.tab-hidden .about-panel::before,
-body.tab-hidden .spotlight-ring,
-body.tab-hidden .spotlight-mini-orb{
-  animation-play-state:paused !important;
-}
+body{margin:0;min-height:100dvh;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg-grad);overflow-x:hidden}
 body.modal-open{overflow:hidden}
-::selection{background:rgba(103,184,222,.25);color:#ffffff}
 a{color:inherit;text-decoration:none}
-a:focus-visible,button:focus-visible,select:focus-visible{
-  outline:2px solid var(--accent-text);
-  outline-offset:3px;
-  border-radius:8px;
-}
 .wrap{width:min(1160px,calc(100% - 40px));margin:auto;position:relative;z-index:2}
-
-.lab-grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 35%,rgba(0,0,0,.9) 0%,rgba(0,0,0,.3) 85%,transparent 100%)}
-.bio-float-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.52}
-.bio-scroll-track{position:relative;width:100%;height:100%;will-change:transform;transition:transform .25s ease-out}
-.bio-cell{position:absolute;will-change:transform;filter:drop-shadow(0 0 8px rgba(90,169,214,.18)) drop-shadow(0 8px 14px rgba(4,10,20,.42))}
-.bio-cell.rbc-1{left:5%;top:15%;width:92px;animation:slowRbcA 20s ease-in-out infinite}
-.bio-cell.rbc-2{right:7%;top:25%;width:82px;animation:slowRbcB 23s ease-in-out infinite}
-.bio-cell.rbc-3{left:16%;top:60%;width:98px;animation:slowRbcA 25s ease-in-out infinite}
-.bio-cell.rbc-4{right:20%;top:73%;width:84px;animation:slowRbcB 22s ease-in-out infinite}
-.bio-cell.wbc-1{left:36%;top:16%;width:92px;animation:slowWbcA 24s ease-in-out infinite}
-.bio-cell.wbc-2{right:33%;top:50%;width:88px;animation:slowWbcB 26s ease-in-out infinite}
-.bio-cell.bac-1{left:9%;top:37%;width:126px;animation:slowBacA 18s ease-in-out infinite}
-.bio-cell.bac-2{right:8%;top:43%;width:118px;animation:slowBacB 19s ease-in-out infinite}
-.bio-cell.bac-3{left:52%;top:80%;width:116px;animation:slowBacA 21s ease-in-out infinite}
-.bio-cell.fung-1{right:13%;top:13%;width:120px;animation:slowFungA 22s ease-in-out infinite}
-.bio-cell.fung-2{left:7%;top:79%;width:124px;animation:slowFungB 24s ease-in-out infinite}
-@keyframes slowRbcA{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(32px,42px) rotate(14deg)}}
-@keyframes slowRbcB{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-34px,38px) rotate(-16deg)}}
-@keyframes slowWbcA{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-22px,28px) rotate(10deg)}}
-@keyframes slowWbcB{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(24px,-22px) rotate(-12deg)}}
-@keyframes slowBacA{0%,100%{transform:translate(0,0) rotate(4deg)}50%{transform:translate(38px,-18px) rotate(-6deg)}}
-@keyframes slowBacB{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(-40px,20px) rotate(7deg)}}
-@keyframes slowFungA{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-28px,24px) rotate(8deg)}}
-@keyframes slowFungB{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(32px,-22px) rotate(-9deg)}}
-
-.typing-cursor::after{content:"|";display:inline-block;margin-left:3px;color:var(--accent-text);font-weight:400;animation:cursorBlink .7s step-end infinite}
-@keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
-.blue-bg-anim{position:relative;overflow:hidden;background:var(--section-bg)}
-.blue-bg-anim::before{content:"";position:absolute;inset:-45%;background:radial-gradient(circle at 20% 25%,rgba(90,169,214,.06),transparent 40%),radial-gradient(circle at 80% 30%,rgba(29,111,165,.06),transparent 42%),radial-gradient(circle at 50% 85%,rgba(21,82,122,.07),transparent 44%);animation:blueFlowBg 14s ease-in-out infinite alternate;pointer-events:none;z-index:0}
-.blue-bg-anim::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(90,169,214,.05),rgba(29,111,165,.015) 65%,transparent 75%);right:-120px;bottom:-120px;animation:blueOrbDrift 10s ease-in-out infinite;pointer-events:none;z-index:0}
-@keyframes blueFlowBg{0%{transform:translate(-3%,-2%) rotate(0deg) scale(1)}50%{transform:translate(3%,2%) rotate(4deg) scale(1.04)}100%{transform:translate(-2%,4%) rotate(-3deg) scale(1)}}
-@keyframes blueOrbDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-35px,-25px) scale(1.12)}}
-
-.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:50;background:linear-gradient(90deg,#15527a,#2b7cb3,#67b8de);box-shadow:0 0 10px rgba(103,184,222,.35);transition:width .08s linear}
-header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:var(--header-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--header-border);box-shadow:0 6px 22px rgba(4,10,20,.28)}
-.nav{min-height:76px;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:clamp(12.5px,1.15vw,14.5px);color:var(--accent-text);letter-spacing:-.02em;flex:1 1 auto;min-width:0}
-.brand > span{display:block;min-width:0}
-.brand > span > span{display:block;line-height:1.25}
-.logo-img{width:44px;height:44px;border-radius:50%;object-fit:cover;background:#fff;border:1.5px solid var(--line);box-shadow:0 4px 14px rgba(4,12,24,.30);flex-shrink:0;transition:transform .25s ease,border-color .25s ease}
-.brand:hover .logo-img{transform:scale(1.04);border-color:var(--accent-text)}
-.brand small{display:block;font-size:clamp(8.5px,.8vw,10px);letter-spacing:.05em;color:var(--muted);font-weight:700;margin-top:3px;min-height:12px;line-height:1.25}
-.links{display:flex;align-items:center;gap:15px;font-size:12.5px;font-weight:700;color:var(--muted)}
-.links a{position:relative;padding:6px 0;transition:color .25s ease;white-space:nowrap}
-.links a:after{content:"";position:absolute;left:0;bottom:0;width:0%;height:2px;border-radius:99px;background:linear-gradient(90deg,#2b7cb3,var(--accent-text));transition:width .25s ease}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:50;background:linear-gradient(90deg,#15527a,#2b7cb3,#67b8de)}
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:var(--header-bg);backdrop-filter:blur(16px);border-bottom:1px solid var(--header-border)}
+.nav{min-height:74px;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:clamp(12px,1.1vw,14px);color:var(--accent-text);min-width:0}
+.logo-img{width:40px;height:40px;border-radius:50%;object-fit:cover;background:#fff;border:1.5px solid var(--line);flex-shrink:0}
+.brand small{display:block;font-size:9px;color:var(--muted);font-weight:700;margin-top:2px}
+.links{display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:700;color:var(--muted)}
 .links a:hover,.links a.active{color:var(--accent-text)}
-.links a:hover:after,.links a.active:after{width:100%}
-
 .nav-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
-.theme-select{background:var(--card-bg);color:var(--accent-text);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
-.theme-select:hover{border-color:var(--accent-text)}
-
-.nav-cta,.btn{position:relative;overflow:hidden;background:linear-gradient(135deg,#15527a 0%,#1d6fa5 55%,#2683bd 100%);background-size:160% 160%;color:#ffffff;font-weight:800;font-size:13px;font-family:inherit;border-radius:999px;padding:11px 19px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(138,184,212,.35);cursor:pointer;box-shadow:0 6px 18px rgba(13,62,96,.28);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,background-position .4s ease}
-.nav-cta:hover,.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 10px 22px rgba(29,111,165,.34)}
-.nav-cta:active,.btn:active{transform:scale(.96)}
-.btn.secondary{background:rgba(10,23,42,.82);color:#9ad0ea;border:1px solid rgba(124,196,230,.34);box-shadow:0 4px 14px rgba(4,10,20,.35)}
-.btn.secondary:hover{background:rgba(29,111,165,.18);border-color:#7cc4e6}
+.theme-select{background:var(--card-bg);color:var(--accent-text);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer}
+.nav-cta,.btn{background:linear-gradient(135deg,#15527a 0%,#1d6fa5 55%,#2683bd 100%);color:#fff;font-weight:800;font-size:13px;font-family:inherit;border-radius:999px;padding:10px 18px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(138,184,212,.35);cursor:pointer}
+.btn.secondary{background:rgba(10,23,42,.82);color:#9ad0ea;border:1px solid rgba(124,196,230,.34)}
 .menu{display:none;background:rgba(29,111,165,.14);border-radius:11px;border:1px solid var(--line);font-size:20px;padding:4px 8px;color:var(--accent-text);cursor:pointer}
-
-.reveal{opacity:0;transform:translateY(28px) scale(.99);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
-.reveal.from-left{transform:translateX(-26px) translateY(14px)}
-.reveal.from-right{transform:translateX(26px) translateY(14px)}
-.reveal.is-visible{opacity:1;transform:translate(0,0) scale(1)}
-.reveal.is-visible.blue-flash{box-shadow:0 0 0 2px rgba(103,184,222,.16),0 14px 32px rgba(13,62,96,.16)}
-.clicked-pop{animation:clickPulseBlue .42s cubic-bezier(.22,1,.36,1)}
-@keyframes clickPulseBlue{0%{transform:scale(1)}40%{transform:scale(.98);box-shadow:0 0 0 3px rgba(103,184,222,.20),0 10px 24px rgba(13,62,96,.22)}100%{transform:scale(1)}}
-
-.hero{background:radial-gradient(circle at 80% 25%,rgba(90,169,214,.09) 0,transparent 38%),radial-gradient(circle at 20% 80%,rgba(29,111,165,.14) 0,transparent 42%),linear-gradient(120deg,rgba(6,13,24,.95),rgba(10,22,40,.91) 58%,rgba(14,34,58,.86)),url('banner.png.PNG') center/cover no-repeat;color:white;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;width:560px;height:560px;border:1px solid rgba(103,184,222,.12);border-radius:50%;right:-100px;top:-210px;box-shadow:0 0 0 55px rgba(103,184,222,.02),0 0 0 110px rgba(29,111,165,.015);animation:slowBlueSpin 36s linear infinite}
-@keyframes slowBlueSpin{to{transform:rotate(360deg)}}
-.hero-sparks{position:absolute;inset:0;pointer-events:none;z-index:1}
-.spark-dot{position:absolute;border-radius:50%;background:#7cc4e6;box-shadow:0 0 6px rgba(124,196,230,.45);animation:sparkFloat 7s ease-in-out infinite;opacity:.35}
-@keyframes sparkFloat{0%,100%{transform:translateY(0) scale(1);opacity:.22}50%{transform:translateY(-14px) scale(1.15);opacity:.52}}
-.hero-grid{min-height:580px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:74px 0;position:relative;z-index:2}
-.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#8cc6e3;min-height:16px;cursor:pointer}
-.hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.04;letter-spacing:-.045em;margin:18px 0;min-height:3.15em;color:#e7f1f8;cursor:pointer}
+.hero{background:linear-gradient(120deg,rgba(6,13,24,.95),rgba(10,22,40,.91) 58%,rgba(14,34,58,.86)),url('banner.png.PNG') center/cover no-repeat;color:#fff;position:relative;overflow:hidden}
+.hero-grid{min-height:520px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:42px;padding:68px 0}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#8cc6e3}
+.hero h1{font-size:clamp(38px,5.2vw,64px);line-height:1.05;margin:16px 0;color:#e7f1f8}
 .hero h1 span{color:#7cc4e6}
-.hero p{color:#b7cee0;line-height:1.8;max-width:570px;font-size:15.5px;min-height:5.4em}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.hero-art{min-height:350px;position:relative;display:grid;place-items:center}
-.orb{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4d94be,#185882 35%,#0e3452 68%,#071324 90%);box-shadow:0 0 48px rgba(29,111,165,.24),inset -20px -20px 50px rgba(3,8,16,.75);position:relative;display:grid;place-items:center}
-.orb:before,.orb:after{content:"";position:absolute;border:1px solid rgba(124,196,230,.28);border-radius:50%;inset:12%;transform:rotate(35deg) scaleX(1.35);pointer-events:none}
-.orb:after{transform:rotate(-35deg) scaleX(1.35)}
-.orb-logo-frame{width:192px;height:192px;border-radius:50%;background:#e8f1f8;border:2px solid rgba(154,208,234,.65);box-shadow:0 8px 26px rgba(4,12,24,.45);overflow:hidden;display:grid;place-items:center;position:relative;z-index:2}
-.orb-logo{width:100%;height:100%;object-fit:cover;border-radius:50%;mix-blend-mode:multiply;filter:contrast(1.12) saturate(1.08);display:block}
-.float-card{position:absolute;background:var(--float-bg);backdrop-filter:blur(12px);color:var(--ink);padding:13px 16px;border-radius:16px;border:1px solid var(--card-border);box-shadow:0 12px 26px rgba(4,10,20,.30);font-size:12px;font-weight:800;z-index:3}
-.float-card b{display:block;font-size:17px;color:var(--accent-text)}
-.fc1{top:15%;left:-2%}.fc2{right:-2%;bottom:15%}
-
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--card-border);border-radius:20px;overflow:hidden;margin-top:-34px;position:relative;z-index:3;box-shadow:var(--shadow)}
-.stat{background:var(--stat-bg);backdrop-filter:blur(14px);padding:24px;text-align:center;cursor:pointer}
-.stat strong{font-size:24px;color:var(--accent-text);display:block}
+.hero p{color:#b7cee0;line-height:1.8;max-width:560px;font-size:15px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.hero-art{min-height:300px;position:relative;display:grid;place-items:center}
+.orb{width:min(300px,70vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4d94be,#185882 35%,#0e3452 68%,#071324 90%);display:grid;place-items:center}
+.orb-logo-frame{width:170px;height:170px;border-radius:50%;background:#e8f1f8;overflow:hidden;display:grid;place-items:center}
+.orb-logo{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply}
+.float-card{position:absolute;background:var(--float-bg);color:var(--ink);padding:12px 15px;border-radius:16px;border:1px solid var(--card-border);font-size:12px;font-weight:800}
+.float-card b{display:block;font-size:16px;color:var(--accent-text)}
+.fc1{top:14%;left:0}.fc2{right:0;bottom:14%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--card-border);border-radius:20px;overflow:hidden;margin-top:-28px;position:relative;z-index:3;box-shadow:var(--shadow)}
+.stat{background:var(--stat-bg);padding:22px;text-align:center}
+.stat strong{font-size:22px;color:var(--accent-text);display:block}
 .stat span{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-
-section{padding:86px 0;position:relative;z-index:2}
-.section-head{display:flex;align-items:end;justify-content:space-between;gap:25px;margin-bottom:30px}
+section{padding:78px 0;background:var(--section-bg)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
 .kicker{color:var(--accent-text);font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
-.section-head h2{font-size:clamp(30px,4vw,42px);letter-spacing:-.04em;color:var(--ink);margin:8px 0 0}
-.section-head p{max-width:470px;color:var(--muted-ink);line-height:1.7;font-size:14px;margin:0}
-
+.section-head h2{font-size:clamp(28px,3.8vw,40px);margin:8px 0 0}
+.section-head p{max-width:460px;color:var(--muted-ink);line-height:1.7;font-size:14px;margin:0}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.card{background:var(--card-bg);backdrop-filter:blur(14px);border:1px solid var(--card-border);border-radius:20px;padding:25px;box-shadow:0 10px 26px rgba(4,12,24,.14);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,border-color .25s ease,background .25s ease;cursor:pointer;position:relative;overflow:hidden}
-.card:hover{transform:translateY(-4px);background:var(--card-hover-bg);border-color:var(--accent-text);box-shadow:0 16px 34px rgba(13,62,96,.20)}
-.icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#15527a,#2478ad);color:#fff;border:1px solid rgba(182,205,224,.35);display:grid;place-items:center;font-size:21px;margin-bottom:18px}
-.card h3{color:var(--accent-text);margin:0 0 9px;font-size:18px}
+.card{background:var(--card-bg);border:1px solid var(--card-border);border-radius:20px;padding:24px;cursor:pointer}
+.card:hover{background:var(--card-hover-bg);border-color:var(--accent-text)}
+.icon{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#15527a,#2478ad);color:#fff;display:grid;place-items:center;font-size:20px;margin-bottom:16px}
+.card h3{color:var(--accent-text);margin:0 0 8px;font-size:18px}
 .card p{color:var(--sub-ink);line-height:1.7;font-size:13px;margin:0}
-.text-link{display:inline-block;margin-top:17px;color:var(--muted);font-size:12px;font-weight:800}
-.text-link:hover{color:var(--accent-text);transform:translateX(3px)}
-
-.members-entry-box{background:var(--card-bg);backdrop-filter:blur(14px);border:1px solid var(--card-border);border-radius:24px;padding:28px;display:flex;flex-direction:column;align-items:flex-start;gap:20px;box-shadow:0 12px 30px rgba(4,12,24,.16)}
-.members-entry-top{width:100%}
-.members-entry-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.members-chip{font-size:11px;font-weight:800;font-family:inherit;color:var(--accent-text);background:rgba(124,196,230,.08);border:1px solid var(--card-border);padding:7px 14px;border-radius:999px;white-space:nowrap;cursor:pointer;transition:transform .18s ease,border-color .2s ease,background .2s ease}
-.members-chip:hover{transform:translateY(-1px);border-color:var(--accent-text);background:rgba(124,196,230,.16)}
-.members-entry-footer{width:100%;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-
-.members-modal{position:fixed;inset:0;z-index:60;background:var(--modal-backdrop);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
+.text-link{display:inline-block;margin-top:14px;color:var(--muted);font-size:12px;font-weight:800}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+.about-panel{background:linear-gradient(135deg,#0b1d34 0%,#122f52 55%,#09182b 100%);border:1px solid rgba(124,196,230,.28);border-radius:28px;padding:34px;color:#fff}
+.about-panel h3{font-size:24px;color:#8cc6e3}
+.about-panel p{color:#b7cee0;line-height:1.8}
+.pill{display:inline-block;background:rgba(124,196,230,.12);border:1px solid rgba(124,196,230,.32);color:#8cc6e3;padding:6px 12px;border-radius:99px;font-size:10px;font-weight:800;text-transform:uppercase}
+.members-entry-box{background:var(--card-bg);border:1px solid var(--card-border);border-radius:24px;padding:26px;display:flex;flex-direction:column;gap:18px}
+.members-entry-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.members-chip{font-size:11px;font-weight:800;font-family:inherit;color:var(--accent-text);background:rgba(124,196,230,.08);border:1px solid var(--card-border);padding:7px 14px;border-radius:999px;cursor:pointer}
+.members-entry-footer{padding-top:16px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.tag{font-size:10px;color:var(--accent-text);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
+.issue{padding:0;overflow:hidden}
+.cover{min-height:190px;padding:22px;background:linear-gradient(145deg,#071222,#0f2947 62%,#164269);color:#fff;display:flex;flex-direction:column;justify-content:space-between}
+.cover small{color:#8cc6e3;font-weight:800}
+.cover strong{font-size:30px;color:#e7f1f8}
+.cover em{font-size:11px;color:#b7cee0;font-style:normal}
+.issue-info{padding:20px}
+.magazine-reader{margin-top:22px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
+.magazine-reader-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(10,22,40,.92)}
+html[data-theme="light"] .magazine-reader-head{background:rgba(235,244,250,.96)}
+.magazine-reader-actions{display:flex;flex-wrap:wrap;gap:10px}
+.magazine-frame{width:100%;height:78dvh;min-height:520px;border:0;display:block;background:#060e19}
+.event{display:flex;gap:14px;align-items:center}
+.date{width:56px;min-width:56px;height:62px;border-radius:14px;background:linear-gradient(135deg,#15527a,#2274a8);display:grid;place-items:center;text-align:center;color:#fff;font-weight:900}
+.date b{font-size:21px;color:#a8daf0;display:block;line-height:1}
+.cta{background:linear-gradient(135deg,#081426 0%,#0e2744 55%,#13385c 100%);border:1px solid rgba(124,196,230,.28);color:#fff;border-radius:28px;padding:40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:22px}
+.cta h2{font-size:clamp(24px,3.8vw,36px);margin:0 0 8px;color:#8cc6e3}
+.cta p{color:#b7cee0;margin:0;font-size:14px}
+.social-row{display:flex;gap:10px;flex-wrap:wrap}
+.members-modal{position:fixed;inset:0;z-index:60;background:var(--modal-backdrop);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
 .members-modal.open{display:flex}
-.members-modal-panel{width:min(840px,100%);max-height:86dvh;background:var(--modal-surface);border:1px solid var(--card-border);border-radius:26px;box-shadow:0 24px 60px rgba(4,10,20,.50);display:flex;flex-direction:column;overflow:hidden}
+.members-modal-panel{width:min(840px,100%);max-height:86dvh;background:var(--modal-surface);border:1px solid var(--card-border);border-radius:26px;display:flex;flex-direction:column;overflow:hidden}
 .members-modal-panel.qr-panel{width:min(420px,100%)}
-.members-modal-head{padding:20px 24px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px}
-.members-modal-head h3{margin:0;font-size:19px;color:var(--accent-text)}
-.members-modal-head small{display:block;font-size:11px;font-weight:700;color:var(--muted-ink);margin-top:3px}
-.modal-close-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card-bg);color:var(--accent-text);font-size:18px;font-weight:800;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
-.members-tabs{display:flex;gap:10px;padding:14px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
-.members-tab-btn{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer}
-.members-tab-btn.active{background:linear-gradient(135deg,#15527a,#1d6fa5);color:#ffffff;border-color:rgba(138,184,212,.45)}
-.members-modal-body{padding:20px 24px 26px;overflow-y:auto}
+.members-modal-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px}
+.members-modal-head h3{margin:0;font-size:18px;color:var(--accent-text)}
+.members-modal-head small{display:block;font-size:11px;color:var(--muted-ink);margin-top:2px}
+.modal-close-btn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--card-bg);color:var(--accent-text);font-size:17px;font-weight:800;cursor:pointer}
+.members-tabs{display:flex;gap:8px;padding:12px 22px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.members-tab-btn{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer}
+.members-tab-btn.active{background:linear-gradient(135deg,#15527a,#1d6fa5);color:#fff}
+.members-modal-body{padding:18px 22px 24px;overflow-y:auto}
 .members-list-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .member-item-card{width:100%;text-align:left;background:var(--card-bg);border:1px solid var(--card-border);border-radius:16px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer}
-.member-item-card:hover{transform:translateY(-2px);border-color:var(--accent-text);background:var(--card-hover-bg)}
 .member-card-left{display:flex;align-items:center;gap:12px;min-width:0}
-.member-item-photo{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#ffffff;border:1.5px solid var(--card-border);flex-shrink:0;-webkit-touch-callout:none;user-select:none}
-.member-item-info{min-width:0}
-.member-item-name{font-size:13.5px;font-weight:800;color:var(--ink);line-height:1.3}
-.member-item-role{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent-text);margin-top:2px}
-.member-view-hint{font-size:11px;font-weight:800;color:var(--muted);flex-shrink:0}
-.editorial-note{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(124,196,230,.06);border:1px dashed var(--card-border);font-size:12px;color:var(--muted-ink);line-height:1.6}
-
-.member-spotlight-box{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--card-border);background:linear-gradient(150deg,rgba(12,28,50,.92),rgba(8,18,34,.96));padding:24px 20px 26px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;touch-action:pan-y}
-html[data-theme="light"] .member-spotlight-box{background:linear-gradient(150deg,rgba(235,244,251,.96),rgba(217,232,245,.98))}
-.spotlight-anim-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.spotlight-ring{position:absolute;width:240px;height:240px;border-radius:50%;border:1px solid rgba(124,196,230,.20);top:50%;left:50%;transform:translate(-50%,-58%);animation:spotlightPulse 5.5s ease-in-out infinite}
-.spotlight-ring.ring-2{width:295px;height:295px;border-style:dashed;border-color:rgba(124,196,230,.14);animation:spotlightSpin 18s linear infinite}
-.spotlight-mini-orb{position:absolute;border-radius:50%;background:radial-gradient(circle at 35% 35%,rgba(124,196,230,.45),rgba(29,111,165,.14));border:1px solid rgba(124,196,230,.28)}
-.spotlight-mini-orb.o1{width:34px;height:34px;top:14%;left:14%;animation:miniFloatA 6s ease-in-out infinite}
-.spotlight-mini-orb.o2{width:24px;height:24px;top:20%;right:16%;animation:miniFloatB 5.2s ease-in-out infinite}
-.spotlight-mini-orb.o3{width:28px;height:28px;bottom:18%;left:18%;animation:miniFloatB 6.8s ease-in-out infinite}
-.spotlight-mini-orb.o4{width:20px;height:20px;bottom:22%;right:15%;animation:miniFloatA 5.8s ease-in-out infinite}
-@keyframes spotlightPulse{0%,100%{transform:translate(-50%,-58%) scale(0.96);opacity:.65}50%{transform:translate(-50%,-58%) scale(1.05);opacity:1}}
-@keyframes spotlightSpin{from{transform:translate(-50%,-58%) rotate(0deg)}to{transform:translate(-50%,-58%) rotate(360deg)}}
-@keyframes miniFloatA{0%,100%{transform:translate(0,0)}50%{transform:translate(8px,-10px)}}
-@keyframes miniFloatB{0%,100%{transform:translate(0,0)}50%{transform:translate(-9px,8px)}}
-
-.member-spotlight-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;width:100%}
-.member-spotlight-toprow{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;gap:10px}
+.member-item-photo{width:50px;height:50px;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#fff;border:1.5px solid var(--card-border);flex-shrink:0}
+.member-item-name{font-size:13.5px;font-weight:800;color:var(--ink)}
+.member-item-role{font-size:10px;font-weight:800;text-transform:uppercase;color:var(--accent-text);margin-top:2px}
+.member-view-hint{font-size:11px;font-weight:800;color:var(--muted)}
+.member-spotlight-box{border-radius:22px;border:1px solid var(--card-border);background:rgba(10,22,40,.92);padding:22px;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer}
+html[data-theme="light"] .member-spotlight-box{background:rgba(240,247,252,.98)}
+.member-spotlight-toprow{width:100%;display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
 .spotlight-back-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card-bg);color:var(--accent-text);font-size:12px;font-weight:800;cursor:pointer}
-.spotlight-counter{font-size:11px;font-weight:800;color:var(--muted);background:rgba(124,196,230,.08);border:1px solid var(--card-border);padding:5px 11px;border-radius:999px}
-.spotlight-photo-stage{width:100%;display:flex;align-items:center;justify-content:center;gap:18px}
-.spotlight-nav-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--card-border);background:var(--card-bg);color:var(--accent-text);font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
-.member-spotlight-photo-wrap{width:172px;height:172px;border-radius:50%;padding:5px;background:linear-gradient(135deg,rgba(124,196,230,.55),rgba(29,111,165,.25));box-shadow:0 14px 32px rgba(4,12,24,.45);flex-shrink:0}
-.member-spotlight-photo{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#ffffff;display:block;-webkit-touch-callout:none;user-select:none}
-.member-spotlight-name{margin:18px 0 6px;font-size:22px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
-.member-spotlight-role{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(124,196,230,.12);border:1px solid var(--card-border);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
-.member-spotlight-qual{margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--accent-text)}
-.member-spotlight-bio{margin:10px 0 0;max-width:440px;font-size:12.5px;line-height:1.65;color:var(--sub-ink);text-align:left;padding:12px 14px;border-radius:14px;background:rgba(124,196,230,.07);border:1px solid var(--card-border)}
-.member-spotlight-sub{margin:12px 0 0;font-size:12px;color:var(--muted-ink);font-weight:700}
-
-.qr-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-.qr-img-wrap{background:#ffffff;padding:14px;border-radius:18px;border:1px solid var(--card-border)}
-.qr-img-wrap img{display:block;width:210px;height:210px}
-.qr-url-text{font-size:11.5px;color:var(--muted);word-break:break-all;margin:0;padding:8px 12px;border-radius:10px;background:rgba(124,196,230,.08);border:1px solid var(--line);width:100%}
-.qr-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
-
-.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
-.about-panel{background:linear-gradient(135deg,#0b1d34 0%,#122f52 55%,#09182b 100%);border:1px solid rgba(124,196,230,.28);border-radius:28px;padding:38px;min-height:300px;position:relative;overflow:hidden;box-shadow:0 16px 38px rgba(4,10,20,.40);color:#ffffff}
-.about-panel h3{font-size:25px;color:#8cc6e3;max-width:300px;line-height:1.2}
-.about-panel p{color:#b7cee0;line-height:1.8;max-width:350px;font-size:14px}
-.pill{display:inline-block;background:rgba(124,196,230,.12);border:1px solid rgba(124,196,230,.32);color:#8cc6e3;padding:7px 12px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
-
-.issue{padding:0;overflow:hidden}
-.cover{min-height:205px;padding:24px;background:linear-gradient(145deg,#071222,#0f2947 62%,#164269);color:white;position:relative;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid rgba(124,196,230,.20)}
-.cover small{color:#8cc6e3;font-weight:800;letter-spacing:.15em}
-.cover strong{font-size:32px;letter-spacing:-.04em;line-height:1.05;max-width:210px;z-index:1;color:#e7f1f8}
-.cover em{font-size:11px;color:#b7cee0;font-style:normal;z-index:1}
-.issue-info{padding:22px}.issue-info h3{margin:0 0 8px}.issue-info p{margin:0;color:var(--sub-ink);font-size:13px;line-height:1.6}
-.tag{font-size:10px;color:var(--accent-text);font-weight:800;text-transform:uppercase;letter-spacing:.1em}
-
-.event{display:flex;gap:16px;align-items:center}
-.date{width:58px;min-width:58px;height:64px;border-radius:14px;background:linear-gradient(135deg,#15527a,#2274a8);border:1px solid rgba(182,205,224,.32);display:grid;place-items:center;text-align:center;color:#ffffff;font-weight:900}
-.date b{font-size:22px;line-height:1;color:#a8daf0}.date small{font-size:9px;letter-spacing:.1em}
-.event h3{font-size:15px;margin:0 0 5px}.event p{font-size:12px;margin:0;color:var(--sub-ink)}
-
-.cta{background:linear-gradient(135deg,#081426 0%,#0e2744 55%,#13385c 100%);border:1px solid rgba(124,196,230,.28);color:white;border-radius:28px;padding:45px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:25px;box-shadow:0 16px 40px rgba(4,10,20,.42)}
-.cta h2{font-size:clamp(25px,4vw,38px);margin:0 0 8px;letter-spacing:-.04em;color:#8cc6e3}
-.cta p{color:#b7cee0;margin:0;font-size:14px;line-height:1.6}
-.social-row{display:flex;gap:12px;flex-wrap:wrap}
-
-.scroll-top-fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;border-radius:50%;border:none;background:var(--float-bg);color:var(--accent-text);display:grid;place-items:center;cursor:pointer;z-index:36;box-shadow:0 10px 24px rgba(4,10,20,.34);opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
-.scroll-top-fab.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-.scroll-ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
-.scroll-ring-track{fill:none;stroke:var(--card-border);stroke-width:3}
-.scroll-ring-fill{fill:none;stroke:var(--accent-text);stroke-width:3;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66;transition:stroke-dashoffset .08s linear}
-.scroll-top-arrow{position:relative;z-index:1;font-size:18px;font-weight:900;line-height:1}
-@media(min-width:981px){.scroll-top-fab{right:26px;bottom:26px}}
-
+.spotlight-counter{font-size:11px;font-weight:800;color:var(--muted)}
+.spotlight-photo-stage{display:flex;align-items:center;justify-content:center;gap:16px}
+.spotlight-nav-btn{width:40px;height:40px;border-radius:50%;border:1px solid var(--card-border);background:var(--card-bg);color:var(--accent-text);font-size:21px;cursor:pointer}
+.member-spotlight-photo-wrap{width:160px;height:160px;border-radius:50%;padding:4px;background:linear-gradient(135deg,#7cc4e6,#1d6fa5)}
+.member-spotlight-photo{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#fff}
+.member-spotlight-name{margin:16px 0 6px;font-size:21px;font-weight:900;color:var(--ink)}
+.member-spotlight-role{display:inline-block;padding:5px 14px;border-radius:999px;background:rgba(124,196,230,.12);border:1px solid var(--card-border);font-size:11px;font-weight:800;color:var(--accent-text)}
+.member-spotlight-qual{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--accent-text)}
+.member-spotlight-bio{margin-top:10px;max-width:440px;font-size:12.5px;line-height:1.65;color:var(--sub-ink);text-align:left;padding:12px 14px;border-radius:14px;background:rgba(124,196,230,.07);border:1px solid var(--card-border)}
+.qr-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px}
+.qr-img-wrap{background:#fff;padding:12px;border-radius:16px}
+.qr-img-wrap img{width:200px;height:200px;display:block}
+.qr-url-text{font-size:11.5px;color:var(--muted);word-break:break-all;margin:0}
+.scroll-top-fab{position:fixed;right:20px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--card-border);background:var(--float-bg);color:var(--accent-text);display:grid;place-items:center;cursor:pointer;z-index:36;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.scroll-top-fab.show{opacity:1;pointer-events:auto}
 .mobile-quickjump{display:none}
-footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:1px solid rgba(124,196,230,.20);position:relative;z-index:2}
-.foot{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}
-.foot p{font-size:12px;color:#89acc7;line-height:1.7;max-width:360px}
-.foot-links{display:flex;gap:18px;flex-wrap:wrap;font-size:12px}
-.foot-links a:hover{color:#8cc6e3}
-.copyright{border-top:1px solid rgba(124,196,230,.12);margin-top:28px;padding-top:18px;color:#6fa3c4;font-size:11px}
-
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
-@media(max-width:1120px){.links{gap:11px;font-size:12px}}
+footer{background:var(--footer-bg);color:#b7cee0;padding:42px 0 26px;border-top:1px solid rgba(124,196,230,.20)}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
+.foot-brand-mini{display:inline-flex;align-items:center;gap:10px;color:#7cc4e6;font-size:13px;font-weight:800}
+.foot-brand-mini img{width:28px;height:28px;border-radius:50%;object-fit:cover;background:#fff;flex-shrink:0}
+.foot p{font-size:12px;color:#89acc7;line-height:1.7;max-width:360px;margin:10px 0 0}
+.foot-links{display:flex;gap:14px 18px;flex-wrap:wrap;font-size:12px}
+.copyright{border-top:1px solid rgba(124,196,230,.12);margin-top:26px;padding-top:16px;color:#6fa3c4;font-size:11px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(min-width:981px){.scroll-top-fab{bottom:26px}}
 @media(max-width:980px){
-  body{padding-bottom:calc(74px + env(safe-area-inset-bottom,0px))}
-  .nav{gap:8px;padding:10px 0}.logo-img{width:38px;height:38px}.brand{gap:9px;font-size:12px;min-width:0}.brand small{font-size:8.5px;letter-spacing:.04em;margin-top:2px}.theme-select{padding:6px 9px;font-size:10.5px}
-  .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--header-bg);padding:20px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--header-border)}.links.open{display:flex}
-  .menu{display:inline-flex;font-size:20px;padding:4px 8px}.nav-cta{display:none}
-  .hero-grid{grid-template-columns:1fr;padding:65px 0 85px;gap:10px}.hero-art{min-height:280px}.orb{width:250px}.orb-logo-frame{width:152px;height:152px}.fc1{left:4%}.fc2{right:4%}
-  .grid3{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:25px}.section-head{align-items:flex-start;flex-direction:column}.stats{margin-top:-25px}
-  .mobile-quickjump{display:flex;align-items:center;justify-content:space-between;gap:4px;position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(460px,calc(100% - 20px));padding:6px;border-radius:999px;background:var(--quickjump-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--card-border);box-shadow:0 10px 24px rgba(4,10,20,.32);z-index:35}
-  .mobile-quickjump a{flex:1;text-align:center;padding:7px 6px;border-radius:999px;font-size:10.5px;font-weight:800;color:var(--muted)}
-  footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
+  body{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--header-bg);padding:18px 24px;flex-direction:column;align-items:flex-start}
+  .links.open{display:flex}.menu{display:inline-flex}.nav-cta{display:none}
+  .hero-grid{grid-template-columns:1fr;padding:56px 0 74px}.grid3,.about-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr}
+  .mobile-quickjump{display:flex;position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(460px,calc(100% - 20px));padding:6px;border-radius:999px;background:var(--quickjump-bg);border:1px solid var(--card-border);z-index:35}
+  .mobile-quickjump a{flex:1;text-align:center;padding:7px 6px;font-size:10.5px;font-weight:800;color:var(--muted)}
+  .copyright{flex-direction:column;align-items:flex-start;gap:6px}
+  footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:640px){.members-list-grid{grid-template-columns:1fr}}
-@media(max-width:540px){
-  .wrap{width:min(100% - 28px,1160px)}.grid3{grid-template-columns:1fr}.stats{grid-template-columns:1fr}.stat{padding:15px}
-  .hero h1{font-size:44px;min-height:3.15em}.hero-grid{min-height:0}.hero-art{min-height:250px}
-  .members-entry-box{padding:22px}.member-spotlight-photo-wrap{width:146px;height:146px}.spotlight-photo-stage{gap:10px}.spotlight-nav-btn{width:38px;height:38px;font-size:20px}
-  .cta{padding:30px;align-items:flex-start;flex-direction:column}section{padding:65px 0}
-  .bio-cell.rbc-3,.bio-cell.rbc-4,.bio-cell.wbc-2,.bio-cell.bac-2,.bio-cell.bac-3,.bio-cell.fung-2{display:none}
-}
 </style>
 </head>
 <body>
-<div class="lab-grid-overlay" aria-hidden="true"></div>
 <div class="scroll-progress" id="scrollProgress"></div>
-
-<div class="bio-float-layer" id="bioFloatLayer" aria-hidden="true">
-  <div class="bio-scroll-track" id="bioScrollTrack">
-    <svg class="bio-cell rbc-1" viewBox="0 0 120 120"><defs><radialGradient id="rbcReal1" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="#67b8de" stop-opacity=".75"/><stop offset="48%" stop-color="#388ec4" stop-opacity=".68"/><stop offset="88%" stop-color="#1d6fa5" stop-opacity=".74"/><stop offset="100%" stop-color="#15527a" stop-opacity=".65"/></radialGradient><radialGradient id="rbcDimple1" cx="45%" cy="42%" r="60%"><stop offset="0%" stop-color="#15527a" stop-opacity=".65"/><stop offset="65%" stop-color="#8cc6e3" stop-opacity=".55"/><stop offset="100%" stop-color="#388ec4" stop-opacity=".30"/></radialGradient></defs><circle cx="60" cy="60" r="50" fill="url(#rbcReal1)" stroke="#67b8de" stroke-opacity=".40" stroke-width="1.6"/><ellipse cx="60" cy="60" rx="26" ry="20" fill="url(#rbcDimple1)"/></svg>
-    <svg class="bio-cell rbc-2" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="url(#rbcReal1)"/><ellipse cx="60" cy="60" rx="24" ry="18" fill="url(#rbcDimple1)"/></svg>
-    <svg class="bio-cell rbc-3" viewBox="0 0 120 120"><circle cx="60" cy="60" r="51" fill="url(#rbcReal1)"/></svg>
-    <svg class="bio-cell rbc-4" viewBox="0 0 120 120"><circle cx="60" cy="60" r="47" fill="url(#rbcReal1)"/></svg>
-    <svg class="bio-cell wbc-1" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="rgba(103,184,222,.22)" stroke="#67b8de" stroke-opacity=".5" stroke-width="1.8"/><circle cx="52" cy="54" r="16" fill="rgba(29,111,165,.65)"/><circle cx="72" cy="62" r="14" fill="rgba(21,82,122,.72)"/></svg>
-    <svg class="bio-cell wbc-2" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="rgba(103,184,222,.20)" stroke="#67b8de" stroke-opacity=".45" stroke-width="1.8"/></svg>
-    <svg class="bio-cell bac-1" viewBox="0 0 170 86"><rect x="14" y="24" width="120" height="38" rx="19" fill="rgba(56,142,196,.55)" stroke="#67b8de" stroke-opacity=".45" stroke-width="1.8"/></svg>
-    <svg class="bio-cell bac-2" viewBox="0 0 160 76"><circle cx="40" cy="38" r="16" fill="rgba(56,142,196,.5)"/><circle cx="76" cy="38" r="16" fill="rgba(56,142,196,.5)"/></svg>
-    <svg class="bio-cell bac-3" viewBox="0 0 150 76"><path d="M20 50 Q50 16 84 40 T132 30" fill="none" stroke="rgba(103,184,222,.5)" stroke-width="14" stroke-linecap="round"/></svg>
-    <svg class="bio-cell fung-1" viewBox="0 0 150 138"><path d="M24 120 L56 82 L40 44 M56 82 L94 68 L120 36" fill="none" stroke="#67b8de" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/></svg>
-    <svg class="bio-cell fung-2" viewBox="0 0 150 128"><path d="M18 98 C48 86 68 64 94 48" fill="none" stroke="#67b8de" stroke-opacity=".65" stroke-width="3.8" stroke-linecap="round"/></svg>
-  </div>
-</div>
-
 <header><div class="wrap nav">
-<a class="brand" href="#home" id="brandTopLink" aria-label="Scroll to top"><img class="logo-img" src="logo.png.jpg" alt="MLSSA USJ Logo"><span><span id="typeBrand">Medical Laboratory Sciences Students’ Association,</span><small id="typeSub">University of Sri Jayewardenepura</small></span></a>
-<nav class="links" id="navlinks" aria-label="Primary navigation"><a href="#home" class="active">Home</a><a href="#about">About</a><a href="#activities">Activities</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
-<div class="nav-right">
-  <select class="theme-select" id="themeSelect" aria-label="Select color theme" onchange="setSiteTheme(this.value)">
-    <option value="dark">Dark Blue</option>
-    <option value="light">Soft Light</option>
-  </select>
-  <a class="nav-cta" href="#contact">Get in touch ↗</a>
-  <button class="menu" id="menuBtn" aria-label="Toggle navigation" aria-expanded="false" onclick="toggleNavMenu()">☰</button>
-</div>
+  <a class="brand" href="#home"><img class="logo-img" src="logo.png.jpg" alt="MLSSA Logo"><span>Medical Laboratory Sciences Students’ Association,<small>University of Sri Jayewardenepura</small></span></a>
+  <nav class="links" id="navlinks"><a href="#home" class="active">Home</a><a href="#about">About</a><a href="#activities">Activities</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
+  <div class="nav-right">
+    <select class="theme-select" id="themeSelect" onchange="setSiteTheme(this.value)"><option value="dark">Dark Blue</option><option value="light">Soft Light</option></select>
+    <a class="nav-cta" href="#contact">Get in touch ↗</a>
+    <button class="menu" id="menuBtn" onclick="toggleNavMenu()">☰</button>
+  </div>
 </div></header>
-
 <main>
-<section class="hero" id="home">
-<div class="hero-sparks" aria-hidden="true">
-  <span class="spark-dot" style="left:12%;top:22%;width:5px;height:5px;animation-delay:0s"></span>
-  <span class="spark-dot" style="left:28%;top:68%;width:4px;height:4px;animation-delay:1.2s"></span>
-  <span class="spark-dot" style="left:58%;top:18%;width:6px;height:6px;animation-delay:2.1s"></span>
-  <span class="spark-dot" style="left:74%;top:62%;width:4px;height:4px;animation-delay:3.4s"></span>
-  <span class="spark-dot" style="left:86%;top:32%;width:5px;height:5px;animation-delay:4.6s"></span>
-</div>
-<div class="wrap hero-grid">
-<div>
-  <div class="eyebrow" id="typeEyebrow" title="Click to replay typing animation">Faculty of Allied Health Sciences · USJ</div>
-  <h1 id="typeHeroTitle" title="Click to replay typing animation">Science that<br><span>connects.</span><br>People who care.</h1>
-  <p id="typeHeroDesc">Welcome to the Medical Laboratory Sciences Students’ Association of the University of Sri Jayewardenepura, a student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p>
-  <div class="actions"><a class="btn" href="#about">Discover our association ↗</a><a class="btn secondary" href="#magazine">Upcoming magazine</a></div>
-</div>
-<div class="hero-art reveal from-right">
-  <div class="orb"><div class="orb-logo-frame"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA USJ Logo"></div></div>
-  <div class="float-card fc1"><b>MLS</b>Learn · Lead · Innovate</div>
-  <div class="float-card fc2"><b>AHS · USJ</b>Allied Health Sciences</div>
-</div>
-</div></section>
-
-<div class="wrap stats reveal"><div class="stat"><strong>Learn</strong><span>Academic excellence</span></div><div class="stat"><strong>Connect</strong><span>Student community</span></div><div class="stat"><strong>Contribute</strong><span>Impact beyond campus</span></div></div>
-
-<section class="blue-bg-anim" id="about"><div class="wrap about-grid"><div class="reveal from-left"><div class="kicker">Who we are</div><h2 style="font-size:clamp(32px,4vw,46px);letter-spacing:-.05em;line-height:1.1">A community built around science and service.</h2><p style="color:var(--sub-ink);line-height:1.85;font-size:14px">The Medical Laboratory Sciences Students’ Association brings together Medical Laboratory Science undergraduates to encourage academic growth, professional awareness, teamwork and meaningful contributions to society.</p><a class="text-link" href="#contact">Connect with the association ↗</a></div><div class="about-panel reveal from-right"><span class="pill">Our purpose</span><h3>Empowering the next generation of laboratory professionals.</h3><p>Creating opportunities to learn, share ideas, build professional skills and make a positive difference.</p></div></div></section>
-
-<section class="blue-bg-anim" id="activities"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">What we do</div><h2>Explore our community</h2></div><p>From student-led initiatives to scientific knowledge-sharing, discover the different ways our association brings MLS students together.</p></div><div class="grid3">
-<article class="card reveal"><div class="icon">🔬</div><h3>Academic &amp; Scientific</h3><p>Knowledge-sharing sessions, research awareness, academic discussions and professional development.</p><a class="text-link" href="#contact">Discover more ↗</a></article>
-<article class="card reveal"><div class="icon">🤝</div><h3>Community Outreach</h3><p>Awareness campaigns, volunteering and initiatives that connect laboratory science with public health.</p><a class="text-link" href="#contact">Discover more ↗</a></article>
-<article class="card reveal"><div class="icon">🎓</div><h3>Student Life</h3><p>Student engagement, collaborations, celebrations and opportunities to build lasting connections.</p><a class="text-link" href="#contact">Discover more ↗</a></article>
-</div></div></section>
-
-<section class="blue-bg-anim" id="members">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <div class="kicker">Leadership &amp; Representation</div>
-        <h2>Members · 2026 / 2027</h2>
-      </div>
-      <p>Tap any group chip or Open Members to view Advisors, Council Members, Committee Members, and the Editorial Team.</p>
+  <section class="hero" id="home"><div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Faculty of Allied Health Sciences · USJ</div>
+      <h1>Science that<br><span>connects.</span><br>People who care.</h1>
+      <p>Welcome to the Medical Laboratory Sciences Students’ Association of the University of Sri Jayewardenepura.</p>
+      <div class="actions"><a class="btn" href="#members">View Members ↗</a><a class="btn secondary" href="#magazine-viewer">Read magazine</a></div>
     </div>
-
-    <div class="members-entry-box reveal">
-      <div class="members-entry-top">
-        <div class="tag">2026 / 2027 Term · Directory</div>
-        <h3 style="margin:6px 0 8px;font-size:21px;color:var(--accent-text)">Advisors, Council, Committee &amp; Editorial Team</h3>
-        <p style="margin:0;color:var(--sub-ink);font-size:13px;line-height:1.65;max-width:580px">Advisory guidance, executive council officers, batch committee representatives, and the editorial team for the 2026 / 2027 term.</p>
+    <div class="hero-art"><div class="orb"><div class="orb-logo-frame"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA Logo"></div></div><div class="float-card fc1"><b>MLS</b>Learn · Lead</div><div class="float-card fc2"><b>AHS · USJ</b>Allied Health</div></div>
+  </div></section>
+  <div class="wrap stats"><div class="stat"><strong>Learn</strong><span>Academic excellence</span></div><div class="stat"><strong>Connect</strong><span>Student community</span></div><div class="stat"><strong>Contribute</strong><span>Impact beyond campus</span></div></div>
+  <section id="about"><div class="wrap about-grid"><div><div class="kicker">Who we are</div><h2>A community built around science and service.</h2><p>Bringing together MLS undergraduates for academic growth and community service.</p></div><div class="about-panel"><span class="pill">Our purpose</span><h3>Empowering future laboratory professionals.</h3><p>Learn, share ideas, and build skills together.</p></div></div></section>
+  <section id="activities"><div class="wrap"><div class="section-head"><div><div class="kicker">What we do</div><h2>Explore our community</h2></div><p>Academic, outreach, and student life initiatives.</p></div><div class="grid3">
+    <article class="card"><div class="icon">🔬</div><h3>Academic &amp; Scientific</h3><p>Research awareness and academic sessions.</p></article>
+    <article class="card"><div class="icon">🤝</div><h3>Community Outreach</h3><p>Public health and volunteering programs.</p></article>
+    <article class="card"><div class="icon">🎓</div><h3>Student Life</h3><p>Collaborations and student events.</p></article>
+  </div></div></section>
+  <section id="members"><div class="wrap">
+    <div class="section-head"><div><div class="kicker">Leadership &amp; Representation</div><h2>Members · 2026 / 2027</h2></div><p>Tap any group chip to open the directory.</p></div>
+    <div class="members-entry-box">
+      <div><div class="tag">2026 / 2027 Term · Directory</div><h3 style="margin:6px 0 8px;color:var(--accent-text)">Advisors, Council, Committee &amp; Editorial Team</h3>
         <div class="members-entry-meta">
           <button type="button" class="members-chip" onclick="openMembersModal('advisors')">Advisors (1)</button>
           <button type="button" class="members-chip" onclick="openMembersModal('council')">Council Members (8)</button>
@@ -447,422 +207,124 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
           <button type="button" class="members-chip" onclick="openMembersModal('editorial')">Editorial Team (4)</button>
         </div>
       </div>
-      <div class="members-entry-footer">
-        <span style="font-size:12px;color:var(--muted-ink);font-weight:700">Tap to open member list</span>
-        <button type="button" class="btn" onclick="openMembersModal('advisors')">Open Members ↗</button>
-      </div>
+      <div class="members-entry-footer"><span>Tap to open member list</span><button type="button" class="btn" onclick="openMembersModal('advisors')">Open Members ↗</button></div>
     </div>
+  </div></section>
+  <section id="magazine"><div class="wrap"><div class="section-head"><div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div><p>Read SYNAPSE (41 pages) directly below or open the PDF in a new tab.</p></div><div class="grid3">
+    <article class="card issue" onclick="window.open('/synapses-web.pdf','_blank','noopener')"><div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>41 pages · PDF edition</em></div><div class="issue-info"><h3>Official MLS Magazine</h3><p>Tap to open the full PDF directly.</p><span class="text-link">Open PDF ↗</span></div></article>
+    <article class="card" onclick="document.getElementById('magazine-viewer').scrollIntoView({behavior:'smooth'})"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Scientific articles from laboratory medicine.</p><span class="text-link">Jump to reader ↓</span></article>
+    <article class="card" onclick="window.open('/synapses-web.pdf','_blank','noopener')"><div class="icon">✍️</div><h3>Student Voices</h3><p>Stories and creative contributions.</p><span class="text-link">Download / View ↗</span></article>
   </div>
-</section>
-
-<section class="blue-bg-anim" id="magazine"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">Upcoming Publication</div><h2>MLS Digital Magazine</h2></div><p>Our official digital magazine has not been released yet, stay tuned for our upcoming first edition.</p></div><div class="grid3">
-<article class="card issue reveal"><div class="cover"><small>MLS ASSOCIATION · UPCOMING</small><strong>COMING<br>SOON</strong><em>First digital edition in preparation · Not yet released</em></div><div class="issue-info"><div class="tag">Status · Not yet released</div><h3>Official MLS Magazine</h3><p>Not released yet. Our upcoming digital publication will feature student articles and scientific insights.</p><a class="text-link" href="mailto:mlssausjp@gmail.com?subject=MLS%20Magazine%20Contribution%20Enquiry">Enquire about contributing ↗</a></div></article>
-<article class="card reveal"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Upcoming scientific articles and topics from laboratory medicine, launching with our first issue.</p><a class="text-link" href="mailto:mlssausjp@gmail.com?subject=MLS%20Magazine%20Scientific%20Article">Coming soon · Share topic ↗</a></article>
-<article class="card reveal"><div class="icon">✍️</div><h3>Student Voices</h3><p>Future student stories, reflections, and creative contributions, submissions &amp; launch coming soon.</p><a class="text-link" href="mailto:mlssausjp@gmail.com?subject=MLS%20Magazine%20Student%20Voice%20Idea">Contribute an idea ↗</a></article>
-</div></div></section>
-
-<section class="blue-bg-anim" id="events"><div class="wrap"><div class="section-head reveal"><div><div class="kicker">Stay connected</div><h2>News &amp; upcoming events</h2></div><p>Official announcements, inaugural milestones, and upcoming student sessions.</p></div><div class="grid3">
-<article class="card event reveal" onclick="openInaugurationModal()" style="flex-direction:column;align-items:flex-start;gap:12px">
-  <div style="display:flex;gap:14px;align-items:center;width:100%">
-    <div class="date"><div><b>12</b><small>NOV</small></div></div>
-    <div>
-      <div class="tag">Milestone · Completed</div>
-      <h3 style="margin-top:4px">Inaugural General Meeting</h3>
-      <p>3:00 PM – 4:00 PM · DBS Main Hall, USJ</p>
-    </div>
-  </div>
-  <img src="inauguration.jpg" alt="MLSSA Inauguration Meeting Poster" loading="lazy" style="width:100%;border-radius:14px;border:1px solid var(--card-border);object-fit:cover;max-height:220px" onerror="this.style.display='none';">
-  <span class="text-link" style="margin-top:0">Read announcement ↗</span>
-</article>
-<article class="card event reveal"><div class="date"><div><b>—</b><small>DATE</small></div></div><div><h3>Scientific sessions</h3><p>Details will be announced soon.</p></div></article>
-<article class="card event reveal"><div class="date"><div><b>—</b><small>DATE</small></div></div><div><h3>Student activities</h3><p>Stay tuned for upcoming activities.</p></div></article>
-</div></div></section>
-
-<section class="blue-bg-anim" id="contact"><div class="wrap"><div class="cta reveal"><div><div class="kicker" style="color:#00f5ff">Be part of the community</div><h2>Let's connect through science.</h2><p>Reach us at mlssausjp@gmail.com or follow our official social channels for updates, events, and upcoming publications.</p></div><div class="social-row"><a class="btn" href="mailto:mlssausjp@gmail.com">Email us ↗</a><a class="btn" href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a><a class="btn" href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram ↗</a><a class="btn" href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn ↗</a><button type="button" class="btn secondary" onclick="openQrModal()">QR Code ↗</button></div></div></div></section>
-</main>
-
-<!-- Members Directory Modal -->
-<div class="members-modal" id="membersModal" role="dialog" aria-modal="true" aria-labelledby="membersModalTitle" onclick="if(event.target===this)closeMembersModal()">
-  <div class="members-modal-panel">
-    <div class="members-modal-head">
+  <div class="magazine-reader" id="magazine-viewer">
+    <div class="magazine-reader-head">
       <div>
-        <h3 id="membersModalTitle">MLSSA Members · 2026 / 2027</h3>
-        <small>Faculty of Allied Health Sciences · University of Sri Jayewardenepura</small>
+        <div class="tag">SYNAPSE · synapses-web.pdf</div>
+        <strong>Interactive PDF Viewer</strong>
       </div>
-      <button type="button" class="modal-close-btn" id="closeMembersBtn" aria-label="Close members directory" onclick="closeMembersModal()">✕</button>
+      <div class="magazine-reader-actions">
+        <a class="btn" href="/synapses-web.pdf" target="_blank" rel="noopener">Open Full PDF ↗</a>
+        <a class="btn secondary" href="/synapses-web.pdf" download="synapses-web.pdf">Download PDF</a>
+      </div>
     </div>
-    <div class="members-tabs" role="tablist" id="membersTabsBar">
-      <button type="button" class="members-tab-btn active" id="tabAdvisors" role="tab" aria-selected="true" onclick="switchMembersTab('advisors')">Advisors (1)</button>
-      <button type="button" class="members-tab-btn" id="tabCouncil" role="tab" aria-selected="false" onclick="switchMembersTab('council')">Council Members (8)</button>
-      <button type="button" class="members-tab-btn" id="tabCommittee" role="tab" aria-selected="false" onclick="switchMembersTab('committee')">Committee Members (8)</button>
-      <button type="button" class="members-tab-btn" id="tabEditorial" role="tab" aria-selected="false" onclick="switchMembersTab('editorial')">Editorial Team (4)</button>
+    <iframe class="magazine-frame" src="/synapses-web.pdf#view=FitH" title="SYNAPSE MLS Digital Magazine PDF"></iframe>
+  </div>
+  </div></section>
+  <section id="events"><div class="wrap"><div class="section-head"><div><div class="kicker">Stay connected</div><h2>News &amp; upcoming events</h2></div><p>Official announcements and milestones.</p></div><div class="grid3">
+    <article class="card event" onclick="openInaugurationModal()" style="flex-direction:column;align-items:flex-start;gap:12px">
+      <div style="display:flex;gap:14px;align-items:center"><div class="date"><b>12</b><small>NOV</small></div><div><div class="tag">Completed</div><h3>Inaugural General Meeting</h3><p>3:00 PM – 4:00 PM · DBS Main Hall</p></div></div>
+      <img src="inauguration.jpg" alt="Inauguration Poster" loading="lazy" style="width:100%;border-radius:14px;max-height:200px;object-fit:cover" onerror="this.style.display='none'">
+    </article>
+    <article class="card event"><div class="date"><b>—</b><small>DATE</small></div><div><h3>Scientific sessions</h3><p>Announced soon.</p></div></article>
+    <article class="card event"><div class="date"><b>—</b><small>DATE</small></div><div><h3>Student activities</h3><p>Stay tuned.</p></div></article>
+  </div></div></section>
+  <section id="contact"><div class="wrap"><div class="cta"><div><div class="kicker" style="color:#00f5ff">Be part of the community</div><h2>Let's connect through science.</h2><p>mlssausjp@gmail.com</p></div><div class="social-row">
+    <a class="btn" href="mailto:mlssausjp@gmail.com">Email us ↗</a>
+    <a class="btn" href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a>
+    <a class="btn" href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram ↗</a>
+    <a class="btn" href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <button type="button" class="btn secondary" onclick="openQrModal()">QR Code ↗</button>
+  </div></div></div></section>
+</main>
+<div class="members-modal" id="membersModal" onclick="if(event.target===this)closeMembersModal()">
+  <div class="members-modal-panel">
+    <div class="members-modal-head"><div><h3>MLSSA Members · 2026 / 2027</h3><small>Faculty of Allied Health Sciences · USJ</small></div><button type="button" class="modal-close-btn" onclick="closeMembersModal()">✕</button></div>
+    <div class="members-tabs" id="membersTabsBar">
+      <button type="button" class="members-tab-btn active" id="tabAdvisors" onclick="switchMembersTab('advisors')">Advisors (1)</button>
+      <button type="button" class="members-tab-btn" id="tabCouncil" onclick="switchMembersTab('council')">Council Members (8)</button>
+      <button type="button" class="members-tab-btn" id="tabCommittee" onclick="switchMembersTab('committee')">Committee Members (8)</button>
+      <button type="button" class="members-tab-btn" id="tabEditorial" onclick="switchMembersTab('editorial')">Editorial Team (4)</button>
     </div>
     <div class="members-modal-body" id="membersModalBody"></div>
   </div>
 </div>
-
-<!-- Inauguration Announcement Modal -->
-<div class="members-modal" id="eventModal" role="dialog" aria-modal="true" aria-labelledby="eventModalTitle" onclick="if(event.target===this)closeEventModal()">
-  <div class="members-modal-panel" style="width:min(560px,100%)">
-    <div class="members-modal-head">
-      <div>
-        <h3 id="eventModalTitle">Inaugural General Meeting · MLSSA</h3>
-        <small>Thursday, 12 November 2026 · 3:00 PM – 4:00 PM · DBS Main Hall</small>
-      </div>
-      <button type="button" class="modal-close-btn" aria-label="Close announcement" onclick="closeEventModal()">✕</button>
-    </div>
-    <div class="members-modal-body" style="line-height:1.75;font-size:13.5px;color:var(--sub-ink)">
-      <p style="margin-top:0">We are thrilled to invite every single one of you to the Inaugural General Meeting &amp; Installation of the Inaugural Council of the Medical Laboratory Sciences Students' Association (MLSSA).</p>
-      <p>This is more than just an official event—it is the launch of a unified platform created by us, for us. From first years to final years, your voice, presence, and ideas will shape the future of this association.</p>
-      <p style="margin-bottom:0"><strong>Venue:</strong> Lecture Hall of the Department of Basic Sciences (DBS Main Hall)<br><strong>Tags:</strong> #Inauguration #NewChapter #MLSSA #FAHS</p>
-    </div>
+<div class="members-modal" id="eventModal" onclick="if(event.target===this)closeEventModal()">
+  <div class="members-modal-panel" style="width:min(540px,100%)">
+    <div class="members-modal-head"><div><h3>Inaugural General Meeting · MLSSA</h3><small>12 November 2026 · DBS Main Hall</small></div><button type="button" class="modal-close-btn" onclick="closeEventModal()">✕</button></div>
+    <div class="members-modal-body"><p>Inaugural General Meeting &amp; Installation of the Inaugural Council of MLSSA.</p></div>
   </div>
 </div>
-
-<!-- QR Code Share Modal -->
-<div class="members-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" onclick="if(event.target===this)closeQrModal()">
+<div class="members-modal" id="qrModal" onclick="if(event.target===this)closeQrModal()">
   <div class="members-modal-panel qr-panel">
-    <div class="members-modal-head">
-      <div><h3 id="qrModalTitle">Share Website QR</h3><small>Scan to open MLSSA USJ</small></div>
-      <button type="button" class="modal-close-btn" aria-label="Close QR popup" onclick="closeQrModal()">✕</button>
-    </div>
-    <div class="members-modal-body">
-      <div class="qr-content">
-        <div class="qr-img-wrap"><img id="qrCodeImg" src="" alt="QR code to open this website"></div>
-        <p class="qr-url-text" id="qrUrlText"></p>
-        <div class="qr-actions">
-          <button type="button" class="btn" id="copyUrlBtn" onclick="copySiteUrl()">Copy Link</button>
-          <a class="btn secondary" id="downloadQrLink" href="#" download="mlssa-usj-qr.png" target="_blank" rel="noopener">Open QR</a>
-        </div>
-      </div>
-    </div>
+    <div class="members-modal-head"><div><h3>Share Website QR</h3><small>Scan to open MLSSA USJ</small></div><button type="button" class="modal-close-btn" onclick="closeQrModal()">✕</button></div>
+    <div class="members-modal-body"><div class="qr-content"><div class="qr-img-wrap"><img id="qrCodeImg" src="" alt="QR"></div><p class="qr-url-text" id="qrUrlText"></p><button type="button" class="btn" id="copyUrlBtn" onclick="copySiteUrl()">Copy Link</button></div></div>
   </div>
 </div>
-
-<button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Scroll back to top" title="Back to top">
-  <svg class="scroll-ring-svg" viewBox="0 0 48 48" aria-hidden="true"><circle class="scroll-ring-track" cx="24" cy="24" r="20"></circle><circle class="scroll-ring-fill" id="scrollRingFill" cx="24" cy="24" r="20"></circle></svg>
-  <span class="scroll-top-arrow">↑</span>
-</button>
-
-<nav class="mobile-quickjump" aria-label="Quick section jump">
-  <a href="#about">About</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#contact">Contact</a>
-</nav>
-
-<footer><div class="wrap"><div class="foot"><div><a class="brand" href="#home"><img class="logo-img" src="logo.png.jpg" alt="MLSSA USJ Logo"><span>Medical Laboratory Sciences Students’ Association,<small>University of Sri Jayewardenepura</small></span></a><p>A student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p></div><div class="foot-links"><a href="#about">About</a><a href="#activities">Activities</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="mailto:mlssausjp@gmail.com">mlssausjp@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="copyright">© <span id="year"></span> Medical Laboratory Sciences Students’ Association, University of Sri Jayewardenepura. All rights reserved. <span style="float:right">Built for the MLS community.</span></div></div></footer>
-
+<button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Back to top">↑</button>
+<nav class="mobile-quickjump"><a href="#about">About</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#contact">Contact</a></nav>
+<footer><div class="wrap">
+  <div class="foot">
+    <div><a class="foot-brand-mini" href="#home"><img src="logo.png.jpg" alt="MLSSA Logo"><span>Medical Laboratory Sciences Student Association</span></a><p>A student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p></div>
+    <div class="foot-links"><a href="#about">About</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="mailto:mlssausjp@gmail.com">mlssausjp@gmail.com</a></div>
+  </div>
+  <div class="copyright"><span>© <span id="year"></span> Medical Laboratory Sciences Student Association, University of Sri Jayewardenepura. All rights reserved.</span><span>Built for the MLS community.</span></div>
+</div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.addEventListener('visibilitychange', ()=>document.body.classList.toggle('tab-hidden', document.hidden));
-
-const advisorsList=[
-  {
-    name:'Dr. L. G. T. Darshana',
-    role:'Advisor, MLSSA',
-    qualification:'B.Sc.(Hons) Medical Laboratory Sciences, PhD',
-    bio:'Head, Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.',
-    photo:'Darshana.JPG'
-  }
-];
-
+const advisorsList=[{name:'Dr. L. G. T. Darshana',role:'Advisor, MLSSA',qualification:'B.Sc.(Hons) Medical Laboratory Sciences, PhD',bio:'Head, Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.',photo:'Darshana.JPG'}];
 const councilMembersList=[
-  {name:'Vikasitha Chiranjaya', role:'President', photo:'Vikasitha .JPEG'},
-  {name:'Dinethma Hatharasinghe', role:'Vice President', photo:'Dinethma .PNG'},
-  {name:'Pasindu Malshan', role:'Secretary', photo:'Pasindu.JPG'},
-  {name:'Minoli Nimnadi', role:'Assistant Secretary', photo:'R.M.Nimnadi.JPEG'},
-  {
-    name:'Dr. B. A. G. Chathuranga',
-    role:'Senior Treasurer, MLSSA',
-    qualification:'B.Sc.(Hons) Medical Laboratory Sciences, PhD',
-    bio:'Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.',
-    photo:'Chathuranga.JPG'
-  },
-  {name:'Rashmi Ravindya', role:'Junior Treasurer', photo:'Rashmi.JPG'},
-  {name:'Reshan Lakshitha', role:'Graphic Editor', photo:'Reshan.JPG'},
-  {name:'Poorna Miyusara', role:'Content Editor', photo:'Poorna.JPG'}
+  {name:'Vikasitha Chiranjaya',role:'President',photo:'Vikasitha .JPEG'},
+  {name:'Dinethma Hatharasinghe',role:'Vice President',photo:'Dinethma .PNG'},
+  {name:'Pasindu Malshan',role:'Secretary',photo:'Pasindu.JPG'},
+  {name:'Minoli Nimnadi',role:'Assistant Secretary',photo:'R.M.Nimnadi.JPEG'},
+  {name:'Dr. B. A. G. Chathuranga',role:'Senior Treasurer, MLSSA',qualification:'B.Sc.(Hons) Medical Laboratory Sciences, PhD',bio:'Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.',photo:'Chathuranga.JPG'},
+  {name:'Rashmi Ravindya',role:'Junior Treasurer',photo:'Rashmi.JPG'},
+  {name:'Reshan Lakshitha',role:'Graphic Editor',photo:'Reshan.JPG'},
+  {name:'Poorna Miyusara',role:'Content Editor',photo:'Poorna.JPG'}
 ];
-
 const committeeMembersList=[
-  {name:'Lakdin Dahanayake', role:'1st Year', photo:'Lakdin.JPEG'},
-  {name:'Hansi Agalakada', role:'1st Year', photo:'Hansi.JPG'},
-  {name:'Dinuka Dewinda', role:'2nd Year', photo:'Dinuka.JPG'},
-  {name:'Fathima Misna', role:'2nd Year', photo:'Misna.JPG'},
-  {name:'Muheeba Mulafar', role:'3rd Year', photo:'Muheeba.PNG'},
-  {name:'Dasini Nethanya', role:'3rd Year', photo:'Dasini.PNG'},
-  {name:'Minindu Tharinda', role:'4th Year', photo:'Minindu.JPG'},
-  {name:'Erandi Dissanayake', role:'4th Year', photo:'Erandi.JPG'}
+  {name:'Lakdin Dahanayake',role:'1st Year',photo:'Lakdin.JPEG'},{name:'Hansi Agalakada',role:'1st Year',photo:'Hansi.JPG'},
+  {name:'Dinuka Dewinda',role:'2nd Year',photo:'Dinuka.JPG'},{name:'Fathima Misna',role:'2nd Year',photo:'Misna.JPG'},
+  {name:'Muheeba Mulafar',role:'3rd Year',photo:'Muheeba.PNG'},{name:'Dasini Nethanya',role:'3rd Year',photo:'Dasini.PNG'},
+  {name:'Minindu Tharinda',role:'4th Year',photo:'Minindu.JPG'},{name:'Erandi Dissanayake',role:'4th Year',photo:'Erandi.JPG'}
 ];
-
 const editorialTeamList=[
-  {name:'Poorna Miyusara', role:'Editorial Board', photo:'Poorna.JPG'},
-  {name:'Reshan Lakshitha', role:'Editorial Board', photo:'Reshan.JPG'},
-  {name:'Nafly Ahamed', role:'Editorial Board', photo:'Nafly.JPG'},
-  {name:'Rizah Ahamed', role:'Editorial Board', photo:'Rizah.JPG'}
+  {name:'Poorna Miyusara',role:'Editorial Board',photo:'Poorna.JPG'},{name:'Reshan Lakshitha',role:'Editorial Board',photo:'Reshan.JPG'},
+  {name:'Nafly Ahamed',role:'Editorial Board',photo:'Nafly.JPG'},{name:'Rizah Ahamed',role:'Editorial Board',photo:'Rizah.JPG'}
 ];
-
-const membersModalEl=document.getElementById('membersModal');
-const membersModalBodyEl=document.getElementById('membersModalBody');
-const membersTabsBarEl=document.getElementById('membersTabsBar');
-const tabAdvisorsEl=document.getElementById('tabAdvisors');
-const tabCouncilEl=document.getElementById('tabCouncil');
-const tabCommitteeEl=document.getElementById('tabCommittee');
-const tabEditorialEl=document.getElementById('tabEditorial');
-const qrModalEl=document.getElementById('qrModal');
-const eventModalEl=document.getElementById('eventModal');
-let lastFocusedBeforeModal=null, activeSpotlightMember=null, touchStartX=0;
-
-function getGroupByTab(tabName){
-  if(tabName==='advisors') return {list: advisorsList, isEditorial: false};
-  if(tabName==='editorial') return {list: editorialTeamList, isEditorial: true};
-  if(tabName==='committee') return {list: committeeMembersList, isEditorial: false};
-  return {list: councilMembersList, isEditorial: false};
+const membersModalEl=document.getElementById('membersModal'),membersModalBodyEl=document.getElementById('membersModalBody'),membersTabsBarEl=document.getElementById('membersTabsBar'),eventModalEl=document.getElementById('eventModal'),qrModalEl=document.getElementById('qrModal');
+let activeSpotlight=null;
+function getGroup(tab){return tab==='advisors'?advisorsList:tab==='editorial'?editorialTeamList:tab==='committee'?committeeMembersList:councilMembersList;}
+function switchMembersTab(tab){
+  ['advisors','council','committee','editorial'].forEach(t=>{const el=document.getElementById('tab'+t[0].toUpperCase()+t.slice(1));if(el)el.classList.toggle('active',t===tab);});
+  activeSpotlight=null;if(membersTabsBarEl)membersTabsBarEl.style.display='flex';
+  const list=getGroup(tab);
+  membersModalBodyEl.innerHTML='<div class="members-list-grid">'+list.map((m,i)=>`<button type="button" class="member-item-card" onclick="openSpotlight('${tab}',${i})"><span class="member-card-left"><img class="member-item-photo" src="${encodeURI(m.photo)}" alt="${m.name}" onerror="this.src='logo.png.jpg'"><span><span class="member-item-name" style="display:block">${m.name}</span><span class="member-item-role" style="display:block">${m.role}</span></span></span><span class="member-view-hint">View ↗</span></button>`).join('')+'</div>';
 }
-
-function renderMembersGroup(list, isEditorial=false, tabName='advisors'){
-  if(!membersModalBodyEl) return;
-  if(membersTabsBarEl) membersTabsBarEl.style.display='flex';
-  activeSpotlightMember=null;
-
-  const html=list.map((item, idx)=>`
-    <button type="button" class="member-item-card" onclick="openMemberSpotlight('${tabName}', ${idx})">
-      <span class="member-card-left">
-        <img class="member-item-photo" src="${encodeURI(item.photo)}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='logo.png.jpg';">
-        <span class="member-item-info">
-          <span class="member-item-name" style="display:block">${item.name}</span>
-          <span class="member-item-role" style="display:block">${item.role}</span>
-        </span>
-      </span>
-      <span class="member-view-hint">View ↗</span>
-    </button>
-  `).join('');
-  const noteHtml = isEditorial ? `<div class="editorial-note">Editorial Team · 2026 / 2027 Term.</div>` : '';
-  membersModalBodyEl.innerHTML=`<div class="members-list-grid">${html}</div>${noteHtml}`;
+function openSpotlight(tab,i){
+  const list=getGroup(tab),m=list[i];if(!m)return;activeSpotlight={tab,i};if(membersTabsBarEl)membersTabsBarEl.style.display='none';
+  membersModalBodyEl.innerHTML=`<div class="member-spotlight-box" onclick="switchMembersTab('${tab}')"><div class="member-spotlight-toprow"><button type="button" class="spotlight-back-btn" onclick="event.stopPropagation();switchMembersTab('${tab}')">← Back</button><span class="spotlight-counter">${i+1} / ${list.length}</span></div><div class="spotlight-photo-stage"><button type="button" class="spotlight-nav-btn" onclick="event.stopPropagation();openSpotlight('${tab}',${(i-1+list.length)%list.length})">‹</button><div class="member-spotlight-photo-wrap"><img class="member-spotlight-photo" src="${encodeURI(m.photo)}" alt="${m.name}" onerror="this.src='logo.png.jpg'"></div><button type="button" class="spotlight-nav-btn" onclick="event.stopPropagation();openSpotlight('${tab}',${(i+1)%list.length})">›</button></div><h4 class="member-spotlight-name">${m.name}</h4><div class="member-spotlight-role">${m.role}</div>${m.qualification?`<div class="member-spotlight-qual">${m.qualification}</div>`:''}${m.bio?`<div class="member-spotlight-bio">${m.bio}</div>`:''}</div>`;
 }
-
-function stepSpotlight(delta){
-  if(!activeSpotlightMember) return;
-  const {tabName, index} = activeSpotlightMember;
-  const {list} = getGroupByTab(tabName);
-  openMemberSpotlight(tabName, (index + delta + list.length) % list.length);
-}
-
-function openMemberSpotlight(tabName, index){
-  const {list} = getGroupByTab(tabName);
-  const member = list[index];
-  if(!member || !membersModalBodyEl) return;
-
-  activeSpotlightMember = {tabName, index};
-  if(membersTabsBarEl) membersTabsBarEl.style.display='none';
-
-  const qualHtml = member.qualification ? `<div class="member-spotlight-qual">${member.qualification}</div>` : '';
-  const bioHtml = member.bio ? `<div class="member-spotlight-bio">${member.bio}</div>` : '';
-
-  membersModalBodyEl.innerHTML=`
-    <div class="member-spotlight-box" id="spotlightBox" role="button" tabindex="0" aria-label="Tap anywhere to return to members list" onclick="switchMembersTab('${tabName}')">
-      <div class="spotlight-anim-bg" aria-hidden="true">
-        <div class="spotlight-ring"></div><div class="spotlight-ring ring-2"></div>
-        <div class="spotlight-mini-orb o1"></div><div class="spotlight-mini-orb o2"></div>
-        <div class="spotlight-mini-orb o3"></div><div class="spotlight-mini-orb o4"></div>
-      </div>
-      <div class="member-spotlight-content">
-        <div class="member-spotlight-toprow">
-          <button type="button" class="spotlight-back-btn" onclick="event.stopPropagation();switchMembersTab('${tabName}')">← Back to List</button>
-          <span class="spotlight-counter">${index + 1} / ${list.length}</span>
-        </div>
-        <div class="spotlight-photo-stage">
-          <button type="button" class="spotlight-nav-btn" aria-label="Previous member" onclick="event.stopPropagation();stepSpotlight(-1)">‹</button>
-          <div class="member-spotlight-photo-wrap"><img class="member-spotlight-photo" src="${encodeURI(member.photo)}" alt="${member.name}" onerror="this.onerror=null;this.src='logo.png.jpg';"></div>
-          <button type="button" class="spotlight-nav-btn" aria-label="Next member" onclick="event.stopPropagation();stepSpotlight(1)">›</button>
-        </div>
-        <h4 class="member-spotlight-name">${member.name}</h4>
-        <div class="member-spotlight-role">${member.role}</div>
-        ${qualHtml}
-        ${bioHtml}
-        <p class="member-spotlight-sub">Swipe left/right for next · Tap anywhere to go back</p>
-      </div>
-    </div>
-  `;
-
-  const box = document.getElementById('spotlightBox');
-  if(box){
-    box.addEventListener('touchstart', (e)=>{ touchStartX = e.changedTouches[0].screenX; }, {passive:true});
-    box.addEventListener('touchend', (e)=>{
-      const diff = e.changedTouches[0].screenX - touchStartX;
-      if(Math.abs(diff) > 45){ e.stopPropagation(); stepSpotlight(diff < 0 ? 1 : -1); }
-    }, {passive:true});
-  }
-}
-
-function switchMembersTab(tabName){
-  const isAdvisors=tabName==='advisors', isCommittee=tabName==='committee', isEditorial=tabName==='editorial', isCouncil=!isAdvisors && !isCommittee && !isEditorial;
-  if(tabAdvisorsEl){tabAdvisorsEl.classList.toggle('active',isAdvisors);tabAdvisorsEl.setAttribute('aria-selected',String(isAdvisors));}
-  if(tabCouncilEl){tabCouncilEl.classList.toggle('active',isCouncil);tabCouncilEl.setAttribute('aria-selected',String(isCouncil));}
-  if(tabCommitteeEl){tabCommitteeEl.classList.toggle('active',isCommittee);tabCommitteeEl.setAttribute('aria-selected',String(isCommittee));}
-  if(tabEditorialEl){tabEditorialEl.classList.toggle('active',isEditorial);tabEditorialEl.setAttribute('aria-selected',String(isEditorial));}
-  const {list, isEditorial: flagEd} = getGroupByTab(tabName);
-  renderMembersGroup(list, flagEd, tabName);
-}
-
-function openMembersModal(tabName='advisors'){
-  if(!membersModalEl) return;
-  lastFocusedBeforeModal=document.activeElement;
-  switchMembersTab(tabName);
-  membersModalEl.classList.add('open');
-  document.body.classList.add('modal-open');
-}
-function closeMembersModal(){
-  if(!membersModalEl || !membersModalEl.classList.contains('open')) return;
-  membersModalEl.classList.remove('open');
-  document.body.classList.remove('modal-open');
-  activeSpotlightMember=null;
-  if(lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus==='function') lastFocusedBeforeModal.focus();
-}
-function openInaugurationModal(){ if(eventModalEl){ eventModalEl.classList.add('open'); document.body.classList.add('modal-open'); } }
-function closeEventModal(){ if(eventModalEl){ eventModalEl.classList.remove('open'); document.body.classList.remove('modal-open'); } }
-function openQrModal(){
-  if(!qrModalEl) return;
-  const pageUrl = window.location.origin + window.location.pathname;
-  const qrSrc = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=' + encodeURIComponent(pageUrl);
-  document.getElementById('qrCodeImg').src = qrSrc;
-  document.getElementById('qrUrlText').textContent = pageUrl;
-  document.getElementById('downloadQrLink').href = qrSrc;
-  document.getElementById('copyUrlBtn').textContent = 'Copy Link';
-  qrModalEl.classList.add('open');
-  document.body.classList.add('modal-open');
-}
-function closeQrModal(){ if(qrModalEl){ qrModalEl.classList.remove('open'); document.body.classList.remove('modal-open'); } }
-function copySiteUrl(){
-  const pageUrl = window.location.origin + window.location.pathname;
-  const btn = document.getElementById('copyUrlBtn');
-  if(navigator.clipboard) navigator.clipboard.writeText(pageUrl).then(()=>{ btn.textContent='Copied!'; });
-  else btn.textContent='Copy manually';
-}
-
-const brandTopLinkEl=document.getElementById('brandTopLink');
-if(brandTopLinkEl) brandTopLinkEl.addEventListener('click',(e)=>{ e.preventDefault(); window.scrollTo({top:0,behavior:prefersReducedMotion?'auto':'smooth'}); });
-
-const themeSelectEl=document.getElementById('themeSelect');
-const metaThemeEl=document.querySelector('meta[name="theme-color"]');
-function setSiteTheme(mode){
-  const theme=mode==='light'?'light':'dark';
-  document.documentElement.setAttribute('data-theme',theme);
-  if(themeSelectEl && themeSelectEl.value!==theme) themeSelectEl.value=theme;
-  if(metaThemeEl) metaThemeEl.setAttribute('content',theme==='light'?'#e8f1f8':'#07111f');
-  try{localStorage.setItem('mlssa_theme',theme);}catch(_){}
-}
-try{const savedTheme=localStorage.getItem('mlssa_theme');if(savedTheme) setSiteTheme(savedTheme);}catch(_){}
-
-const navLinksEl=document.getElementById('navlinks');
-const menuBtnEl=document.getElementById('menuBtn');
-function toggleNavMenu(forceState){
-  const nextState=typeof forceState==='boolean'?forceState:!navLinksEl.classList.contains('open');
-  navLinksEl.classList.toggle('open',nextState);
-  if(menuBtnEl) menuBtnEl.setAttribute('aria-expanded',String(nextState));
-}
-document.querySelectorAll('#navlinks a').forEach(a=>a.addEventListener('click',()=>toggleNavMenu(false)));
-
-const sectionIds=['home','about','activities','members','magazine','events','contact'];
-document.addEventListener('keydown',(e)=>{
-  if(e.key==='Escape'){
-    if(eventModalEl && eventModalEl.classList.contains('open')){ closeEventModal(); return; }
-    if(qrModalEl && qrModalEl.classList.contains('open')){ closeQrModal(); return; }
-    if(membersModalEl && membersModalEl.classList.contains('open')){
-      if(activeSpotlightMember) switchMembersTab(activeSpotlightMember.tabName);
-      else closeMembersModal();
-      return;
-    }
-    toggleNavMenu(false);
-  }
-  if(activeSpotlightMember){
-    if(e.key==='ArrowRight') stepSpotlight(1);
-    if(e.key==='ArrowLeft') stepSpotlight(-1);
-  }
-});
-
-const navAnchors=document.querySelectorAll('#navlinks a');
-const quickJumpAnchors=document.querySelectorAll('.mobile-quickjump a');
-const trackedSections=sectionIds.map(id=>document.getElementById(id)).filter(Boolean);
-function updateActiveNavLink(){
-  const scrollPos=(window.scrollY||document.documentElement.scrollTop)+140;
-  let currentId='home';
-  for(const sec of trackedSections){ if(sec.offsetTop<=scrollPos) currentId=sec.id; }
-  if((window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24)) currentId='contact';
-  navAnchors.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+currentId));
-  quickJumpAnchors.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+currentId));
-}
-
-function typeSingleChar(el, text, intervalMs){
-  return new Promise((resolve)=>{
-    if(!el){resolve();return;}
-    if(prefersReducedMotion){el.textContent=text;resolve();return;}
-    el.textContent='';el.classList.add('typing-cursor');
-    let i=0;
-    const timer=setInterval(()=>{ el.textContent+=text.charAt(i);i++; if(i>=text.length){clearInterval(timer);el.classList.remove('typing-cursor');resolve();} },intervalMs);
-  });
-}
-function typeHeroHeadlineSmooth(el, intervalMs){
-  return new Promise((resolve)=>{
-    if(!el){resolve();return;}
-    const segments=[{text:'Science that',span:false},{br:true},{text:'connects.',span:true},{br:true},{text:'People who care.',span:false}];
-    if(prefersReducedMotion){el.innerHTML='Science that<br><span>connects.</span><br>People who care.';resolve();return;}
-    el.innerHTML='';el.classList.add('typing-cursor');
-    let segIdx=0, charIdx=0, currentSpan=null;
-    const timer=setInterval(()=>{
-      if(segIdx>=segments.length){clearInterval(timer);el.classList.remove('typing-cursor');resolve();return;}
-      const seg=segments[segIdx];
-      if(seg.br){el.appendChild(document.createElement('br'));segIdx++;charIdx=0;currentSpan=null;return;}
-      if(seg.span && !currentSpan){currentSpan=document.createElement('span');el.appendChild(currentSpan);}
-      (seg.span?currentSpan:el).appendChild(document.createTextNode(seg.text.charAt(charIdx)));
-      charIdx++;
-      if(charIdx>=seg.text.length){segIdx++;charIdx=0;currentSpan=null;}
-    },intervalMs);
-  });
-}
-let isTypingRunning=false;
-const originalDescText="Welcome to the Medical Laboratory Sciences Students’ Association of the University of Sri Jayewardenepura, a student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.";
-async function runIntroTypewriter(){
-  if(isTypingRunning) return;
-  isTypingRunning=true;
-  await typeSingleChar(document.getElementById('typeBrand'), "Medical Laboratory Sciences Students’ Association,", 45);
-  typeSingleChar(document.getElementById('typeSub'), "University of Sri Jayewardenepura", 42);
-  await typeSingleChar(document.getElementById('typeEyebrow'), "Faculty of Allied Health Sciences · USJ", 42);
-  await typeHeroHeadlineSmooth(document.getElementById('typeHeroTitle'), 62);
-  await typeSingleChar(document.getElementById('typeHeroDesc'), originalDescText, 24);
-  isTypingRunning=false;
-}
-window.addEventListener('DOMContentLoaded', ()=>{ runIntroTypewriter(); });
-
-const progressBar=document.getElementById('scrollProgress');
-const scrollTopFabEl=document.getElementById('scrollTopFab');
-const scrollRingFillEl=document.getElementById('scrollRingFill');
-const SCROLL_RING_CIRCUMFERENCE = 2 * Math.PI * 20;
-const bioScrollTrack=document.getElementById('bioScrollTrack');
-const revealEls=document.querySelectorAll('.reveal');
-if(scrollRingFillEl){ scrollRingFillEl.style.strokeDasharray = SCROLL_RING_CIRCUMFERENCE.toFixed(2); scrollRingFillEl.style.strokeDashoffset = SCROLL_RING_CIRCUMFERENCE.toFixed(2); }
-if(scrollTopFabEl) scrollTopFabEl.addEventListener('click', ()=>window.scrollTo({top:0,behavior:prefersReducedMotion?'auto':'smooth'}));
-
-function updateScrollBar(){
-  const scrollTop=window.scrollY||document.documentElement.scrollTop;
-  const docHeight=document.documentElement.scrollHeight-window.innerHeight;
-  const percent=docHeight>0?(scrollTop/docHeight)*100:0;
-  progressBar.style.width=percent+'%';
-  if(scrollTopFabEl) scrollTopFabEl.classList.toggle('show', scrollTop > 360);
-  if(scrollRingFillEl){ scrollRingFillEl.style.strokeDashoffset = (SCROLL_RING_CIRCUMFERENCE * (1 - Math.max(0, Math.min(1, percent / 100)))).toFixed(2); }
-  updateActiveNavLink();
-  if(bioScrollTrack && !prefersReducedMotion && !document.hidden){
-    bioScrollTrack.style.transform=`translate3d(${(Math.sin(scrollTop*0.006)*26).toFixed(1)}px, ${((scrollTop*0.16)%200).toFixed(1)}px, 0)`;
-  }
-}
-window.addEventListener('scroll',updateScrollBar,{passive:true});
-updateScrollBar();
-
-if(prefersReducedMotion || !('IntersectionObserver' in window)){
-  revealEls.forEach(el=>el.classList.add('is-visible'));
-}else{
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
-  },{threshold:0.12,rootMargin:'0px 0px -24px 0px'});
-  revealEls.forEach((el,idx)=>{ el.style.transitionDelay=((idx%3)*80)+'ms'; observer.observe(el); });
-}
+function openMembersModal(tab='advisors'){switchMembersTab(tab);membersModalEl.classList.add('open');document.body.classList.add('modal-open');}
+function closeMembersModal(){membersModalEl.classList.remove('open');document.body.classList.remove('modal-open');}
+function openInaugurationModal(){eventModalEl.classList.add('open');document.body.classList.add('modal-open');}
+function closeEventModal(){eventModalEl.classList.remove('open');document.body.classList.remove('modal-open');}
+function openQrModal(){const u=location.origin+location.pathname,s='https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data='+encodeURIComponent(u);document.getElementById('qrCodeImg').src=s;document.getElementById('qrUrlText').textContent=u;qrModalEl.classList.add('open');document.body.classList.add('modal-open');}
+function closeQrModal(){qrModalEl.classList.remove('open');document.body.classList.remove('modal-open');}
+function copySiteUrl(){if(navigator.clipboard)navigator.clipboard.writeText(location.origin+location.pathname).then(()=>document.getElementById('copyUrlBtn').textContent='Copied!');}
+function setSiteTheme(v){document.documentElement.setAttribute('data-theme',v==='light'?'light':'dark');}
+function toggleNavMenu(){document.getElementById('navlinks').classList.toggle('open');}
+const fab=document.getElementById('scrollTopFab'),bar=document.getElementById('scrollProgress');
+fab.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
+window.addEventListener('scroll',()=>{const s=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?s/h*100:0)+'%';fab.classList.toggle('show',s>360);},{passive:true});
 </script>
 </body></html>
