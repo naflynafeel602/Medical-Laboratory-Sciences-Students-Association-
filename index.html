@@ -144,8 +144,28 @@ html[data-theme="light"] .member-spotlight-box{background:rgba(240,247,252,.98)}
 .qr-img-wrap{background:#fff;padding:12px;border-radius:16px}
 .qr-img-wrap img{width:200px;height:200px;display:block}
 .qr-url-text{font-size:11.5px;color:var(--muted);word-break:break-all;margin:0}
-.scroll-top-fab{position:fixed;right:20px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:44px;height:44px;border-radius:50%;border:1px solid var(--card-border);background:var(--float-bg);color:var(--accent-text);display:grid;place-items:center;cursor:pointer;z-index:36;opacity:0;pointer-events:none;transition:opacity .25s ease}
-.scroll-top-fab.show{opacity:1;pointer-events:auto}
+.scroll-top-fab{
+  position:fixed;right:20px;bottom:calc(82px + env(safe-area-inset-bottom,0px));
+  width:50px;height:50px;border-radius:50%;
+  border:1px solid var(--card-border);background:var(--float-bg);color:var(--accent-text);
+  display:grid;place-items:center;cursor:pointer;z-index:40;
+  opacity:0;pointer-events:none;transform:translateY(10px) scale(.92);
+  transition:opacity .25s ease,transform .25s ease,box-shadow .2s ease;
+  box-shadow:0 10px 26px rgba(4,12,24,.45);
+  touch-action:manipulation;
+}
+.scroll-top-fab.show{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+.scroll-top-fab svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
+.scroll-top-fab .ring-track{fill:none;stroke:rgba(124,196,230,.22);stroke-width:2.8}
+.scroll-top-fab .ring-fill{
+  fill:none;stroke:#67b8de;stroke-width:2.8;stroke-linecap:round;
+  stroke-dasharray:125.66;stroke-dashoffset:125.66;
+  transition:stroke-dashoffset .08s linear;
+}
+.scroll-top-fab .arrow-glyph{
+  position:relative;z-index:1;font-size:18px;font-weight:900;line-height:1;
+  transition:transform .12s linear;will-change:transform;
+}
 .mobile-quickjump{display:none}
 footer{background:var(--footer-bg);color:#b7cee0;padding:42px 0 26px;border-top:1px solid rgba(124,196,230,.20)}
 .foot{display:flex;justify-content:space-between;align-items:flex-start;gap:28px;flex-wrap:wrap}
@@ -269,7 +289,13 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:42px 0 26px;border-top:
     <div class="members-modal-body"><div class="qr-content"><div class="qr-img-wrap"><img id="qrCodeImg" src="" alt="QR"></div><p class="qr-url-text" id="qrUrlText"></p><button type="button" class="btn" id="copyUrlBtn" onclick="copySiteUrl()">Copy Link</button></div></div>
   </div>
 </div>
-<button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Back to top">↑</button>
+<button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Back to top">
+  <svg viewBox="0 0 50 50" aria-hidden="true">
+    <circle class="ring-track" cx="25" cy="25" r="20"></circle>
+    <circle class="ring-fill" id="scrollRingFill" cx="25" cy="25" r="20"></circle>
+  </svg>
+  <span class="arrow-glyph" id="scrollArrowGlyph">↑</span>
+</button>
 <nav class="mobile-quickjump"><a href="#about">About</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#contact">Contact</a></nav>
 <footer><div class="wrap">
   <div class="foot">
@@ -323,8 +349,23 @@ function closeQrModal(){qrModalEl.classList.remove('open');document.body.classLi
 function copySiteUrl(){if(navigator.clipboard)navigator.clipboard.writeText(location.origin+location.pathname).then(()=>document.getElementById('copyUrlBtn').textContent='Copied!');}
 function setSiteTheme(v){document.documentElement.setAttribute('data-theme',v==='light'?'light':'dark');}
 function toggleNavMenu(){document.getElementById('navlinks').classList.toggle('open');}
-const fab=document.getElementById('scrollTopFab'),bar=document.getElementById('scrollProgress');
-fab.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
-window.addEventListener('scroll',()=>{const s=scrollY,h=document.documentElement.scrollHeight-innerHeight;bar.style.width=(h>0?s/h*100:0)+'%';fab.classList.toggle('show',s>360);},{passive:true});
+const fab=document.getElementById('scrollTopFab'),bar=document.getElementById('scrollProgress'),ringFill=document.getElementById('scrollRingFill'),arrowGlyph=document.getElementById('scrollArrowGlyph');
+const RING_LEN=2*Math.PI*20;
+function scrollToTopNow(){
+  document.documentElement.scrollTo({top:0,behavior:'smooth'});
+  document.body.scrollTo({top:0,behavior:'smooth'});
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+fab.addEventListener('click',scrollToTopNow);
+fab.addEventListener('touchend',(e)=>{e.preventDefault();scrollToTopNow();},{passive:false});
+window.addEventListener('scroll',()=>{
+  const s=window.scrollY||document.documentElement.scrollTop||0;
+  const h=document.documentElement.scrollHeight-window.innerHeight;
+  const ratio=h>0?Math.min(1,Math.max(0,s/h)):0;
+  bar.style.width=(ratio*100)+'%';
+  if(ringFill)ringFill.style.strokeDashoffset=(RING_LEN*(1-ratio)).toFixed(2);
+  if(arrowGlyph)arrowGlyph.style.transform=`rotate(${(ratio*360).toFixed(1)}deg)`;
+  fab.classList.toggle('show',s>180);
+},{passive:true});
 </script>
 </body></html>
