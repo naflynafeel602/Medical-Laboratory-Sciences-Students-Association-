@@ -36,21 +36,6 @@
     body { margin: 0; min-height: 100dvh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg-grad); overflow-x: hidden; }
     body.modal-open { overflow: hidden; }
 
-    /* Fullscreen Reader: hide everything on main page */
-    body.reader-fullscreen { overflow: hidden !important; background: #040a14 !important; }
-    body.reader-fullscreen > header,
-    body.reader-fullscreen > footer,
-    body.reader-fullscreen > .scroll-progress,
-    body.reader-fullscreen > .scroll-top-fab,
-    body.reader-fullscreen > .mobile-quickjump,
-    body.reader-fullscreen > .members-modal,
-    body.reader-fullscreen > main > :not(#magazine) { display: none !important; }
-    body.reader-fullscreen #magazine { padding: 0 !important; background: #040a14 !important; }
-    body.reader-fullscreen #magazine > .wrap { width: 100% !important; max-width: none !important; margin: 0 !important; }
-    body.reader-fullscreen #magazine .section-head,
-    body.reader-fullscreen #magazine .grid3,
-    body.reader-fullscreen #magazine .reader-head { display: none !important; }
-
     a { color: inherit; text-decoration: none; }
     .wrap { width: min(1160px, calc(100% - 40px)); margin: auto; position: relative; z-index: 2; }
     .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 50; background: linear-gradient(90deg, #15527a, #2b7cb3, #67b8de); }
@@ -112,50 +97,9 @@
     .cover small { color: #8cc6e3; font-weight: 800; } .cover strong { font-size: 30px; color: #e7f1f8; } .cover em { font-size: 11px; color: #b7cee0; font-style: normal; }
     .issue-info { padding: 20px; }
 
-    .magazine-reader { margin-top: 24px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
-    .magazine-reader.fullscreen {
-      position: fixed; inset: 0; z-index: 9999; margin: 0; border-radius: 0; border: 0;
-      width: 100vw; height: 100dvh; display: flex; flex-direction: column; background: #040a14;
-      padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    .fs-exit-btn { display: none; position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 10001; }
-    .magazine-reader.fullscreen .fs-exit-btn { display: inline-flex; }
-    .reader-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(10, 22, 40, .95); }
-    .reader-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .flip-stage {
-      position: relative; flex: 1; min-height: 460px; padding: 12px 8px;
-      display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 35%, rgba(29, 111, 165, .20), rgba(4, 10, 20, .99) 72%);
-      perspective: 2200px; overflow: hidden; user-select: none;
-    }
-    .magazine-reader.fullscreen .flip-stage { min-height: 0; height: 100%; padding: 8px; }
-    .book-shell { position: relative; width: min(680px, 100%); aspect-ratio: 3 / 4; max-height: 74dvh; transform-style: preserve-3d; }
-    .magazine-reader.fullscreen .book-shell { max-height: 100%; width: min(860px, 100%); }
-    .book-page {
-      position: absolute; inset: 0; border-radius: 14px; overflow: hidden;
-      background: #0b1728; border: 1px solid rgba(124, 196, 230, .32);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, .65);
-      backface-visibility: hidden; transform-origin: left center;
-      transition: transform .52s cubic-bezier(.22, .8, .26, 1), opacity .4s ease;
-      touch-action: none;
-    }
-    .book-page-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transform-origin: center center; transition: transform .14s ease-out; }
-    .book-page canvas { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
-    .book-page.flip-next { transform: rotateY(-120deg); opacity: 0; pointer-events: none; }
-    .book-page.flip-prev { transform-origin: right center; transform: rotateY(120deg); opacity: 0; pointer-events: none; }
-    .corner-flip { position: absolute; bottom: 0; width: 88px; height: 88px; z-index: 6; border: 0; background: transparent; cursor: pointer; padding: 0; }
-    .corner-flip.right { right: 0; background: linear-gradient(135deg, transparent 52%, rgba(124, 196, 230, .26) 52%, rgba(231, 241, 248, .6) 100%); border-top-left-radius: 44px; }
-    .corner-flip.left { left: 0; background: linear-gradient(225deg, transparent 52%, rgba(124, 196, 230, .20) 52%, rgba(231, 241, 248, .42) 100%); border-top-right-radius: 44px; }
-    .corner-flip::after { position: absolute; bottom: 12px; font-size: 16px; font-weight: 900; color: #07111f; }
-    .corner-flip.right::after { content: "›"; right: 14px; }
-    .corner-flip.left::after { content: "‹"; left: 14px; }
-    .flip-controls { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); background: rgba(7, 16, 30, .98); }
-    .flip-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
-    .jump-box { display: flex; align-items: center; gap: 6px; }
-    .jump-input { width: 64px; padding: 6px 8px; border-radius: 999px; border: 1px solid var(--line); background: #0a182d; color: #fff; font-size: 12px; font-weight: 800; text-align: center; }
-    .page-slider { width: 100%; accent-color: #67b8de; cursor: pointer; }
-    .page-counter { font-size: 12.5px; font-weight: 800; color: #7cc4e6; }
-    .flip-status { padding: 20px; text-align: center; color: var(--muted-ink); font-size: 13px; }
+    .magazine-notice { margin-top: 24px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .magazine-notice h3 { margin: 6px 0 6px; color: var(--accent-text); font-size: 20px; }
+    .magazine-notice p { margin: 0; color: var(--sub-ink); font-size: 13.5px; line-height: 1.7; max-width: 640px; }
 
     .event { display: flex; gap: 14px; align-items: flex-start; }
     .date { width: 58px; min-width: 58px; height: 64px; border-radius: 14px; background: linear-gradient(135deg, #15527a, #2274a8); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 900; overflow: hidden; padding: 4px; }
@@ -221,7 +165,7 @@
       .mobile-quickjump a { flex: 1; text-align: center; padding: 7px 6px; font-size: 10.5px; font-weight: 800; color: var(--muted); }
       .copyright { flex-direction: column; align-items: flex-start; gap: 6px; } footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     }
-    @media (max-width: 640px) { .members-list-grid { grid-template-columns: 1fr; } .book-shell { aspect-ratio: 4 / 5; } }
+    @media (max-width: 640px) { .members-list-grid { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -272,56 +216,20 @@
     </div></section>
 
     <section id="magazine"><div class="wrap">
-      <div class="section-head"><div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div><p>Fullscreen flip book with zoom, page slider, and go to page.</p></div>
+      <div class="section-head"><div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div><p>Volume 01 will be released soon after final review.</p></div>
       <div class="grid3">
-        <article class="card issue clickable" onclick="openFlipFullscreen()"><div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>41 pages · Fullscreen flip</em></div><div class="issue-info"><h3>Open Fullscreen Book</h3><p>Corner flip, zoom, page jump, and Open in PDF.</p><span class="text-link">Fullscreen ⛶</span></div></article>
-        <article class="card"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Scientific articles from laboratory medicine.</p></article>
-        <article class="card"><div class="icon">✍️</div><h3>Student Voices</h3><p>Stories and creative contributions from undergraduates.</p></article>
+        <article class="card issue clickable" onclick="location.href='#events'"><div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>Releasing soon · Preview disabled</em></div><div class="issue-info"><h3>Releasing Soon</h3><p>The digital edition is currently under final review and is not open for public reading yet.</p><span class="text-link">See release notice ↓</span></div></article>
+        <article class="card"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Scientific articles from laboratory medicine will appear in upcoming editions.</p></article>
+        <article class="card"><div class="icon">✍️</div><h3>Student Voices</h3><p>Stories and creative contributions from undergraduates will be featured each season.</p></article>
       </div>
 
-      <div class="magazine-reader" id="magazine-viewer">
-        <button type="button" class="btn secondary sm fs-exit-btn" id="exitFsBtn">✕ Exit</button>
-        <div class="reader-head">
-          <div><div class="tag">SYNAPSE · Book Flip Viewer</div><strong>Interactive Flip Book</strong></div>
-          <div class="reader-actions">
-            <button type="button" class="btn sm" id="fullscreenBtn">⛶ Fullscreen</button>
-            <a class="btn secondary sm" href="synapses-web.pdf" target="_blank" rel="noopener">Open in PDF ↗</a>
-          </div>
+      <div class="magazine-notice">
+        <div>
+          <div class="tag">SYNAPSE · Pre-Release Notice</div>
+          <h3>Digital Edition Will Be Released Soon</h3>
+          <p>We are completing final checks before publishing the official edition. Once approved, the interactive magazine will be made available here.</p>
         </div>
-
-        <div class="flip-stage" id="flipStage">
-          <button type="button" class="corner-flip left" id="cornerLeft" aria-label="Previous page"></button>
-          <div class="book-shell">
-            <div class="book-page" id="bookPage">
-              <div class="book-page-inner" id="pageInner">
-                <canvas id="pdfCanvas"></canvas>
-              </div>
-            </div>
-          </div>
-          <button type="button" class="corner-flip right" id="cornerRight" aria-label="Next page"></button>
-        </div>
-
-        <div class="flip-status" id="flipStatus" style="display:none">
-          <p id="flipStatusText">Book flip preview load ஆகல.</p>
-          <a class="btn sm" href="synapses-web.pdf" target="_blank" rel="noopener">Open in PDF ↗</a>
-        </div>
-
-        <div class="flip-controls">
-          <div class="flip-row">
-            <div class="reader-actions">
-              <button type="button" class="btn secondary sm" id="zoomOutBtn">−</button>
-              <span class="page-counter" id="zoomLbl">100%</span>
-              <button type="button" class="btn secondary sm" id="zoomInBtn">+</button>
-              <button type="button" class="btn secondary sm" id="zoomResetBtn">Reset</button>
-            </div>
-            <span class="page-counter" id="pageCounter">Page 1 / —</span>
-            <form class="jump-box" id="jumpForm">
-              <input type="number" min="1" class="jump-input" id="jumpInput" placeholder="Page">
-              <button type="submit" class="btn secondary sm">Go</button>
-            </form>
-          </div>
-          <input type="range" min="1" max="1" value="1" class="page-slider" id="pageSlider" aria-label="Page slider">
-        </div>
+        <a class="btn secondary sm" href="#events">View Announcements ↓</a>
       </div>
     </div></section>
 
@@ -333,15 +241,15 @@
           <img src="inauguration.jpg" alt="Inauguration Poster" loading="lazy" style="width:100%;border-radius:14px;max-height:200px;object-fit:cover" onerror="this.style.display='none'">
         </article>
         <article class="card event clickable" onclick="location.href='#magazine'">
-          <div class="date"><b>TBA</b><small>DEC</small></div>
-          <div><div class="tag">Releasing Soon</div><h3>SYNAPSE Vol. 01 Release</h3><p>Official e-magazine launch · Tap to view the magazine section and stay tuned for the release date.</p></div>
+          <div class="date"><b>TBA</b><small>SOON</small></div>
+          <div><div class="tag">Releasing Soon</div><h3>SYNAPSE Vol. 01 Release</h3><p>The inaugural e-magazine will be released soon. The exact release date will be announced shortly, and the digital copy is temporarily unavailable during review.</p></div>
         </article>
         <article class="card event">
           <div class="date"><b>MLS</b><small>CALL</small></div>
           <div>
             <div class="tag">Student Activities · Open Call</div>
             <h3>Seasonal Magazine Contributions</h3>
-            <p>SYNAPSE is planned to be released every season and across upcoming editions of the association. Each issue brings together diagnostic insights, lab reflections, poetry, photography, and creative student perspectives. If you are an MLS student and would like to contribute your work, we warmly welcome your submission. Please reach out to the editorial and association team before the next seasonal deadline. Contact us directly at <a class="mail-inline-link" href="mailto:mlssausjp@gmail.com?subject=SYNAPSE%20Magazine%20Contribution">mlssausjp@gmail.com</a> to pitch your article or artwork.</p>
+            <p>SYNAPSE will be released every season and across upcoming editions of the association. Each issue will bring together diagnostic insights, lab reflections, poetry, photography, and creative student perspectives. If you are an MLS student and would like to contribute your work, we warmly welcome your submission. Please reach out to the editorial and association team before the next seasonal deadline. Contact us directly at <a class="mail-inline-link" href="mailto:mlssausjp@gmail.com?subject=SYNAPSE%20Magazine%20Contribution">mlssausjp@gmail.com</a> to pitch your article or artwork.</p>
           </div>
         </article>
       </div>
@@ -395,7 +303,6 @@
     <div class="copyright"><span>© <span id="year"></span> Medical Laboratory Sciences Student Association, University of Sri Jayewardenepura. All rights reserved.</span><span>Built for the MLS community.</span></div>
   </div></footer>
 
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     document.getElementById('year').textContent = String(new Date().getFullYear());
     const advisorsList = [{ name: 'Dr. L. G. T. Darshana', role: 'Advisor, MLSSA', qualification: 'B.Sc.(Hons) Medical Laboratory Sciences, PhD', bio: 'Head, Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.', photo: 'Darshana.JPG' }];
@@ -443,89 +350,6 @@
       bar.style.width = (ratio * 100) + '%'; if (ringFill) ringFill.style.strokeDashoffset = (RING_LEN * (1 - ratio)).toFixed(2);
       fab.classList.toggle('show', s > 180);
     }, { passive: true });
-
-    let openFlipFullscreen;
-    (function () {
-      const pdfUrl = 'synapses-web.pdf';
-      const reader = document.getElementById('magazine-viewer');
-      const fullscreenBtn = document.getElementById('fullscreenBtn');
-      const exitFsBtn = document.getElementById('exitFsBtn');
-      const bookPage = document.getElementById('bookPage'), pageInner = document.getElementById('pageInner');
-      const canvas = document.getElementById('pdfCanvas'), ctx = canvas.getContext('2d');
-      const cornerLeft = document.getElementById('cornerLeft'), cornerRight = document.getElementById('cornerRight');
-      const pageCounter = document.getElementById('pageCounter'), jumpForm = document.getElementById('jumpForm'), jumpInput = document.getElementById('jumpInput'), pageSlider = document.getElementById('pageSlider');
-      const zoomInBtn = document.getElementById('zoomInBtn'), zoomOutBtn = document.getElementById('zoomOutBtn'), zoomResetBtn = document.getElementById('zoomResetBtn'), zoomLbl = document.getElementById('zoomLbl');
-      const flipStage = document.getElementById('flipStage'), flipStatus = document.getElementById('flipStatus'), flipStatusText = document.getElementById('flipStatusText');
-
-      let pdfDoc = null, currentPage = 1, totalPages = 0, flipping = false, zoom = 1, panX = 0, panY = 0;
-      function applyZoom() { pageInner.style.transform = `translate3d(${panX}px,${panY}px,0) scale(${zoom})`; zoomLbl.textContent = Math.round(zoom * 100) + '%'; }
-      function resetZoom() { zoom = 1; panX = 0; panY = 0; applyZoom(); }
-
-      function setFullscreen(on) {
-        reader.classList.toggle('fullscreen', on);
-        document.body.classList.toggle('reader-fullscreen', on);
-        resetZoom();
-      }
-      openFlipFullscreen = () => setFullscreen(true);
-      fullscreenBtn.addEventListener('click', () => setFullscreen(true));
-      exitFsBtn.addEventListener('click', () => setFullscreen(false));
-
-      zoomInBtn.addEventListener('click', () => { zoom = Math.min(3, +(zoom + 0.35).toFixed(2)); applyZoom(); });
-      zoomOutBtn.addEventListener('click', () => { zoom = Math.max(1, +(zoom - 0.35).toFixed(2)); if (zoom === 1) { panX = 0; panY = 0; } applyZoom(); });
-      zoomResetBtn.addEventListener('click', resetZoom);
-
-      function showFallback(msg) { flipStage.style.display = 'none'; flipStatus.style.display = 'block'; flipStatusText.textContent = msg; }
-
-      async function renderPage(num, dir = 'none') {
-        if (!pdfDoc || flipping) return;
-        const target = Math.min(totalPages, Math.max(1, num));
-        flipping = true;
-        if (dir === 'next') { bookPage.classList.add('flip-next'); await new Promise(r => setTimeout(r, 230)); }
-        if (dir === 'prev') { bookPage.classList.add('flip-prev'); await new Promise(r => setTimeout(r, 230)); }
-        const page = await pdfDoc.getPage(target);
-        const scale = Math.min(2.2, Math.max(1.3, (window.devicePixelRatio || 1) * 1.3));
-        const vp = page.getViewport({ scale });
-        canvas.width = vp.width; canvas.height = vp.height;
-        await page.render({ canvasContext: ctx, viewport: vp }).promise;
-        currentPage = target;
-        pageCounter.textContent = `Page ${currentPage} / ${totalPages}`;
-        jumpInput.max = String(totalPages); jumpInput.value = String(currentPage);
-        pageSlider.max = String(totalPages); pageSlider.value = String(currentPage);
-        resetZoom();
-        bookPage.classList.remove('flip-next', 'flip-prev');
-        flipping = false;
-      }
-
-      function goNext() { if (currentPage < totalPages) renderPage(currentPage + 1, 'next'); }
-      function goPrev() { if (currentPage > 1) renderPage(currentPage - 1, 'prev'); }
-
-      cornerRight.addEventListener('click', e => { e.stopPropagation(); goNext(); });
-      cornerLeft.addEventListener('click', e => { e.stopPropagation(); goPrev(); });
-      jumpForm.addEventListener('submit', e => { e.preventDefault(); const v = parseInt(jumpInput.value, 10); if (!isNaN(v) && totalPages > 0) renderPage(v, v > currentPage ? 'next' : v < currentPage ? 'prev' : 'none'); });
-      pageSlider.addEventListener('change', () => { const v = parseInt(pageSlider.value, 10); if (!isNaN(v) && totalPages > 0) renderPage(v, v > currentPage ? 'next' : v < currentPage ? 'prev' : 'none'); });
-
-      let pinchDist = 0, pinchZoom = 1, dragX = 0, dragY = 0, dragging = false, swipeX = 0;
-      const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-      bookPage.addEventListener('touchstart', e => {
-        if (e.touches.length === 2) { pinchDist = dist(e.touches); pinchZoom = zoom; dragging = false; }
-        else if (e.touches.length === 1) { swipeX = e.touches[0].clientX; if (zoom > 1) { dragging = true; dragX = e.touches[0].clientX - panX; dragY = e.touches[0].clientY - panY; } }
-      }, { passive: true });
-      bookPage.addEventListener('touchmove', e => {
-        if (e.touches.length === 2 && pinchDist > 0) { e.preventDefault(); zoom = Math.min(3, Math.max(1, +(pinchZoom * (dist(e.touches) / pinchDist)).toFixed(2))); applyZoom(); }
-        else if (e.touches.length === 1 && dragging && zoom > 1) { e.preventDefault(); panX = e.touches[0].clientX - dragX; panY = e.touches[0].clientY - dragY; applyZoom(); }
-      }, { passive: false });
-      bookPage.addEventListener('touchend', e => {
-        if (e.touches.length < 2) pinchDist = 0;
-        if (zoom <= 1) { const dx = (e.changedTouches[0]?.clientX || swipeX) - swipeX; if (dx < -45) goNext(); else if (dx > 45) goPrev(); panX = 0; panY = 0; applyZoom(); }
-        dragging = false;
-      }, { passive: true });
-
-      if (window.pdfjsLib) {
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        pdfjsLib.getDocument(pdfUrl).promise.then(doc => { pdfDoc = doc; totalPages = doc.numPages; pageSlider.max = String(totalPages); renderPage(1, 'none'); })
-          .catch(() => showFallback('Book flip preview load ஆகல. கீழே உள்ள button வழியா PDF திறக்கவும்.'));
-      } else { showFallback('PDF library load ஆகல. கீழே உள்ள button வழியா PDF திறக்கவும்.'); }
-    })();
   </script>
 </body>
 </html>
