@@ -10,64 +10,47 @@
   <link rel="apple-touch-icon" href="logo.png.jpg">
   <style>
     :root {
-      --navy: #07111f;
-      --blue: #1d6fa5;
-      --cyan: #67b8de;
-      --ink: #e2edf5;
-      --muted: #8ab8d4;
-      --line: rgba(103, 184, 222, .18);
-      --shadow: 0 16px 40px rgba(4, 12, 24, .38);
+      --navy: #07111f; --blue: #1d6fa5; --cyan: #67b8de; --ink: #e2edf5; --muted: #8ab8d4;
+      --line: rgba(103, 184, 222, .18); --shadow: 0 16px 40px rgba(4, 12, 24, .38);
       --bg-grad: linear-gradient(165deg, #060e1a 0%, #091526 48%, #0c1b30 82%, #07101d 100%);
-      --header-bg: rgba(7, 16, 30, .92);
-      --header-border: rgba(103, 184, 222, .16);
+      --header-bg: rgba(7, 16, 30, .92); --header-border: rgba(103, 184, 222, .16);
       --section-bg: linear-gradient(145deg, rgba(8, 18, 33, .90) 0%, rgba(12, 26, 46, .86) 55%, rgba(7, 15, 28, .93) 100%);
-      --card-bg: rgba(10, 22, 40, .84);
-      --card-hover-bg: rgba(14, 30, 54, .94);
-      --card-border: rgba(103, 184, 222, .20);
-      --stat-bg: rgba(9, 20, 37, .92);
-      --float-bg: rgba(10, 22, 40, .92);
-      --accent-text: #7cc4e6;
-      --sub-ink: #b6cde0;
-      --muted-ink: #89acc7;
-      --footer-bg: #050b14;
-      --quickjump-bg: rgba(9, 20, 37, .94);
-      --modal-backdrop: rgba(4, 10, 18, .78);
-      --modal-surface: linear-gradient(155deg, #081426 0%, #0d213c 65%, #071222 100%);
+      --card-bg: rgba(10, 22, 40, .84); --card-hover-bg: rgba(14, 30, 54, .94); --card-border: rgba(103, 184, 222, .20);
+      --stat-bg: rgba(9, 20, 37, .92); --float-bg: rgba(10, 22, 40, .92); --accent-text: #7cc4e6;
+      --sub-ink: #b6cde0; --muted-ink: #89acc7; --footer-bg: #050b14; --quickjump-bg: rgba(9, 20, 37, .94);
+      --modal-backdrop: rgba(4, 10, 18, .78); --modal-surface: linear-gradient(155deg, #081426 0%, #0d213c 65%, #071222 100%);
     }
     html[data-theme="light"] {
-      --ink: #0d233a;
-      --muted: #1d5f8a;
-      --line: rgba(29, 111, 165, .18);
-      --shadow: 0 14px 34px rgba(13, 35, 58, .10);
+      --ink: #0d233a; --muted: #1d5f8a; --line: rgba(29, 111, 165, .18); --shadow: 0 14px 34px rgba(13, 35, 58, .10);
       --bg-grad: linear-gradient(160deg, #e8f1f8 0%, #dce9f3 42%, #e4eff7 75%, #d5e5f2 100%);
-      --header-bg: rgba(232, 241, 248, .94);
-      --header-border: rgba(29, 111, 165, .18);
+      --header-bg: rgba(232, 241, 248, .94); --header-border: rgba(29, 111, 165, .18);
       --section-bg: linear-gradient(145deg, rgba(235, 243, 249, .86) 0%, rgba(218, 232, 243, .80) 55%, rgba(227, 238, 247, .88) 100%);
-      --card-bg: rgba(244, 248, 252, .90);
-      --card-hover-bg: rgba(235, 244, 250, .98);
-      --card-border: rgba(29, 111, 165, .22);
-      --stat-bg: rgba(244, 248, 252, .95);
-      --float-bg: rgba(244, 248, 252, .95);
-      --accent-text: #165e8c;
-      --sub-ink: #324e68;
-      --muted-ink: #486682;
-      --footer-bg: #071526;
-      --quickjump-bg: rgba(244, 248, 252, .95);
-      --modal-backdrop: rgba(11, 34, 61, .50);
-      --modal-surface: linear-gradient(155deg, #f2f7fb 0%, #e3eef6 65%, #d8e7f2 100%);
+      --card-bg: rgba(244, 248, 252, .90); --card-hover-bg: rgba(235, 244, 250, .98); --card-border: rgba(29, 111, 165, .22);
+      --stat-bg: rgba(244, 248, 252, .95); --float-bg: rgba(244, 248, 252, .95); --accent-text: #165e8c;
+      --sub-ink: #324e68; --muted-ink: #486682; --footer-bg: #071526; --quickjump-bg: rgba(244, 248, 252, .95);
+      --modal-backdrop: rgba(11, 34, 61, .50); --modal-surface: linear-gradient(155deg, #f2f7fb 0%, #e3eef6 65%, #d8e7f2 100%);
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     section[id], div[id] { scroll-margin-top: 98px; }
-    body {
-      margin: 0;
-      min-height: 100dvh;
-      font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
-      color: var(--ink);
-      background: var(--bg-grad);
-      overflow-x: hidden;
-    }
+    body { margin: 0; min-height: 100dvh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg-grad); overflow-x: hidden; }
     body.modal-open { overflow: hidden; }
+
+    /* Fullscreen Reader: hide everything on main page */
+    body.reader-fullscreen { overflow: hidden !important; background: #040a14 !important; }
+    body.reader-fullscreen > header,
+    body.reader-fullscreen > footer,
+    body.reader-fullscreen > .scroll-progress,
+    body.reader-fullscreen > .scroll-top-fab,
+    body.reader-fullscreen > .mobile-quickjump,
+    body.reader-fullscreen > .members-modal,
+    body.reader-fullscreen > main > :not(#magazine) { display: none !important; }
+    body.reader-fullscreen #magazine { padding: 0 !important; background: #040a14 !important; }
+    body.reader-fullscreen #magazine > .wrap { width: 100% !important; max-width: none !important; margin: 0 !important; }
+    body.reader-fullscreen #magazine .section-head,
+    body.reader-fullscreen #magazine .grid3,
+    body.reader-fullscreen #magazine .reader-head { display: none !important; }
+
     a { color: inherit; text-decoration: none; }
     .wrap { width: min(1160px, calc(100% - 40px)); margin: auto; position: relative; z-index: 2; }
     .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 50; background: linear-gradient(90deg, #15527a, #2b7cb3, #67b8de); }
@@ -97,8 +80,7 @@
     .orb-logo { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
     .float-card { position: absolute; background: var(--float-bg); color: var(--ink); padding: 12px 15px; border-radius: 16px; border: 1px solid var(--card-border); font-size: 12px; font-weight: 800; }
     .float-card b { display: block; font-size: 16px; color: var(--accent-text); }
-    .fc1 { top: 14%; left: 0; }
-    .fc2 { right: 0; bottom: 14%; }
+    .fc1 { top: 14%; left: 0; } .fc2 { right: 0; bottom: 14%; }
     .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden; margin-top: -28px; position: relative; z-index: 3; box-shadow: var(--shadow); }
     .stat { background: var(--stat-bg); padding: 22px; text-align: center; }
     .stat strong { font-size: 22px; color: var(--accent-text); display: block; }
@@ -118,8 +100,7 @@
     .text-link { display: inline-block; margin-top: 14px; color: var(--muted); font-size: 12px; font-weight: 800; }
     .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
     .about-panel { background: linear-gradient(135deg, #0b1d34 0%, #122f52 55%, #09182b 100%); border: 1px solid rgba(124, 196, 230, .28); border-radius: 28px; padding: 34px; color: #fff; }
-    .about-panel h3 { font-size: 24px; color: #8cc6e3; }
-    .about-panel p { color: #b7cee0; line-height: 1.8; }
+    .about-panel h3 { font-size: 24px; color: #8cc6e3; } .about-panel p { color: #b7cee0; line-height: 1.8; }
     .pill { display: inline-block; background: rgba(124, 196, 230, .12); border: 1px solid rgba(124, 196, 230, .32); color: #8cc6e3; padding: 6px 12px; border-radius: 99px; font-size: 10px; font-weight: 800; text-transform: uppercase; }
     .members-entry-box { background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 24px; padding: 26px; display: flex; flex-direction: column; gap: 18px; }
     .members-entry-meta { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
@@ -128,83 +109,66 @@
     .tag { font-size: 10px; color: var(--accent-text); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
     .issue { padding: 0; overflow: hidden; }
     .cover { min-height: 190px; padding: 22px; background: linear-gradient(145deg, #071222, #0f2947 62%, #164269); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
-    .cover small { color: #8cc6e3; font-weight: 800; }
-    .cover strong { font-size: 30px; color: #e7f1f8; }
-    .cover em { font-size: 11px; color: #b7cee0; font-style: normal; }
+    .cover small { color: #8cc6e3; font-weight: 800; } .cover strong { font-size: 30px; color: #e7f1f8; } .cover em { font-size: 11px; color: #b7cee0; font-style: normal; }
     .issue-info { padding: 20px; }
 
-    /* Flipbook Reader + Fullscreen + Right-Corner Flip + Go to Page */
     .magazine-reader { margin-top: 24px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
     .magazine-reader.fullscreen {
-      position: fixed; inset: 0; z-index: 80; margin: 0; border-radius: 0;
-      display: flex; flex-direction: column; background: #050c17;
+      position: fixed; inset: 0; z-index: 9999; margin: 0; border-radius: 0; border: 0;
+      width: 100vw; height: 100dvh; display: flex; flex-direction: column; background: #040a14;
       padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
     }
+    .fs-exit-btn { display: none; position: fixed; top: calc(12px + env(safe-area-inset-top, 0px)); right: 12px; z-index: 10001; }
+    .magazine-reader.fullscreen .fs-exit-btn { display: inline-flex; }
     .reader-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(10, 22, 40, .95); }
-    html[data-theme="light"] .reader-head { background: rgba(235, 244, 250, .98); }
     .reader-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .flip-stage {
-      position: relative; flex: 1; min-height: 500px; padding: 16px 10px;
+      position: relative; flex: 1; min-height: 460px; padding: 12px 8px;
       display: flex; align-items: center; justify-content: center;
-      background: radial-gradient(circle at 50% 35%, rgba(29, 111, 165, .20), rgba(5, 12, 22, .98) 72%);
+      background: radial-gradient(circle at 50% 35%, rgba(29, 111, 165, .20), rgba(4, 10, 20, .99) 72%);
       perspective: 2200px; overflow: hidden; user-select: none;
     }
-    .magazine-reader.fullscreen .flip-stage { min-height: 0; height: 100%; padding: 10px; }
+    .magazine-reader.fullscreen .flip-stage { min-height: 0; height: 100%; padding: 8px; }
     .book-shell { position: relative; width: min(680px, 100%); aspect-ratio: 3 / 4; max-height: 74dvh; transform-style: preserve-3d; }
-    .magazine-reader.fullscreen .book-shell { max-height: 100%; width: min(820px, 100%); }
+    .magazine-reader.fullscreen .book-shell { max-height: 100%; width: min(860px, 100%); }
     .book-page {
       position: absolute; inset: 0; border-radius: 14px; overflow: hidden;
       background: #0b1728; border: 1px solid rgba(124, 196, 230, .32);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, .6), inset -14px 0 28px rgba(0, 0, 0, .28);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .65);
       backface-visibility: hidden; transform-origin: left center;
-      transition: transform .55s cubic-bezier(.22, .8, .26, 1), opacity .42s ease;
-      touch-action: pan-y;
+      transition: transform .52s cubic-bezier(.22, .8, .26, 1), opacity .4s ease;
+      touch-action: none;
     }
+    .book-page-inner { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transform-origin: center center; transition: transform .14s ease-out; }
     .book-page canvas { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
     .book-page.flip-next { transform: rotateY(-120deg); opacity: 0; pointer-events: none; }
     .book-page.flip-prev { transform-origin: right center; transform: rotateY(120deg); opacity: 0; pointer-events: none; }
-    .corner-flip {
-      position: absolute; bottom: 0; width: 92px; height: 92px; z-index: 6;
-      border: 0; background: transparent; cursor: pointer; padding: 0;
-    }
-    .corner-flip.right {
-      right: 0;
-      background: linear-gradient(135deg, transparent 52%, rgba(124, 196, 230, .24) 52%, rgba(231, 241, 248, .55) 100%);
-      border-top-left-radius: 44px;
-    }
-    .corner-flip.left {
-      left: 0;
-      background: linear-gradient(225deg, transparent 52%, rgba(124, 196, 230, .18) 52%, rgba(231, 241, 248, .38) 100%);
-      border-top-right-radius: 44px;
-    }
-    .corner-flip::after {
-      position: absolute; bottom: 12px; font-size: 16px; font-weight: 900; color: #07111f;
-    }
+    .corner-flip { position: absolute; bottom: 0; width: 88px; height: 88px; z-index: 6; border: 0; background: transparent; cursor: pointer; padding: 0; }
+    .corner-flip.right { right: 0; background: linear-gradient(135deg, transparent 52%, rgba(124, 196, 230, .26) 52%, rgba(231, 241, 248, .6) 100%); border-top-left-radius: 44px; }
+    .corner-flip.left { left: 0; background: linear-gradient(225deg, transparent 52%, rgba(124, 196, 230, .20) 52%, rgba(231, 241, 248, .42) 100%); border-top-right-radius: 44px; }
+    .corner-flip::after { position: absolute; bottom: 12px; font-size: 16px; font-weight: 900; color: #07111f; }
     .corner-flip.right::after { content: "›"; right: 14px; }
     .corner-flip.left::after { content: "‹"; left: 14px; }
-    .flip-controls { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--line); background: rgba(10, 22, 40, .95); }
-    html[data-theme="light"] .flip-controls { background: rgba(235, 244, 250, .98); }
-    .flip-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .flip-controls { display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--line); background: rgba(7, 16, 30, .98); }
+    .flip-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
     .jump-box { display: flex; align-items: center; gap: 6px; }
-    .jump-input { width: 68px; padding: 6px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-bg); color: var(--ink); font-size: 12px; font-weight: 800; text-align: center; }
+    .jump-input { width: 64px; padding: 6px 8px; border-radius: 999px; border: 1px solid var(--line); background: #0a182d; color: #fff; font-size: 12px; font-weight: 800; text-align: center; }
     .page-slider { width: 100%; accent-color: #67b8de; cursor: pointer; }
-    .page-counter { font-size: 13px; font-weight: 800; color: var(--accent-text); }
+    .page-counter { font-size: 12.5px; font-weight: 800; color: #7cc4e6; }
     .flip-status { padding: 20px; text-align: center; color: var(--muted-ink); font-size: 13px; }
 
     .event { display: flex; gap: 14px; align-items: center; }
     .date { width: 56px; min-width: 56px; height: 62px; border-radius: 14px; background: linear-gradient(135deg, #15527a, #2274a8); display: grid; place-items: center; text-align: center; color: #fff; font-weight: 900; }
     .date b { font-size: 21px; color: #a8daf0; display: block; line-height: 1; }
     .cta { background: linear-gradient(135deg, #081426 0%, #0e2744 55%, #13385c 100%); border: 1px solid rgba(124, 196, 230, .28); color: #fff; border-radius: 28px; padding: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 22px; }
-    .cta h2 { font-size: clamp(24px, 3.8vw, 36px); margin: 0 0 8px; color: #8cc6e3; }
-    .cta p { color: #b7cee0; margin: 0; font-size: 14px; }
+    .cta h2 { font-size: clamp(24px, 3.8vw, 36px); margin: 0 0 8px; color: #8cc6e3; } .cta p { color: #b7cee0; margin: 0; font-size: 14px; }
     .social-row { display: flex; gap: 10px; flex-wrap: wrap; }
     .members-modal { position: fixed; inset: 0; z-index: 60; background: var(--modal-backdrop); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; }
     .members-modal.open { display: flex; }
     .members-modal-panel { width: min(840px, 100%); max-height: 86dvh; background: var(--modal-surface); border: 1px solid var(--card-border); border-radius: 26px; display: flex; flex-direction: column; overflow: hidden; }
     .members-modal-panel.qr-panel { width: min(420px, 100%); }
     .members-modal-head { padding: 18px 22px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-    .members-modal-head h3 { margin: 0; font-size: 18px; color: var(--accent-text); }
-    .members-modal-head small { display: block; font-size: 11px; color: var(--muted-ink); margin-top: 2px; }
+    .members-modal-head h3 { margin: 0; font-size: 18px; color: var(--accent-text); } .members-modal-head small { display: block; font-size: 11px; color: var(--muted-ink); margin-top: 2px; }
     .modal-close-btn { width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--card-bg); color: var(--accent-text); font-size: 17px; font-weight: 800; cursor: pointer; }
     .members-tabs { display: flex; gap: 8px; padding: 12px 22px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
     .members-tab-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: var(--muted); font-size: 12px; font-weight: 800; cursor: pointer; }
@@ -214,11 +178,9 @@
     .member-item-card { width: 100%; text-align: left; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 16px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; }
     .member-card-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .member-item-photo { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; background: #fff; border: 1.5px solid var(--card-border); flex-shrink: 0; }
-    .member-item-name { font-size: 13.5px; font-weight: 800; color: var(--ink); }
-    .member-item-role { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--accent-text); margin-top: 2px; }
+    .member-item-name { font-size: 13.5px; font-weight: 800; color: var(--ink); } .member-item-role { font-size: 10px; font-weight: 800; text-transform: uppercase; color: var(--accent-text); margin-top: 2px; }
     .member-view-hint { font-size: 11px; font-weight: 800; color: var(--muted); }
     .member-spotlight-box { border-radius: 22px; border: 1px solid var(--card-border); background: rgba(10, 22, 40, .92); padding: 22px; display: flex; flex-direction: column; align-items: center; text-align: center; cursor: pointer; }
-    html[data-theme="light"] .member-spotlight-box { background: rgba(240, 247, 252, .98); }
     .member-spotlight-toprow { width: 100%; display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; }
     .spotlight-back-btn { padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-bg); color: var(--accent-text); font-size: 12px; font-weight: 800; cursor: pointer; }
     .spotlight-counter { font-size: 11px; font-weight: 800; color: var(--muted); }
@@ -231,17 +193,9 @@
     .member-spotlight-qual { margin-top: 10px; font-size: 12.5px; font-weight: 700; color: var(--accent-text); }
     .member-spotlight-bio { margin-top: 10px; max-width: 440px; font-size: 12.5px; line-height: 1.65; color: var(--sub-ink); text-align: left; padding: 12px 14px; border-radius: 14px; background: rgba(124, 196, 230, .07); border: 1px solid var(--card-border); }
     .qr-content { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
-    .qr-img-wrap { background: #fff; padding: 12px; border-radius: 16px; }
-    .qr-img-wrap img { width: 200px; height: 200px; display: block; }
+    .qr-img-wrap { background: #fff; padding: 12px; border-radius: 16px; } .qr-img-wrap img { width: 200px; height: 200px; display: block; }
     .qr-url-text { font-size: 11.5px; color: var(--muted); word-break: break-all; margin: 0; }
-    .scroll-top-fab {
-      position: fixed; right: 20px; bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-      width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--card-border);
-      background: var(--float-bg); color: var(--accent-text); display: grid; place-items: center;
-      cursor: pointer; z-index: 40; opacity: 0; pointer-events: none;
-      transform: translateY(10px) scale(.92); transition: opacity .25s ease, transform .25s ease;
-      box-shadow: 0 10px 26px rgba(4, 12, 24, .45); touch-action: manipulation;
-    }
+    .scroll-top-fab { position: fixed; right: 20px; bottom: calc(82px + env(safe-area-inset-bottom, 0px)); width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--card-border); background: var(--float-bg); color: var(--accent-text); display: grid; place-items: center; cursor: pointer; z-index: 40; opacity: 0; pointer-events: none; transform: translateY(10px) scale(.92); transition: opacity .25s ease, transform .25s ease; box-shadow: 0 10px 26px rgba(4, 12, 24, .45); }
     .scroll-top-fab.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
     .scroll-top-fab svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
     .scroll-top-fab .ring-track { fill: none; stroke: rgba(124, 196, 230, .22); stroke-width: 2.8; }
@@ -259,232 +213,140 @@
     @media (max-width: 980px) {
       body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
       .links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--header-bg); padding: 18px 24px; flex-direction: column; align-items: flex-start; }
-      .links.open { display: flex; }
-      .menu { display: inline-flex; }
-      .nav-cta { display: none; }
-      .hero-grid { grid-template-columns: 1fr; padding: 56px 0 74px; }
-      .grid3, .about-grid { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: 1fr; }
+      .links.open { display: flex; } .menu { display: inline-flex; } .nav-cta { display: none; }
+      .hero-grid { grid-template-columns: 1fr; padding: 56px 0 74px; } .grid3, .about-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr; }
       .mobile-quickjump { display: flex; position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(460px, calc(100% - 20px)); padding: 6px; border-radius: 999px; background: var(--quickjump-bg); border: 1px solid var(--card-border); z-index: 35; }
       .mobile-quickjump a { flex: 1; text-align: center; padding: 7px 6px; font-size: 10.5px; font-weight: 800; color: var(--muted); }
-      .copyright { flex-direction: column; align-items: flex-start; gap: 6px; }
-      footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
+      .copyright { flex-direction: column; align-items: flex-start; gap: 6px; } footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     }
     @media (max-width: 640px) { .members-list-grid { grid-template-columns: 1fr; } .book-shell { aspect-ratio: 4 / 5; } }
   </style>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress"></div>
-  <header>
-    <div class="wrap nav">
-      <a class="brand" href="#home">
-        <img class="logo-img" src="logo.png.jpg" alt="MLSSA Logo">
-        <span>Medical Laboratory Sciences Students’ Association,<small>University of Sri Jayewardenepura</small></span>
-      </a>
-      <nav class="links" id="navlinks">
-        <a href="#home" class="active">Home</a>
-        <a href="#about">About</a>
-        <a href="#activities">Activities</a>
-        <a href="#members">Members</a>
-        <a href="#magazine">Magazine</a>
-        <a href="#events">Events</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="nav-right">
-        <select class="theme-select" id="themeSelect" onchange="setSiteTheme(this.value)">
-          <option value="dark">Dark Blue</option>
-          <option value="light">Soft Light</option>
-        </select>
-        <a class="nav-cta" href="#contact">Get in touch ↗</a>
-        <button class="menu" id="menuBtn" type="button" onclick="toggleNavMenu()">☰</button>
-      </div>
+  <header><div class="wrap nav">
+    <a class="brand" href="#home"><img class="logo-img" src="logo.png.jpg" alt="MLSSA Logo"><span>Medical Laboratory Sciences Students’ Association,<small>University of Sri Jayewardenepura</small></span></a>
+    <nav class="links" id="navlinks"><a href="#home" class="active">Home</a><a href="#about">About</a><a href="#activities">Activities</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
+    <div class="nav-right">
+      <select class="theme-select" id="themeSelect" onchange="setSiteTheme(this.value)"><option value="dark">Dark Blue</option><option value="light">Soft Light</option></select>
+      <a class="nav-cta" href="#contact">Get in touch ↗</a>
+      <button class="menu" id="menuBtn" type="button" onclick="toggleNavMenu()">☰</button>
     </div>
-  </header>
+  </div></header>
 
   <main>
-    <section class="hero" id="home">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="eyebrow">Faculty of Allied Health Sciences · USJ</div>
-          <h1>Science that<br><span>connects.</span><br>People who care.</h1>
-          <p>Welcome to the Medical Laboratory Sciences Students’ Association of the University of Sri Jayewardenepura.</p>
-          <div class="actions">
-            <a class="btn" href="#members">View Members ↗</a>
-            <button type="button" class="btn secondary" onclick="openFlipFullscreen()">SYNAPSE · Vol. 1</button>
+    <section class="hero" id="home"><div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Faculty of Allied Health Sciences · USJ</div>
+        <h1>Science that<br><span>connects.</span><br>People who care.</h1>
+        <p>Welcome to the Medical Laboratory Sciences Students’ Association of the University of Sri Jayewardenepura.</p>
+        <div class="actions"><a class="btn" href="#members">View Members ↗</a><button type="button" class="btn secondary" onclick="openFlipFullscreen()">SYNAPSE · Vol. 1</button></div>
+      </div>
+      <div class="hero-art"><div class="orb"><div class="orb-logo-frame"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA Logo"></div></div><div class="float-card fc1"><b>MLS</b>Learn · Lead</div><div class="float-card fc2"><b>AHS · USJ</b>Allied Health</div></div>
+    </div></section>
+    <div class="wrap stats"><div class="stat"><strong>Learn</strong><span>Academic excellence</span></div><div class="stat"><strong>Connect</strong><span>Student community</span></div><div class="stat"><strong>Contribute</strong><span>Impact beyond campus</span></div></div>
+    <section id="about"><div class="wrap about-grid"><div><div class="kicker">Who we are</div><h2>A community built around science and service.</h2><p>Bringing together MLS undergraduates for academic growth and community service.</p></div><div class="about-panel"><span class="pill">Our purpose</span><h3>Empowering future laboratory professionals.</h3><p>Learn, share ideas, and build skills together.</p></div></div></section>
+    <section id="activities"><div class="wrap"><div class="section-head"><div><div class="kicker">What we do</div><h2>Explore our community</h2></div><p>Academic, outreach, and student life initiatives.</p></div><div class="grid3">
+      <article class="card"><div class="icon">🔬</div><h3>Academic &amp; Scientific</h3><p>Research awareness and academic sessions.</p></article>
+      <article class="card"><div class="icon">🤝</div><h3>Community Outreach</h3><p>Public health and volunteering programs.</p></article>
+      <article class="card"><div class="icon">🎓</div><h3>Student Life</h3><p>Collaborations and student events.</p></article>
+    </div></div></section>
+    <section id="members"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">Leadership &amp; Representation</div><h2>Members · 2026 / 2027</h2></div><p>Tap any group chip to open the directory.</p></div>
+      <div class="members-entry-box">
+        <div><div class="tag">2026 / 2027 Term · Directory</div><h3 style="margin:6px 0 8px;color:var(--accent-text)">Advisors, Council, Committee &amp; Editorial Team</h3>
+          <div class="members-entry-meta">
+            <button type="button" class="members-chip" onclick="openMembersModal('advisors')">Advisors (1)</button>
+            <button type="button" class="members-chip" onclick="openMembersModal('council')">Council Members (8)</button>
+            <button type="button" class="members-chip" onclick="openMembersModal('committee')">Committee Members (8)</button>
+            <button type="button" class="members-chip" onclick="openMembersModal('editorial')">Editorial Team (4)</button>
           </div>
         </div>
-        <div class="hero-art">
-          <div class="orb"><div class="orb-logo-frame"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA Logo"></div></div>
-          <div class="float-card fc1"><b>MLS</b>Learn · Lead</div>
-          <div class="float-card fc2"><b>AHS · USJ</b>Allied Health</div>
-        </div>
+        <div class="members-entry-footer"><span>Tap to open member list</span><button type="button" class="btn" onclick="openMembersModal('advisors')">Open Members ↗</button></div>
       </div>
-    </section>
+    </div></section>
 
-    <div class="wrap stats">
-      <div class="stat"><strong>Learn</strong><span>Academic excellence</span></div>
-      <div class="stat"><strong>Connect</strong><span>Student community</span></div>
-      <div class="stat"><strong>Contribute</strong><span>Impact beyond campus</span></div>
-    </div>
-
-    <section id="about">
-      <div class="wrap about-grid">
-        <div>
-          <div class="kicker">Who we are</div>
-          <h2>A community built around science and service.</h2>
-          <p>Bringing together MLS undergraduates for academic growth and community service.</p>
-        </div>
-        <div class="about-panel">
-          <span class="pill">Our purpose</span>
-          <h3>Empowering future laboratory professionals.</h3>
-          <p>Learn, share ideas, and build skills together.</p>
-        </div>
+    <section id="magazine"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div><p>Fullscreen flip book with zoom, page slider, and go to page.</p></div>
+      <div class="grid3">
+        <article class="card issue clickable" onclick="openFlipFullscreen()"><div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>41 pages · Fullscreen flip</em></div><div class="issue-info"><h3>Open Fullscreen Book</h3><p>Corner flip, zoom, page jump, and Open in PDF.</p><span class="text-link">Fullscreen ⛶</span></div></article>
+        <article class="card"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Scientific articles from laboratory medicine.</p></article>
+        <article class="card"><div class="icon">✍️</div><h3>Student Voices</h3><p>Stories and creative contributions from undergraduates.</p></article>
       </div>
-    </section>
 
-    <section id="activities">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">What we do</div><h2>Explore our community</h2></div>
-          <p>Academic, outreach, and student life initiatives.</p>
-        </div>
-        <div class="grid3">
-          <article class="card"><div class="icon">🔬</div><h3>Academic &amp; Scientific</h3><p>Research awareness and academic sessions.</p></article>
-          <article class="card"><div class="icon">🤝</div><h3>Community Outreach</h3><p>Public health and volunteering programs.</p></article>
-          <article class="card"><div class="icon">🎓</div><h3>Student Life</h3><p>Collaborations and student events.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section id="members">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">Leadership &amp; Representation</div><h2>Members · 2026 / 2027</h2></div>
-          <p>Tap any group chip to open the directory.</p>
-        </div>
-        <div class="members-entry-box">
-          <div>
-            <div class="tag">2026 / 2027 Term · Directory</div>
-            <h3 style="margin:6px 0 8px;color:var(--accent-text)">Advisors, Council, Committee &amp; Editorial Team</h3>
-            <div class="members-entry-meta">
-              <button type="button" class="members-chip" onclick="openMembersModal('advisors')">Advisors (1)</button>
-              <button type="button" class="members-chip" onclick="openMembersModal('council')">Council Members (8)</button>
-              <button type="button" class="members-chip" onclick="openMembersModal('committee')">Committee Members (8)</button>
-              <button type="button" class="members-chip" onclick="openMembersModal('editorial')">Editorial Team (4)</button>
-            </div>
-          </div>
-          <div class="members-entry-footer">
-            <span>Tap to open member list</span>
-            <button type="button" class="btn" onclick="openMembersModal('advisors')">Open Members ↗</button>
+      <div class="magazine-reader" id="magazine-viewer">
+        <button type="button" class="btn secondary sm fs-exit-btn" id="exitFsBtn">✕ Exit</button>
+        <div class="reader-head">
+          <div><div class="tag">SYNAPSE · Book Flip Viewer</div><strong>Interactive Flip Book</strong></div>
+          <div class="reader-actions">
+            <button type="button" class="btn sm" id="fullscreenBtn">⛶ Fullscreen</button>
+            <a class="btn secondary sm" href="synapses-web.pdf" target="_blank" rel="noopener">Open in PDF ↗</a>
           </div>
         </div>
-      </div>
-    </section>
 
-    <section id="magazine">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div>
-          <p>Right corner tap to flip pages, jump to any page, or open in PDF.</p>
-        </div>
-        <div class="grid3">
-          <article class="card issue clickable" onclick="openFlipFullscreen()">
-            <div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>41 pages · Fullscreen flip</em></div>
-            <div class="issue-info"><h3>Open Fullscreen Book</h3><p>Corner flip, Go to Page, and Open in PDF.</p><span class="text-link">Fullscreen ⛶</span></div>
-          </article>
-          <article class="card"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Scientific articles from laboratory medicine.</p></article>
-          <article class="card"><div class="icon">✍️</div><h3>Student Voices</h3><p>Stories and creative contributions from undergraduates.</p></article>
-        </div>
-
-        <div class="magazine-reader" id="magazine-viewer">
-          <div class="reader-head">
-            <div>
-              <div class="tag">SYNAPSE · Book Flip Viewer</div>
-              <strong>Interactive Flip Book</strong>
-            </div>
-            <div class="reader-actions">
-              <button type="button" class="btn sm" id="fullscreenBtn">⛶ Fullscreen</button>
-              <a class="btn secondary sm" href="synapses-web.pdf" target="_blank" rel="noopener">Open in PDF ↗</a>
-            </div>
-          </div>
-
-          <div class="flip-stage" id="flipStage">
-            <button type="button" class="corner-flip left" id="cornerLeft" aria-label="Previous page"></button>
-            <div class="book-shell">
-              <div class="book-page" id="bookPage">
+        <div class="flip-stage" id="flipStage">
+          <button type="button" class="corner-flip left" id="cornerLeft" aria-label="Previous page"></button>
+          <div class="book-shell">
+            <div class="book-page" id="bookPage">
+              <div class="book-page-inner" id="pageInner">
                 <canvas id="pdfCanvas"></canvas>
               </div>
             </div>
-            <button type="button" class="corner-flip right" id="cornerRight" aria-label="Next page"></button>
           </div>
+          <button type="button" class="corner-flip right" id="cornerRight" aria-label="Next page"></button>
+        </div>
 
-          <div class="flip-status" id="flipStatus" style="display:none">
-            <p id="flipStatusText">Book flip preview load ஆகல.</p>
-            <a class="btn sm" href="synapses-web.pdf" target="_blank" rel="noopener">Open in PDF ↗</a>
-          </div>
+        <div class="flip-status" id="flipStatus" style="display:none">
+          <p id="flipStatusText">Book flip preview load ஆகல.</p>
+          <a class="btn sm" href="synapses-web.pdf" target="_blank" rel="noopener">Open in PDF ↗</a>
+        </div>
 
-          <div class="flip-controls">
-            <div class="flip-row">
-              <button type="button" class="btn secondary sm" id="prevPageBtn">← Prev</button>
-              <span class="page-counter" id="pageCounter">Page 1 / —</span>
-              <form class="jump-box" id="jumpForm">
-                <input type="number" min="1" class="jump-input" id="jumpInput" placeholder="Go to">
-                <button type="submit" class="btn secondary sm">Go</button>
-              </form>
-              <button type="button" class="btn sm" id="nextPageBtn">Next →</button>
+        <div class="flip-controls">
+          <div class="flip-row">
+            <div class="reader-actions">
+              <button type="button" class="btn secondary sm" id="zoomOutBtn">−</button>
+              <span class="page-counter" id="zoomLbl">100%</span>
+              <button type="button" class="btn secondary sm" id="zoomInBtn">+</button>
+              <button type="button" class="btn secondary sm" id="zoomResetBtn">Reset</button>
             </div>
-            <input type="range" min="1" max="1" value="1" class="page-slider" id="pageSlider" aria-label="Page slider">
+            <span class="page-counter" id="pageCounter">Page 1 / —</span>
+            <form class="jump-box" id="jumpForm">
+              <input type="number" min="1" class="jump-input" id="jumpInput" placeholder="Page">
+              <button type="submit" class="btn secondary sm">Go</button>
+            </form>
           </div>
+          <input type="range" min="1" max="1" value="1" class="page-slider" id="pageSlider" aria-label="Page slider">
         </div>
       </div>
-    </section>
+    </div></section>
 
-    <section id="events">
-      <div class="wrap">
-        <div class="section-head">
-          <div><div class="kicker">Stay connected</div><h2>News &amp; upcoming events</h2></div>
-          <p>Official announcements and milestones.</p>
-        </div>
-        <div class="grid3">
-          <article class="card event clickable" onclick="openInaugurationModal()" style="flex-direction:column;align-items:flex-start;gap:12px">
-            <div style="display:flex;gap:14px;align-items:center">
-              <div class="date"><b>12</b><small>NOV</small></div>
-              <div><div class="tag">Completed</div><h3>Inaugural General Meeting</h3><p>3:00 PM – 4:00 PM · DBS Main Hall</p></div>
-            </div>
-            <img src="inauguration.jpg" alt="Inauguration Poster" loading="lazy" style="width:100%;border-radius:14px;max-height:200px;object-fit:cover" onerror="this.style.display='none'">
-          </article>
-          <article class="card event"><div class="date"><b>—</b><small>DATE</small></div><div><h3>Scientific sessions</h3><p>Announced soon.</p></div></article>
-          <article class="card event"><div class="date"><b>—</b><small>DATE</small></div><div><h3>Student activities</h3><p>Stay tuned.</p></div></article>
-        </div>
+    <section id="events"><div class="wrap">
+      <div class="section-head"><div><div class="kicker">Stay connected</div><h2>News &amp; upcoming events</h2></div><p>Official announcements and milestones.</p></div>
+      <div class="grid3">
+        <article class="card event clickable" onclick="openInaugurationModal()" style="flex-direction:column;align-items:flex-start;gap:12px">
+          <div style="display:flex;gap:14px;align-items:center"><div class="date"><b>12</b><small>NOV</small></div><div><div class="tag">Completed</div><h3>Inaugural General Meeting</h3><p>3:00 PM – 4:00 PM · DBS Main Hall</p></div></div>
+          <img src="inauguration.jpg" alt="Inauguration Poster" loading="lazy" style="width:100%;border-radius:14px;max-height:200px;object-fit:cover" onerror="this.style.display='none'">
+        </article>
+        <article class="card event"><div class="date"><b>—</b><small>DATE</small></div><div><h3>Scientific sessions</h3><p>Announced soon.</p></div></article>
+        <article class="card event"><div class="date"><b>—</b><small>DATE</small></div><div><h3>Student activities</h3><p>Stay tuned.</p></div></article>
       </div>
-    </section>
+    </div></section>
 
-    <section id="contact">
-      <div class="wrap">
-        <div class="cta">
-          <div>
-            <div class="kicker" style="color:#00f5ff">Be part of the community</div>
-            <h2>Let's connect through science.</h2>
-            <p>mlssausjp@gmail.com</p>
-          </div>
-          <div class="social-row">
-            <a class="btn" href="mailto:mlssausjp@gmail.com">Email us ↗</a>
-            <a class="btn" href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a>
-            <a class="btn" href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram ↗</a>
-            <a class="btn" href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn ↗</a>
-            <button type="button" class="btn secondary" onclick="openQrModal()">QR Code ↗</button>
-          </div>
-        </div>
+    <section id="contact"><div class="wrap"><div class="cta">
+      <div><div class="kicker" style="color:#00f5ff">Be part of the community</div><h2>Let's connect through science.</h2><p>mlssausjp@gmail.com</p></div>
+      <div class="social-row">
+        <a class="btn" href="mailto:mlssausjp@gmail.com">Email us ↗</a>
+        <a class="btn" href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a>
+        <a class="btn" href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram ↗</a>
+        <a class="btn" href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <button type="button" class="btn secondary" onclick="openQrModal()">QR Code ↗</button>
       </div>
-    </section>
+    </div></div></section>
   </main>
 
   <div class="members-modal" id="membersModal" onclick="if(event.target===this)closeMembersModal()">
     <div class="members-modal-panel">
-      <div class="members-modal-head">
-        <div><h3>MLSSA Members · 2026 / 2027</h3><small>Faculty of Allied Health Sciences · USJ</small></div>
-        <button type="button" class="modal-close-btn" onclick="closeMembersModal()">✕</button>
-      </div>
+      <div class="members-modal-head"><div><h3>MLSSA Members · 2026 / 2027</h3><small>Faculty of Allied Health Sciences · USJ</small></div><button type="button" class="modal-close-btn" onclick="closeMembersModal()">✕</button></div>
       <div class="members-tabs" id="membersTabsBar">
         <button type="button" class="members-tab-btn active" id="tabAdvisors" onclick="switchMembersTab('advisors')">Advisors (1)</button>
         <button type="button" class="members-tab-btn" id="tabCouncil" onclick="switchMembersTab('council')">Council Members (8)</button>
@@ -494,83 +356,39 @@
       <div class="members-modal-body" id="membersModalBody"></div>
     </div>
   </div>
-
   <div class="members-modal" id="eventModal" onclick="if(event.target===this)closeEventModal()">
     <div class="members-modal-panel" style="width:min(540px,100%)">
-      <div class="members-modal-head">
-        <div><h3>Inaugural General Meeting · MLSSA</h3><small>12 November 2026 · DBS Main Hall</small></div>
-        <button type="button" class="modal-close-btn" onclick="closeEventModal()">✕</button>
-      </div>
+      <div class="members-modal-head"><div><h3>Inaugural General Meeting · MLSSA</h3><small>12 November 2026 · DBS Main Hall</small></div><button type="button" class="modal-close-btn" onclick="closeEventModal()">✕</button></div>
       <div class="members-modal-body"><p>Inaugural General Meeting &amp; Installation of the Inaugural Council of MLSSA.</p></div>
     </div>
   </div>
-
   <div class="members-modal" id="qrModal" onclick="if(event.target===this)closeQrModal()">
     <div class="members-modal-panel qr-panel">
-      <div class="members-modal-head">
-        <div><h3>Share Website QR</h3><small>Scan to open MLSSA USJ</small></div>
-        <button type="button" class="modal-close-btn" onclick="closeQrModal()">✕</button>
-      </div>
-      <div class="members-modal-body">
-        <div class="qr-content">
-          <div class="qr-img-wrap"><img id="qrCodeImg" src="" alt="QR"></div>
-          <p class="qr-url-text" id="qrUrlText"></p>
-          <button type="button" class="btn" id="copyUrlBtn" onclick="copySiteUrl()">Copy Link</button>
-        </div>
-      </div>
+      <div class="members-modal-head"><div><h3>Share Website QR</h3><small>Scan to open MLSSA USJ</small></div><button type="button" class="modal-close-btn" onclick="closeQrModal()">✕</button></div>
+      <div class="members-modal-body"><div class="qr-content"><div class="qr-img-wrap"><img id="qrCodeImg" src="" alt="QR"></div><p class="qr-url-text" id="qrUrlText"></p><button type="button" class="btn" id="copyUrlBtn" onclick="copySiteUrl()">Copy Link</button></div></div>
     </div>
   </div>
-
   <button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Back to top">
-    <svg viewBox="0 0 50 50" aria-hidden="true">
-      <circle class="ring-track" cx="25" cy="25" r="20"></circle>
-      <circle class="ring-fill" id="scrollRingFill" cx="25" cy="25" r="20"></circle>
-    </svg>
+    <svg viewBox="0 0 50 50" aria-hidden="true"><circle class="ring-track" cx="25" cy="25" r="20"></circle><circle class="ring-fill" id="scrollRingFill" cx="25" cy="25" r="20"></circle></svg>
     <span class="arrow-glyph" id="scrollArrowGlyph">↑</span>
   </button>
-
-  <nav class="mobile-quickjump">
-    <a href="#about">About</a>
-    <a href="#members">Members</a>
-    <a href="#magazine">Magazine</a>
-    <a href="#contact">Contact</a>
-  </nav>
-
-  <footer>
-    <div class="wrap">
-      <div class="foot">
-        <div>
-          <a class="foot-brand-mini" href="#home"><img src="logo.png.jpg" alt="MLSSA Logo"><span>Medical Laboratory Sciences Student Association</span></a>
-          <p>A student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p>
-        </div>
-        <div class="foot-links">
-          <a href="#about">About</a>
-          <a href="#members">Members</a>
-          <a href="#magazine">Magazine</a>
-          <a href="#events">Events</a>
-          <a href="mailto:mlssausjp@gmail.com">mlssausjp@gmail.com</a>
-        </div>
-      </div>
-      <div class="copyright">
-        <span>© <span id="year"></span> Medical Laboratory Sciences Student Association, University of Sri Jayewardenepura. All rights reserved.</span>
-        <span>Built for the MLS community.</span>
-      </div>
+  <nav class="mobile-quickjump"><a href="#about">About</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#contact">Contact</a></nav>
+  <footer><div class="wrap">
+    <div class="foot"><div><a class="foot-brand-mini" href="#home"><img src="logo.png.jpg" alt="MLSSA Logo"><span>Medical Laboratory Sciences Student Association</span></a><p>A student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p></div>
+      <div class="foot-links"><a href="#about">About</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="mailto:mlssausjp@gmail.com">mlssausjp@gmail.com</a></div>
     </div>
-  </footer>
+    <div class="copyright"><span>© <span id="year"></span> Medical Laboratory Sciences Student Association, University of Sri Jayewardenepura. All rights reserved.</span><span>Built for the MLS community.</span></div>
+  </div></footer>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     document.getElementById('year').textContent = String(new Date().getFullYear());
     const advisorsList = [{ name: 'Dr. L. G. T. Darshana', role: 'Advisor, MLSSA', qualification: 'B.Sc.(Hons) Medical Laboratory Sciences, PhD', bio: 'Head, Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.', photo: 'Darshana.JPG' }];
     const councilMembersList = [
-      { name: 'Vikasitha Chiranjaya', role: 'President', photo: 'Vikasitha .JPEG' },
-      { name: 'Dinethma Hatharasinghe', role: 'Vice President', photo: 'Dinethma .PNG' },
-      { name: 'Pasindu Malshan', role: 'Secretary', photo: 'Pasindu.JPG' },
-      { name: 'Minoli Nimnadi', role: 'Assistant Secretary', photo: 'R.M.Nimnadi.JPEG' },
+      { name: 'Vikasitha Chiranjaya', role: 'President', photo: 'Vikasitha .JPEG' }, { name: 'Dinethma Hatharasinghe', role: 'Vice President', photo: 'Dinethma .PNG' },
+      { name: 'Pasindu Malshan', role: 'Secretary', photo: 'Pasindu.JPG' }, { name: 'Minoli Nimnadi', role: 'Assistant Secretary', photo: 'R.M.Nimnadi.JPEG' },
       { name: 'Dr. B. A. G. Chathuranga', role: 'Senior Treasurer, MLSSA', qualification: 'B.Sc.(Hons) Medical Laboratory Sciences, PhD', bio: 'Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.', photo: 'Chathuranga.JPG' },
-      { name: 'Rashmi Ravindya', role: 'Junior Treasurer', photo: 'Rashmi.JPG' },
-      { name: 'Reshan Lakshitha', role: 'Graphic Editor', photo: 'Reshan.JPG' },
-      { name: 'Poorna Miyusara', role: 'Content Editor', photo: 'Poorna.JPG' }
+      { name: 'Rashmi Ravindya', role: 'Junior Treasurer', photo: 'Rashmi.JPG' }, { name: 'Reshan Lakshitha', role: 'Graphic Editor', photo: 'Reshan.JPG' }, { name: 'Poorna Miyusara', role: 'Content Editor', photo: 'Poorna.JPG' }
     ];
     const committeeMembersList = [
       { name: 'Lakdin Dahanayake', role: '1st Year', photo: 'Lakdin.JPEG' }, { name: 'Hansi Agalakada', role: '1st Year', photo: 'Hansi.JPG' },
@@ -582,67 +400,32 @@
       { name: 'Poorna Miyusara', role: 'Editorial Board', photo: 'Poorna.JPG' }, { name: 'Reshan Lakshitha', role: 'Editorial Board', photo: 'Reshan.JPG' },
       { name: 'Nafly Ahamed', role: 'Editorial Board', photo: 'Nafly.JPG' }, { name: 'Rizah Ahamed', role: 'Editorial Board', photo: 'Rizah.JPG' }
     ];
-    const membersModalEl = document.getElementById('membersModal');
-    const membersModalBodyEl = document.getElementById('membersModalBody');
-    const membersTabsBarEl = document.getElementById('membersTabsBar');
-    const eventModalEl = document.getElementById('eventModal');
-    const qrModalEl = document.getElementById('qrModal');
-    function getGroup(tab) {
-      if (tab === 'advisors') return advisorsList;
-      if (tab === 'editorial') return editorialTeamList;
-      if (tab === 'committee') return committeeMembersList;
-      return councilMembersList;
-    }
+    const membersModalEl = document.getElementById('membersModal'), membersModalBodyEl = document.getElementById('membersModalBody'), membersTabsBarEl = document.getElementById('membersTabsBar'), eventModalEl = document.getElementById('eventModal'), qrModalEl = document.getElementById('qrModal');
+    function getGroup(tab) { return tab === 'advisors' ? advisorsList : tab === 'editorial' ? editorialTeamList : tab === 'committee' ? committeeMembersList : councilMembersList; }
     function switchMembersTab(tab) {
-      ['advisors', 'council', 'committee', 'editorial'].forEach(t => {
-        const el = document.getElementById('tab' + t[0].toUpperCase() + t.slice(1));
-        if (el) el.classList.toggle('active', t === tab);
-      });
+      ['advisors', 'council', 'committee', 'editorial'].forEach(t => { const el = document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)); if (el) el.classList.toggle('active', t === tab); });
       if (membersTabsBarEl) membersTabsBarEl.style.display = 'flex';
       const list = getGroup(tab);
-      membersModalBodyEl.innerHTML = '<div class="members-list-grid">' + list.map((m, i) => (
-        `<button type="button" class="member-item-card" onclick="openSpotlight('${tab}',${i})"><span class="member-card-left"><img class="member-item-photo" src="${encodeURI(m.photo)}" alt="${m.name}" onerror="this.src='logo.png.jpg'"><span><span class="member-item-name" style="display:block">${m.name}</span><span class="member-item-role" style="display:block">${m.role}</span></span></span><span class="member-view-hint">View ↗</span></button>`
-      )).join('') + '</div>';
+      membersModalBodyEl.innerHTML = '<div class="members-list-grid">' + list.map((m, i) => `<button type="button" class="member-item-card" onclick="openSpotlight('${tab}',${i})"><span class="member-card-left"><img class="member-item-photo" src="${encodeURI(m.photo)}" alt="${m.name}" onerror="this.src='logo.png.jpg'"><span><span class="member-item-name" style="display:block">${m.name}</span><span class="member-item-role" style="display:block">${m.role}</span></span></span><span class="member-view-hint">View ↗</span></button>`).join('') + '</div>';
     }
     function openSpotlight(tab, i) {
-      const list = getGroup(tab), m = list[i];
-      if (!m) return;
-      if (membersTabsBarEl) membersTabsBarEl.style.display = 'none';
+      const list = getGroup(tab), m = list[i]; if (!m) return; if (membersTabsBarEl) membersTabsBarEl.style.display = 'none';
       membersModalBodyEl.innerHTML = `<div class="member-spotlight-box" onclick="switchMembersTab('${tab}')"><div class="member-spotlight-toprow"><button type="button" class="spotlight-back-btn" onclick="event.stopPropagation();switchMembersTab('${tab}')">← Back</button><span class="spotlight-counter">${i + 1} / ${list.length}</span></div><div class="spotlight-photo-stage"><button type="button" class="spotlight-nav-btn" onclick="event.stopPropagation();openSpotlight('${tab}',${(i - 1 + list.length) % list.length})">‹</button><div class="member-spotlight-photo-wrap"><img class="member-spotlight-photo" src="${encodeURI(m.photo)}" alt="${m.name}" onerror="this.src='logo.png.jpg'"></div><button type="button" class="spotlight-nav-btn" onclick="event.stopPropagation();openSpotlight('${tab}',${(i + 1) % list.length})">›</button></div><h4 class="member-spotlight-name">${m.name}</h4><div class="member-spotlight-role">${m.role}</div>${m.qualification ? `<div class="member-spotlight-qual">${m.qualification}</div>` : ''}${m.bio ? `<div class="member-spotlight-bio">${m.bio}</div>` : ''}</div>`;
     }
     function openMembersModal(tab = 'advisors') { switchMembersTab(tab); membersModalEl.classList.add('open'); document.body.classList.add('modal-open'); }
     function closeMembersModal() { membersModalEl.classList.remove('open'); document.body.classList.remove('modal-open'); }
     function openInaugurationModal() { eventModalEl.classList.add('open'); document.body.classList.add('modal-open'); }
     function closeEventModal() { eventModalEl.classList.remove('open'); document.body.classList.remove('modal-open'); }
-    function openQrModal() {
-      const u = location.origin + location.pathname;
-      const s = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=' + encodeURIComponent(u);
-      document.getElementById('qrCodeImg').src = s;
-      document.getElementById('qrUrlText').textContent = u;
-      qrModalEl.classList.add('open');
-      document.body.classList.add('modal-open');
-    }
+    function openQrModal() { const u = location.origin + location.pathname, s = 'https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=' + encodeURIComponent(u); document.getElementById('qrCodeImg').src = s; document.getElementById('qrUrlText').textContent = u; qrModalEl.classList.add('open'); document.body.classList.add('modal-open'); }
     function closeQrModal() { qrModalEl.classList.remove('open'); document.body.classList.remove('modal-open'); }
-    function copySiteUrl() {
-      if (navigator.clipboard) navigator.clipboard.writeText(location.origin + location.pathname).then(() => {
-        document.getElementById('copyUrlBtn').textContent = 'Copied!';
-      });
-    }
+    function copySiteUrl() { if (navigator.clipboard) navigator.clipboard.writeText(location.origin + location.pathname).then(() => { document.getElementById('copyUrlBtn').textContent = 'Copied!'; }); }
     function setSiteTheme(v) { document.documentElement.setAttribute('data-theme', v === 'light' ? 'light' : 'dark'); }
     function toggleNavMenu() { document.getElementById('navlinks').classList.toggle('open'); }
-
-    const fab = document.getElementById('scrollTopFab');
-    const bar = document.getElementById('scrollProgress');
-    const ringFill = document.getElementById('scrollRingFill');
-    const RING_LEN = 2 * Math.PI * 20;
-    function scrollToTopNow() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
-    fab.addEventListener('click', scrollToTopNow);
+    const fab = document.getElementById('scrollTopFab'), bar = document.getElementById('scrollProgress'), ringFill = document.getElementById('scrollRingFill'), RING_LEN = 2 * Math.PI * 20;
+    fab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     window.addEventListener('scroll', () => {
-      const s = window.scrollY || document.documentElement.scrollTop || 0;
-      const h = document.documentElement.scrollHeight - window.innerHeight;
-      const ratio = h > 0 ? Math.min(1, Math.max(0, s / h)) : 0;
-      bar.style.width = (ratio * 100) + '%';
-      if (ringFill) ringFill.style.strokeDashoffset = (RING_LEN * (1 - ratio)).toFixed(2);
+      const s = window.scrollY || document.documentElement.scrollTop || 0, h = document.documentElement.scrollHeight - window.innerHeight, ratio = h > 0 ? Math.min(1, Math.max(0, s / h)) : 0;
+      bar.style.width = (ratio * 100) + '%'; if (ringFill) ringFill.style.strokeDashoffset = (RING_LEN * (1 - ratio)).toFixed(2);
       fab.classList.toggle('show', s > 180);
     }, { passive: true });
 
@@ -651,57 +434,49 @@
       const pdfUrl = 'synapses-web.pdf';
       const reader = document.getElementById('magazine-viewer');
       const fullscreenBtn = document.getElementById('fullscreenBtn');
-      const bookPage = document.getElementById('bookPage');
-      const canvas = document.getElementById('pdfCanvas');
-      const ctx = canvas.getContext('2d');
-      const cornerLeft = document.getElementById('cornerLeft');
-      const cornerRight = document.getElementById('cornerRight');
-      const prevBtn = document.getElementById('prevPageBtn');
-      const nextBtn = document.getElementById('nextPageBtn');
-      const pageCounter = document.getElementById('pageCounter');
-      const jumpForm = document.getElementById('jumpForm');
-      const jumpInput = document.getElementById('jumpInput');
-      const pageSlider = document.getElementById('pageSlider');
-      const flipStage = document.getElementById('flipStage');
-      const flipStatus = document.getElementById('flipStatus');
-      const flipStatusText = document.getElementById('flipStatusText');
+      const exitFsBtn = document.getElementById('exitFsBtn');
+      const bookPage = document.getElementById('bookPage'), pageInner = document.getElementById('pageInner');
+      const canvas = document.getElementById('pdfCanvas'), ctx = canvas.getContext('2d');
+      const cornerLeft = document.getElementById('cornerLeft'), cornerRight = document.getElementById('cornerRight');
+      const pageCounter = document.getElementById('pageCounter'), jumpForm = document.getElementById('jumpForm'), jumpInput = document.getElementById('jumpInput'), pageSlider = document.getElementById('pageSlider');
+      const zoomInBtn = document.getElementById('zoomInBtn'), zoomOutBtn = document.getElementById('zoomOutBtn'), zoomResetBtn = document.getElementById('zoomResetBtn'), zoomLbl = document.getElementById('zoomLbl');
+      const flipStage = document.getElementById('flipStage'), flipStatus = document.getElementById('flipStatus'), flipStatusText = document.getElementById('flipStatusText');
 
-      let pdfDoc = null, currentPage = 1, totalPages = 0, flipping = false;
+      let pdfDoc = null, currentPage = 1, totalPages = 0, flipping = false, zoom = 1, panX = 0, panY = 0;
+      function applyZoom() { pageInner.style.transform = `translate3d(${panX}px,${panY}px,0) scale(${zoom})`; zoomLbl.textContent = Math.round(zoom * 100) + '%'; }
+      function resetZoom() { zoom = 1; panX = 0; panY = 0; applyZoom(); }
 
       function setFullscreen(on) {
         reader.classList.toggle('fullscreen', on);
-        document.body.classList.toggle('modal-open', on);
-        fullscreenBtn.textContent = on ? '✕ Exit' : '⛶ Fullscreen';
+        document.body.classList.toggle('reader-fullscreen', on);
+        resetZoom();
       }
       openFlipFullscreen = () => setFullscreen(true);
-      fullscreenBtn.addEventListener('click', () => setFullscreen(!reader.classList.contains('fullscreen')));
+      fullscreenBtn.addEventListener('click', () => setFullscreen(true));
+      exitFsBtn.addEventListener('click', () => setFullscreen(false));
 
-      function showFallback(msg) {
-        flipStage.style.display = 'none';
-        flipStatus.style.display = 'block';
-        flipStatusText.textContent = msg;
-      }
+      zoomInBtn.addEventListener('click', () => { zoom = Math.min(3, +(zoom + 0.35).toFixed(2)); applyZoom(); });
+      zoomOutBtn.addEventListener('click', () => { zoom = Math.max(1, +(zoom - 0.35).toFixed(2)); if (zoom === 1) { panX = 0; panY = 0; } applyZoom(); });
+      zoomResetBtn.addEventListener('click', resetZoom);
+
+      function showFallback(msg) { flipStage.style.display = 'none'; flipStatus.style.display = 'block'; flipStatusText.textContent = msg; }
 
       async function renderPage(num, dir = 'none') {
         if (!pdfDoc || flipping) return;
         const target = Math.min(totalPages, Math.max(1, num));
         flipping = true;
-        if (dir === 'next') { bookPage.classList.add('flip-next'); await new Promise(r => setTimeout(r, 240)); }
-        if (dir === 'prev') { bookPage.classList.add('flip-prev'); await new Promise(r => setTimeout(r, 240)); }
+        if (dir === 'next') { bookPage.classList.add('flip-next'); await new Promise(r => setTimeout(r, 230)); }
+        if (dir === 'prev') { bookPage.classList.add('flip-prev'); await new Promise(r => setTimeout(r, 230)); }
         const page = await pdfDoc.getPage(target);
         const scale = Math.min(2.2, Math.max(1.3, (window.devicePixelRatio || 1) * 1.3));
         const vp = page.getViewport({ scale });
-        canvas.width = vp.width;
-        canvas.height = vp.height;
+        canvas.width = vp.width; canvas.height = vp.height;
         await page.render({ canvasContext: ctx, viewport: vp }).promise;
         currentPage = target;
         pageCounter.textContent = `Page ${currentPage} / ${totalPages}`;
-        jumpInput.max = String(totalPages);
-        jumpInput.value = String(currentPage);
-        pageSlider.max = String(totalPages);
-        pageSlider.value = String(currentPage);
-        prevBtn.disabled = currentPage <= 1;
-        nextBtn.disabled = currentPage >= totalPages;
+        jumpInput.max = String(totalPages); jumpInput.value = String(currentPage);
+        pageSlider.max = String(totalPages); pageSlider.value = String(currentPage);
+        resetZoom();
         bookPage.classList.remove('flip-next', 'flip-prev');
         flipping = false;
       }
@@ -709,37 +484,32 @@
       function goNext() { if (currentPage < totalPages) renderPage(currentPage + 1, 'next'); }
       function goPrev() { if (currentPage > 1) renderPage(currentPage - 1, 'prev'); }
 
-      nextBtn.addEventListener('click', goNext);
-      prevBtn.addEventListener('click', goPrev);
       cornerRight.addEventListener('click', e => { e.stopPropagation(); goNext(); });
       cornerLeft.addEventListener('click', e => { e.stopPropagation(); goPrev(); });
+      jumpForm.addEventListener('submit', e => { e.preventDefault(); const v = parseInt(jumpInput.value, 10); if (!isNaN(v) && totalPages > 0) renderPage(v, v > currentPage ? 'next' : v < currentPage ? 'prev' : 'none'); });
+      pageSlider.addEventListener('change', () => { const v = parseInt(pageSlider.value, 10); if (!isNaN(v) && totalPages > 0) renderPage(v, v > currentPage ? 'next' : v < currentPage ? 'prev' : 'none'); });
 
-      jumpForm.addEventListener('submit', e => {
-        e.preventDefault();
-        const v = parseInt(jumpInput.value, 10);
-        if (!isNaN(v) && totalPages > 0) renderPage(v, v > currentPage ? 'next' : v < currentPage ? 'prev' : 'none');
-      });
-      pageSlider.addEventListener('change', () => {
-        const v = parseInt(pageSlider.value, 10);
-        if (!isNaN(v) && totalPages > 0) renderPage(v, v > currentPage ? 'next' : v < currentPage ? 'prev' : 'none');
-      });
-
-      let startX = 0;
-      bookPage.addEventListener('touchstart', e => { if (e.touches.length === 1) startX = e.touches[0].clientX; }, { passive: true });
+      let pinchDist = 0, pinchZoom = 1, dragX = 0, dragY = 0, dragging = false, swipeX = 0;
+      const dist = t => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
+      bookPage.addEventListener('touchstart', e => {
+        if (e.touches.length === 2) { pinchDist = dist(e.touches); pinchZoom = zoom; dragging = false; }
+        else if (e.touches.length === 1) { swipeX = e.touches[0].clientX; if (zoom > 1) { dragging = true; dragX = e.touches[0].clientX - panX; dragY = e.touches[0].clientY - panY; } }
+      }, { passive: true });
+      bookPage.addEventListener('touchmove', e => {
+        if (e.touches.length === 2 && pinchDist > 0) { e.preventDefault(); zoom = Math.min(3, Math.max(1, +(pinchZoom * (dist(e.touches) / pinchDist)).toFixed(2))); applyZoom(); }
+        else if (e.touches.length === 1 && dragging && zoom > 1) { e.preventDefault(); panX = e.touches[0].clientX - dragX; panY = e.touches[0].clientY - dragY; applyZoom(); }
+      }, { passive: false });
       bookPage.addEventListener('touchend', e => {
-        const dx = (e.changedTouches[0]?.clientX || startX) - startX;
-        if (dx < -45) goNext();
-        else if (dx > 45) goPrev();
+        if (e.touches.length < 2) pinchDist = 0;
+        if (zoom <= 1) { const dx = (e.changedTouches[0]?.clientX || swipeX) - swipeX; if (dx < -45) goNext(); else if (dx > 45) goPrev(); panX = 0; panY = 0; applyZoom(); }
+        dragging = false;
       }, { passive: true });
 
       if (window.pdfjsLib) {
         pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-        pdfjsLib.getDocument(pdfUrl).promise
-          .then(doc => { pdfDoc = doc; totalPages = doc.numPages; pageSlider.max = String(totalPages); renderPage(1, 'none'); })
+        pdfjsLib.getDocument(pdfUrl).promise.then(doc => { pdfDoc = doc; totalPages = doc.numPages; pageSlider.max = String(totalPages); renderPage(1, 'none'); })
           .catch(() => showFallback('Book flip preview load ஆகல. கீழே உள்ள button வழியா PDF திறக்கவும்.'));
-      } else {
-        showFallback('PDF library load ஆகல. கீழே உள்ள button வழியா PDF திறக்கவும்.');
-      }
+      } else { showFallback('PDF library load ஆகல. கீழே உள்ள button வழியா PDF திறக்கவும்.'); }
     })();
   </script>
 </body>
