@@ -82,6 +82,7 @@
     .theme-select { background: var(--card-bg); color: var(--accent-text); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
     .nav-cta, .btn { background: linear-gradient(135deg, #15527a 0%, #1d6fa5 55%, #2683bd 100%); color: #fff; font-weight: 800; font-size: 13px; font-family: inherit; border-radius: 999px; padding: 10px 18px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(138, 184, 212, .35); cursor: pointer; }
     .btn.secondary { background: rgba(10, 23, 42, .82); color: #9ad0ea; border: 1px solid rgba(124, 196, 230, .34); }
+    .btn.sm { padding: 7px 12px; font-size: 12px; }
     .menu { display: none; background: rgba(29, 111, 165, .14); border-radius: 11px; border: 1px solid var(--line); font-size: 20px; padding: 4px 8px; color: var(--accent-text); cursor: pointer; }
     .hero { background: linear-gradient(120deg, rgba(6, 13, 24, .95), rgba(10, 22, 40, .91) 58%, rgba(14, 34, 58, .86)), url('banner.png.PNG') center/cover no-repeat; color: #fff; position: relative; overflow: hidden; }
     .hero-grid { min-height: 520px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 42px; padding: 68px 0; }
@@ -131,6 +132,65 @@
     .cover strong { font-size: 30px; color: #e7f1f8; }
     .cover em { font-size: 11px; color: #b7cee0; font-style: normal; }
     .issue-info { padding: 20px; }
+
+    /* Flipbook Reader + Fullscreen + Right-Corner Flip + Go to Page */
+    .magazine-reader { margin-top: 24px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); }
+    .magazine-reader.fullscreen {
+      position: fixed; inset: 0; z-index: 80; margin: 0; border-radius: 0;
+      display: flex; flex-direction: column; background: #050c17;
+      padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    .reader-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--line); background: rgba(10, 22, 40, .95); }
+    html[data-theme="light"] .reader-head { background: rgba(235, 244, 250, .98); }
+    .reader-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .flip-stage {
+      position: relative; flex: 1; min-height: 500px; padding: 16px 10px;
+      display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(circle at 50% 35%, rgba(29, 111, 165, .20), rgba(5, 12, 22, .98) 72%);
+      perspective: 2200px; overflow: hidden; user-select: none;
+    }
+    .magazine-reader.fullscreen .flip-stage { min-height: 0; height: 100%; padding: 10px; }
+    .book-shell { position: relative; width: min(680px, 100%); aspect-ratio: 3 / 4; max-height: 74dvh; transform-style: preserve-3d; }
+    .magazine-reader.fullscreen .book-shell { max-height: 100%; width: min(820px, 100%); }
+    .book-page {
+      position: absolute; inset: 0; border-radius: 14px; overflow: hidden;
+      background: #0b1728; border: 1px solid rgba(124, 196, 230, .32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .6), inset -14px 0 28px rgba(0, 0, 0, .28);
+      backface-visibility: hidden; transform-origin: left center;
+      transition: transform .55s cubic-bezier(.22, .8, .26, 1), opacity .42s ease;
+      touch-action: pan-y;
+    }
+    .book-page canvas { width: 100%; height: 100%; object-fit: contain; display: block; background: #fff; }
+    .book-page.flip-next { transform: rotateY(-120deg); opacity: 0; pointer-events: none; }
+    .book-page.flip-prev { transform-origin: right center; transform: rotateY(120deg); opacity: 0; pointer-events: none; }
+    .corner-flip {
+      position: absolute; bottom: 0; width: 92px; height: 92px; z-index: 6;
+      border: 0; background: transparent; cursor: pointer; padding: 0;
+    }
+    .corner-flip.right {
+      right: 0;
+      background: linear-gradient(135deg, transparent 52%, rgba(124, 196, 230, .24) 52%, rgba(231, 241, 248, .55) 100%);
+      border-top-left-radius: 44px;
+    }
+    .corner-flip.left {
+      left: 0;
+      background: linear-gradient(225deg, transparent 52%, rgba(124, 196, 230, .18) 52%, rgba(231, 241, 248, .38) 100%);
+      border-top-right-radius: 44px;
+    }
+    .corner-flip::after {
+      position: absolute; bottom: 12px; font-size: 16px; font-weight: 900; color: #07111f;
+    }
+    .corner-flip.right::after { content: "›"; right: 14px; }
+    .corner-flip.left::after { content: "‹"; left: 14px; }
+    .flip-controls { display: flex; flex-direction: column; gap: 10px; padding: 12px 16px; border-top: 1px solid var(--line); background: rgba(10, 22, 40, .95); }
+    html[data-theme="light"] .flip-controls { background: rgba(235, 244, 250, .98); }
+    .flip-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+    .jump-box { display: flex; align-items: center; gap: 6px; }
+    .jump-input { width: 68px; padding: 6px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-bg); color: var(--ink); font-size: 12px; font-weight: 800; text-align: center; }
+    .page-slider { width: 100%; accent-color: #67b8de; cursor: pointer; }
+    .page-counter { font-size: 13px; font-weight: 800; color: var(--accent-text); }
+    .flip-status { padding: 20px; text-align: center; color: var(--muted-ink); font-size: 13px; }
+
     .event { display: flex; gap: 14px; align-items: center; }
     .date { width: 56px; min-width: 56px; height: 62px; border-radius: 14px; background: linear-gradient(135deg, #15527a, #2274a8); display: grid; place-items: center; text-align: center; color: #fff; font-weight: 900; }
     .date b { font-size: 21px; color: #a8daf0; display: block; line-height: 1; }
@@ -175,39 +235,18 @@
     .qr-img-wrap img { width: 200px; height: 200px; display: block; }
     .qr-url-text { font-size: 11.5px; color: var(--muted); word-break: break-all; margin: 0; }
     .scroll-top-fab {
-      position: fixed;
-      right: 20px;
-      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      border: 1px solid var(--card-border);
-      background: var(--float-bg);
-      color: var(--accent-text);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-      z-index: 40;
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(10px) scale(.92);
-      transition: opacity .25s ease, transform .25s ease, box-shadow .2s ease;
-      box-shadow: 0 10px 26px rgba(4, 12, 24, .45);
-      touch-action: manipulation;
+      position: fixed; right: 20px; bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      width: 50px; height: 50px; border-radius: 50%; border: 1px solid var(--card-border);
+      background: var(--float-bg); color: var(--accent-text); display: grid; place-items: center;
+      cursor: pointer; z-index: 40; opacity: 0; pointer-events: none;
+      transform: translateY(10px) scale(.92); transition: opacity .25s ease, transform .25s ease;
+      box-shadow: 0 10px 26px rgba(4, 12, 24, .45); touch-action: manipulation;
     }
     .scroll-top-fab.show { opacity: 1; pointer-events: auto; transform: translateY(0) scale(1); }
     .scroll-top-fab svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); pointer-events: none; }
     .scroll-top-fab .ring-track { fill: none; stroke: rgba(124, 196, 230, .22); stroke-width: 2.8; }
-    .scroll-top-fab .ring-fill {
-      fill: none;
-      stroke: #67b8de;
-      stroke-width: 2.8;
-      stroke-linecap: round;
-      stroke-dasharray: 125.66;
-      stroke-dashoffset: 125.66;
-      transition: stroke-dashoffset .08s linear;
-    }
-    .scroll-top-fab .arrow-glyph { position: relative; z-index: 1; font-size: 18px; font-weight: 900; line-height: 1; transition: transform .12s linear; will-change: transform; }
+    .scroll-top-fab .ring-fill { fill: none; stroke: #67b8de; stroke-width: 2.8; stroke-linecap: round; stroke-dasharray: 125.66; stroke-dashoffset: 125.66; transition: stroke-dashoffset .08s linear; }
+    .scroll-top-fab .arrow-glyph { position: relative; z-index: 1; font-size: 18px; font-weight: 900; line-height: 1; }
     .mobile-quickjump { display: none; }
     footer { background: var(--footer-bg); color: #b7cee0; padding: 42px 0 26px; border-top: 1px solid rgba(124, 196, 230, .20); }
     .foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 28px; flex-wrap: wrap; }
@@ -231,7 +270,7 @@
       .copyright { flex-direction: column; align-items: flex-start; gap: 6px; }
       footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     }
-    @media (max-width: 640px) { .members-list-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) { .members-list-grid { grid-template-columns: 1fr; } .book-shell { aspect-ratio: 4 / 5; } }
   </style>
 </head>
 <body>
@@ -271,13 +310,11 @@
           <p>Welcome to the Medical Laboratory Sciences Students’ Association of the University of Sri Jayewardenepura.</p>
           <div class="actions">
             <a class="btn" href="#members">View Members ↗</a>
-            <a class="btn secondary" href="synapses-web.pdf" target="_blank" rel="noopener">SYNAPSE · Vol. 1 ↗</a>
+            <button type="button" class="btn secondary" onclick="openFlipFullscreen()">SYNAPSE · Vol. 1</button>
           </div>
         </div>
         <div class="hero-art">
-          <div class="orb">
-            <div class="orb-logo-frame"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA Logo"></div>
-          </div>
+          <div class="orb"><div class="orb-logo-frame"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA Logo"></div></div>
           <div class="float-card fc1"><b>MLS</b>Learn · Lead</div>
           <div class="float-card fc2"><b>AHS · USJ</b>Allied Health</div>
         </div>
@@ -348,15 +385,56 @@
       <div class="wrap">
         <div class="section-head">
           <div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div>
-          <p>Open SYNAPSE Volume 1 PDF directly in your browser.</p>
+          <p>Right corner tap to flip pages, jump to any page, or open in PDF.</p>
         </div>
         <div class="grid3">
-          <a class="card issue clickable" href="synapses-web.pdf" target="_blank" rel="noopener">
-            <div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>41 pages · PDF Edition</em></div>
-            <div class="issue-info"><h3>View in PDF</h3><p>Open the official SYNAPSE magazine PDF.</p><span class="text-link">Open PDF ↗</span></div>
-          </a>
+          <article class="card issue clickable" onclick="openFlipFullscreen()">
+            <div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>41 pages · Fullscreen flip</em></div>
+            <div class="issue-info"><h3>Open Fullscreen Book</h3><p>Corner flip, Go to Page, and Open in PDF.</p><span class="text-link">Fullscreen ⛶</span></div>
+          </article>
           <article class="card"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Scientific articles from laboratory medicine.</p></article>
           <article class="card"><div class="icon">✍️</div><h3>Student Voices</h3><p>Stories and creative contributions from undergraduates.</p></article>
+        </div>
+
+        <div class="magazine-reader" id="magazine-viewer">
+          <div class="reader-head">
+            <div>
+              <div class="tag">SYNAPSE · Book Flip Viewer</div>
+              <strong>Interactive Flip Book</strong>
+            </div>
+            <div class="reader-actions">
+              <button type="button" class="btn sm" id="fullscreenBtn">⛶ Fullscreen</button>
+              <a class="btn secondary sm" href="synapses-web.pdf" target="_blank" rel="noopener">Open in PDF ↗</a>
+            </div>
+          </div>
+
+          <div class="flip-stage" id="flipStage">
+            <button type="button" class="corner-flip left" id="cornerLeft" aria-label="Previous page"></button>
+            <div class="book-shell">
+              <div class="book-page" id="bookPage">
+                <canvas id="pdfCanvas"></canvas>
+              </div>
+            </div>
+            <button type="button" class="corner-flip right" id="cornerRight" aria-label="Next page"></button>
+          </div>
+
+          <div class="flip-status" id="flipStatus" style="display:none">
+            <p id="flipStatusText">Book flip preview load ஆகல.</p>
+            <a class="btn sm" href="synapses-web.pdf" target="_blank" rel="noopener">Open in PDF ↗</a>
+          </div>
+
+          <div class="flip-controls">
+            <div class="flip-row">
+              <button type="button" class="btn secondary sm" id="prevPageBtn">← Prev</button>
+              <span class="page-counter" id="pageCounter">Page 1 / —</span>
+              <form class="jump-box" id="jumpForm">
+                <input type="number" min="1" class="jump-input" id="jumpInput" placeholder="Go to">
+                <button type="submit" class="btn secondary sm">Go</button>
+              </form>
+              <button type="button" class="btn sm" id="nextPageBtn">Next →</button>
+            </div>
+            <input type="range" min="1" max="1" value="1" class="page-slider" id="pageSlider" aria-label="Page slider">
+          </div>
         </div>
       </div>
     </section>
@@ -480,6 +558,7 @@
     </div>
   </footer>
 
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script>
     document.getElementById('year').textContent = String(new Date().getFullYear());
     const advisorsList = [{ name: 'Dr. L. G. T. Darshana', role: 'Advisor, MLSSA', qualification: 'B.Sc.(Hons) Medical Laboratory Sciences, PhD', bio: 'Head, Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.', photo: 'Darshana.JPG' }];
@@ -551,27 +630,117 @@
     }
     function setSiteTheme(v) { document.documentElement.setAttribute('data-theme', v === 'light' ? 'light' : 'dark'); }
     function toggleNavMenu() { document.getElementById('navlinks').classList.toggle('open'); }
+
     const fab = document.getElementById('scrollTopFab');
     const bar = document.getElementById('scrollProgress');
     const ringFill = document.getElementById('scrollRingFill');
-    const arrowGlyph = document.getElementById('scrollArrowGlyph');
     const RING_LEN = 2 * Math.PI * 20;
-    function scrollToTopNow() {
-      document.documentElement.scrollTo({ top: 0, behavior: 'smooth' });
-      document.body.scrollTo({ top: 0, behavior: 'smooth' });
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
+    function scrollToTopNow() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
     fab.addEventListener('click', scrollToTopNow);
-    fab.addEventListener('touchend', (e) => { e.preventDefault(); scrollToTopNow(); }, { passive: false });
     window.addEventListener('scroll', () => {
       const s = window.scrollY || document.documentElement.scrollTop || 0;
       const h = document.documentElement.scrollHeight - window.innerHeight;
       const ratio = h > 0 ? Math.min(1, Math.max(0, s / h)) : 0;
       bar.style.width = (ratio * 100) + '%';
       if (ringFill) ringFill.style.strokeDashoffset = (RING_LEN * (1 - ratio)).toFixed(2);
-      if (arrowGlyph) arrowGlyph.style.transform = `rotate(${(ratio * 360).toFixed(1)}deg)`;
       fab.classList.toggle('show', s > 180);
     }, { passive: true });
+
+    let openFlipFullscreen;
+    (function () {
+      const pdfUrl = 'synapses-web.pdf';
+      const reader = document.getElementById('magazine-viewer');
+      const fullscreenBtn = document.getElementById('fullscreenBtn');
+      const bookPage = document.getElementById('bookPage');
+      const canvas = document.getElementById('pdfCanvas');
+      const ctx = canvas.getContext('2d');
+      const cornerLeft = document.getElementById('cornerLeft');
+      const cornerRight = document.getElementById('cornerRight');
+      const prevBtn = document.getElementById('prevPageBtn');
+      const nextBtn = document.getElementById('nextPageBtn');
+      const pageCounter = document.getElementById('pageCounter');
+      const jumpForm = document.getElementById('jumpForm');
+      const jumpInput = document.getElementById('jumpInput');
+      const pageSlider = document.getElementById('pageSlider');
+      const flipStage = document.getElementById('flipStage');
+      const flipStatus = document.getElementById('flipStatus');
+      const flipStatusText = document.getElementById('flipStatusText');
+
+      let pdfDoc = null, currentPage = 1, totalPages = 0, flipping = false;
+
+      function setFullscreen(on) {
+        reader.classList.toggle('fullscreen', on);
+        document.body.classList.toggle('modal-open', on);
+        fullscreenBtn.textContent = on ? '✕ Exit' : '⛶ Fullscreen';
+      }
+      openFlipFullscreen = () => setFullscreen(true);
+      fullscreenBtn.addEventListener('click', () => setFullscreen(!reader.classList.contains('fullscreen')));
+
+      function showFallback(msg) {
+        flipStage.style.display = 'none';
+        flipStatus.style.display = 'block';
+        flipStatusText.textContent = msg;
+      }
+
+      async function renderPage(num, dir = 'none') {
+        if (!pdfDoc || flipping) return;
+        const target = Math.min(totalPages, Math.max(1, num));
+        flipping = true;
+        if (dir === 'next') { bookPage.classList.add('flip-next'); await new Promise(r => setTimeout(r, 240)); }
+        if (dir === 'prev') { bookPage.classList.add('flip-prev'); await new Promise(r => setTimeout(r, 240)); }
+        const page = await pdfDoc.getPage(target);
+        const scale = Math.min(2.2, Math.max(1.3, (window.devicePixelRatio || 1) * 1.3));
+        const vp = page.getViewport({ scale });
+        canvas.width = vp.width;
+        canvas.height = vp.height;
+        await page.render({ canvasContext: ctx, viewport: vp }).promise;
+        currentPage = target;
+        pageCounter.textContent = `Page ${currentPage} / ${totalPages}`;
+        jumpInput.max = String(totalPages);
+        jumpInput.value = String(currentPage);
+        pageSlider.max = String(totalPages);
+        pageSlider.value = String(currentPage);
+        prevBtn.disabled = currentPage <= 1;
+        nextBtn.disabled = currentPage >= totalPages;
+        bookPage.classList.remove('flip-next', 'flip-prev');
+        flipping = false;
+      }
+
+      function goNext() { if (currentPage < totalPages) renderPage(currentPage + 1, 'next'); }
+      function goPrev() { if (currentPage > 1) renderPage(currentPage - 1, 'prev'); }
+
+      nextBtn.addEventListener('click', goNext);
+      prevBtn.addEventListener('click', goPrev);
+      cornerRight.addEventListener('click', e => { e.stopPropagation(); goNext(); });
+      cornerLeft.addEventListener('click', e => { e.stopPropagation(); goPrev(); });
+
+      jumpForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const v = parseInt(jumpInput.value, 10);
+        if (!isNaN(v) && totalPages > 0) renderPage(v, v > currentPage ? 'next' : v < currentPage ? 'prev' : 'none');
+      });
+      pageSlider.addEventListener('change', () => {
+        const v = parseInt(pageSlider.value, 10);
+        if (!isNaN(v) && totalPages > 0) renderPage(v, v > currentPage ? 'next' : v < currentPage ? 'prev' : 'none');
+      });
+
+      let startX = 0;
+      bookPage.addEventListener('touchstart', e => { if (e.touches.length === 1) startX = e.touches[0].clientX; }, { passive: true });
+      bookPage.addEventListener('touchend', e => {
+        const dx = (e.changedTouches[0]?.clientX || startX) - startX;
+        if (dx < -45) goNext();
+        else if (dx > 45) goPrev();
+      }, { passive: true });
+
+      if (window.pdfjsLib) {
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        pdfjsLib.getDocument(pdfUrl).promise
+          .then(doc => { pdfDoc = doc; totalPages = doc.numPages; pageSlider.max = String(totalPages); renderPage(1, 'none'); })
+          .catch(() => showFallback('Book flip preview load ஆகல. கீழே உள்ள button வழியா PDF திறக்கவும்.'));
+      } else {
+        showFallback('PDF library load ஆகல. கீழே உள்ள button வழியா PDF திறக்கவும்.');
+      }
+    })();
   </script>
 </body>
 </html>
