@@ -98,7 +98,7 @@ section{padding:78px 0;background:var(--section-bg)}
 .cover em{font-size:11px;color:#b7cee0;font-style:normal}
 .issue-info{padding:20px}
 
-/* Book Flip Reader + Zoom + Fullscreen */
+/* Book Flip Reader + Zoom + Fullscreen + Page Jump */
 .magazine-reader{margin-top:22px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
 .magazine-reader.fullscreen{
   position:fixed;inset:0;z-index:80;margin:0;border-radius:0;
@@ -115,10 +115,7 @@ html[data-theme="light"] .magazine-reader-head{background:rgba(235,244,250,.98)}
   perspective:2000px;overflow:hidden;user-select:none;
 }
 .magazine-reader.fullscreen .flip-stage{min-height:0;height:100%;padding:10px}
-.book-shell{
-  position:relative;width:min(680px,100%);aspect-ratio:3/4;max-height:74dvh;
-  transform-style:preserve-3d;
-}
+.book-shell{position:relative;width:min(680px,100%);aspect-ratio:3/4;max-height:74dvh;transform-style:preserve-3d}
 .magazine-reader.fullscreen .book-shell{max-height:100%;width:min(820px,100%)}
 .book-page{
   position:absolute;inset:0;border-radius:14px;overflow:hidden;
@@ -128,24 +125,25 @@ html[data-theme="light"] .magazine-reader-head{background:rgba(235,244,250,.98)}
   transition:transform .55s cubic-bezier(.22,.8,.26,1),opacity .42s ease;
   touch-action:none;
 }
-.book-page-inner{
-  width:100%;height:100%;display:flex;align-items:center;justify-content:center;
-  transform-origin:center center;transition:transform .16s ease-out;
-}
+.book-page-inner{width:100%;height:100%;display:flex;align-items:center;justify-content:center;transform-origin:center center;transition:transform .16s ease-out}
 .book-page canvas{max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;display:block;background:#fff}
 .book-page.flip-next{transform:rotateY(-115deg);opacity:0;pointer-events:none}
 .book-page.flip-prev{transform-origin:right center;transform:rotateY(115deg);opacity:0;pointer-events:none}
-.tap-zone{
-  position:absolute;top:0;bottom:0;width:18%;z-index:6;display:flex;align-items:center;
-  border:0;background:transparent;color:rgba(231,241,248,.65);font-size:28px;cursor:pointer;
-}
+.tap-zone{position:absolute;top:0;bottom:0;width:18%;z-index:6;display:flex;align-items:center;border:0;background:transparent;color:rgba(231,241,248,.65);font-size:28px;cursor:pointer}
 .tap-zone.prev{left:0;justify-content:flex-start;padding-left:8px}
 .tap-zone.next{right:0;justify-content:flex-end;padding-right:8px}
 .flip-controls{
-  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+  display:flex;flex-direction:column;gap:10px;
   padding:12px 16px;border-top:1px solid var(--line);background:rgba(10,22,40,.95);
 }
 html[data-theme="light"] .flip-controls{background:rgba(235,244,250,.98)}
+.flip-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.jump-box{display:flex;align-items:center;gap:6px}
+.jump-input{
+  width:64px;padding:6px 8px;border-radius:999px;border:1px solid var(--line);
+  background:var(--card-bg);color:var(--ink);font-size:12px;font-weight:800;text-align:center;
+}
+.page-slider{width:100%;accent-color:#67b8de;cursor:pointer}
 .page-counter{font-size:13px;font-weight:800;color:var(--accent-text)}
 .flip-status{padding:18px;text-align:center;color:var(--muted-ink);font-size:13px}
 
@@ -253,7 +251,7 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:42px 0 26px;border-top:
       <div class="eyebrow">Faculty of Allied Health Sciences · USJ</div>
       <h1>Science that<br><span>connects.</span><br>People who care.</h1>
       <p>Welcome to the Medical Laboratory Sciences Students’ Association of the University of Sri Jayewardenepura.</p>
-      <div class="actions"><a class="btn" href="#members">View Members ↗</a><button type="button" class="btn secondary" onclick="openMagazineFullscreen()">Open Fullscreen Magazine</button></div>
+      <div class="actions"><a class="btn" href="#members">View Members ↗</a><button type="button" class="btn secondary" onclick="openMagazineFullscreen()">SYNAPSE · Vol. 1</button></div>
     </div>
     <div class="hero-art"><div class="orb"><div class="orb-logo-frame"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA Logo"></div></div><div class="float-card fc1"><b>MLS</b>Learn · Lead</div><div class="float-card fc2"><b>AHS · USJ</b>Allied Health</div></div>
   </div></section>
@@ -313,9 +311,16 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:42px 0 26px;border-top:
       <a class="btn sm" href="/synapses-web.pdf" target="_blank" rel="noopener">Open PDF Directly ↗</a>
     </div>
     <div class="flip-controls">
-      <button type="button" class="btn secondary sm" id="prevPageBtn">← Prev Page</button>
-      <span class="page-counter" id="pageCounter">Page 1 / —</span>
-      <button type="button" class="btn sm" id="nextPageBtn">Next Page →</button>
+      <div class="flip-row">
+        <button type="button" class="btn secondary sm" id="prevPageBtn">← Prev Page</button>
+        <span class="page-counter" id="pageCounter">Page 1 / —</span>
+        <form class="jump-box" id="jumpForm">
+          <input type="number" min="1" class="jump-input" id="jumpInput" placeholder="Page" aria-label="Go to page number">
+          <button type="submit" class="btn secondary sm">Go</button>
+        </form>
+        <button type="button" class="btn sm" id="nextPageBtn">Next Page →</button>
+      </div>
+      <input type="range" min="1" max="1" value="1" class="page-slider" id="pageSlider" aria-label="Page slider">
     </div>
   </div>
   </div></section>
@@ -440,7 +445,7 @@ window.addEventListener('scroll',()=>{
   fab.classList.toggle('show',s>180);
 },{passive:true});
 
-/* Fullscreen + Zoom + Book Flip Logic */
+/* Fullscreen + Zoom + Book Flip + Page Jump Logic */
 let openMagazineFullscreen;
 (function(){
   const pdfUrl='/synapses-web.pdf';
@@ -462,6 +467,9 @@ let openMagazineFullscreen;
   const zoomOutBtn=document.getElementById('zoomOutBtn');
   const zoomResetBtn=document.getElementById('zoomResetBtn');
   const zoomLabel=document.getElementById('zoomLabel');
+  const jumpForm=document.getElementById('jumpForm');
+  const jumpInput=document.getElementById('jumpInput');
+  const pageSlider=document.getElementById('pageSlider');
 
   let pdfDoc=null, currentPage=1, totalPages=0, isFlipping=false;
   let scaleZoom=1, panX=0, panY=0;
@@ -493,19 +501,24 @@ let openMagazineFullscreen;
 
   async function renderPage(num, dir='none'){
     if(!pdfDoc || isFlipping) return;
+    const target=Math.min(totalPages,Math.max(1,num));
     isFlipping=true;
     if(dir==='next'){ bookPage.classList.add('flip-next'); await new Promise(r=>setTimeout(r,230)); }
     if(dir==='prev'){ bookPage.classList.add('flip-prev'); await new Promise(r=>setTimeout(r,230)); }
 
-    const page=await pdfDoc.getPage(num);
+    const page=await pdfDoc.getPage(target);
     const renderScale=Math.min(2.4, Math.max(1.4, (window.devicePixelRatio||1)*1.4));
     const vp=page.getViewport({scale:renderScale});
     canvas.width=vp.width;
     canvas.height=vp.height;
     await page.render({canvasContext:ctx, viewport:vp}).promise;
 
-    currentPage=num;
+    currentPage=target;
     pageCounter.textContent=`Page ${currentPage} / ${totalPages}`;
+    jumpInput.max=String(totalPages);
+    jumpInput.value=String(currentPage);
+    pageSlider.max=String(totalPages);
+    pageSlider.value=String(currentPage);
     prevBtn.disabled=currentPage<=1;
     nextBtn.disabled=currentPage>=totalPages;
     resetZoom();
@@ -522,7 +535,22 @@ let openMagazineFullscreen;
   tapPrev.addEventListener('click',(e)=>{e.stopPropagation();goPrev();});
   tapNext.addEventListener('click',(e)=>{e.stopPropagation();goNext();});
 
-  /* Pinch Zoom + Drag Pan + Swipe Flip */
+  jumpForm.addEventListener('submit',(e)=>{
+    e.preventDefault();
+    const val=parseInt(jumpInput.value,10);
+    if(!isNaN(val) && totalPages>0){
+      const dir=val>currentPage?'next':val<currentPage?'prev':'none';
+      renderPage(val,dir);
+    }
+  });
+  pageSlider.addEventListener('change',()=>{
+    const val=parseInt(pageSlider.value,10);
+    if(!isNaN(val) && totalPages>0){
+      const dir=val>currentPage?'next':val<currentPage?'prev':'none';
+      renderPage(val,dir);
+    }
+  });
+
   let pinchStartDist=0, pinchStartZoom=1, dragStartX=0, dragStartY=0, isDragging=false, swipeStartX=0;
   function getDist(t){ return Math.hypot(t[0].clientX-t[1].clientX, t[0].clientY-t[1].clientY); }
 
@@ -571,6 +599,7 @@ let openMagazineFullscreen;
     pdfjsLib.getDocument(pdfUrl).promise.then((doc)=>{
       pdfDoc=doc;
       totalPages=doc.numPages;
+      pageSlider.max=String(totalPages);
       renderPage(1,'none');
     }).catch(()=>showFallback('Book flip preview load ஆகல. கீழே உள்ள button வழியா PDF திறக்கவும்.'));
   } else {
