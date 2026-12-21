@@ -49,6 +49,7 @@ header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px)
 .theme-select{background:var(--card-bg);color:var(--accent-text);border:1px solid var(--line);border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:800;cursor:pointer}
 .nav-cta,.btn{background:linear-gradient(135deg,#15527a 0%,#1d6fa5 55%,#2683bd 100%);color:#fff;font-weight:800;font-size:13px;font-family:inherit;border-radius:999px;padding:10px 18px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(138,184,212,.35);cursor:pointer}
 .btn.secondary{background:rgba(10,23,42,.82);color:#9ad0ea;border:1px solid rgba(124,196,230,.34)}
+.btn.sm{padding:7px 13px;font-size:12px}
 .menu{display:none;background:rgba(29,111,165,.14);border-radius:11px;border:1px solid var(--line);font-size:20px;padding:4px 8px;color:var(--accent-text);cursor:pointer}
 .hero{background:linear-gradient(120deg,rgba(6,13,24,.95),rgba(10,22,40,.91) 58%,rgba(14,34,58,.86)),url('banner.png.PNG') center/cover no-repeat;color:#fff;position:relative;overflow:hidden}
 .hero-grid{min-height:520px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:42px;padding:68px 0}
@@ -96,11 +97,48 @@ section{padding:78px 0;background:var(--section-bg)}
 .cover strong{font-size:30px;color:#e7f1f8}
 .cover em{font-size:11px;color:#b7cee0;font-style:normal}
 .issue-info{padding:20px}
+
+/* Book Flip Reader */
 .magazine-reader{margin-top:22px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:22px;overflow:hidden;box-shadow:var(--shadow)}
 .magazine-reader-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);background:rgba(10,22,40,.92)}
 html[data-theme="light"] .magazine-reader-head{background:rgba(235,244,250,.96)}
-.magazine-reader-actions{display:flex;flex-wrap:wrap;gap:10px}
-.magazine-frame{width:100%;height:78dvh;min-height:520px;border:0;display:block;background:#060e19}
+.magazine-reader-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flip-stage{
+  position:relative;min-height:520px;padding:20px 14px;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 35%,rgba(29,111,165,.18),rgba(5,12,22,.96) 72%);
+  perspective:1800px;touch-action:pan-y;user-select:none;overflow:hidden;
+}
+.book-shell{
+  position:relative;width:min(680px,100%);aspect-ratio:3/4;max-height:76dvh;
+  transform-style:preserve-3d;cursor:pointer;
+}
+.book-page{
+  position:absolute;inset:0;border-radius:14px;overflow:hidden;
+  background:#0b1728;border:1px solid rgba(124,196,230,.32);
+  box-shadow:0 24px 60px rgba(0,0,0,.55),inset -12px 0 24px rgba(0,0,0,.28);
+  backface-visibility:hidden;transform-origin:left center;
+  transition:transform .58s cubic-bezier(.22,.8,.26,1),opacity .45s ease;
+}
+.book-page canvas{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+.book-page.flip-next{transform:rotateY(-115deg);opacity:0;pointer-events:none}
+.book-page.flip-prev{transform-origin:right center;transform:rotateY(115deg);opacity:0;pointer-events:none}
+.tap-zone{
+  position:absolute;top:0;bottom:0;width:22%;z-index:5;display:flex;align-items:center;
+  border:0;background:transparent;color:rgba(231,241,248,.65);font-size:28px;cursor:pointer;
+  transition:background .2s ease,color .2s ease;
+}
+.tap-zone:hover{background:rgba(124,196,230,.08);color:#fff}
+.tap-zone.prev{left:0;justify-content:flex-start;padding-left:10px}
+.tap-zone.next{right:0;justify-content:flex-end;padding-right:10px}
+.flip-controls{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+  padding:12px 18px;border-top:1px solid var(--line);background:rgba(10,22,40,.92);
+}
+html[data-theme="light"] .flip-controls{background:rgba(235,244,250,.96)}
+.page-counter{font-size:13px;font-weight:800;color:var(--accent-text)}
+.flip-status{padding:18px;text-align:center;color:var(--muted-ink);font-size:13px}
+
 .event{display:flex;gap:14px;align-items:center}
 .date{width:56px;min-width:56px;height:62px;border-radius:14px;background:linear-gradient(135deg,#15527a,#2274a8);display:grid;place-items:center;text-align:center;color:#fff;font-weight:900}
 .date b{font-size:21px;color:#a8daf0;display:block;line-height:1}
@@ -185,7 +223,7 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:42px 0 26px;border-top:
   .copyright{flex-direction:column;align-items:flex-start;gap:6px}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
-@media(max-width:640px){.members-list-grid{grid-template-columns:1fr}}
+@media(max-width:640px){.members-list-grid{grid-template-columns:1fr}.book-shell{aspect-ratio:4/5}}
 </style>
 </head>
 <body>
@@ -230,23 +268,40 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:42px 0 26px;border-top:
       <div class="members-entry-footer"><span>Tap to open member list</span><button type="button" class="btn" onclick="openMembersModal('advisors')">Open Members ↗</button></div>
     </div>
   </div></section>
-  <section id="magazine"><div class="wrap"><div class="section-head"><div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div><p>Read SYNAPSE (41 pages) directly below or open the PDF in a new tab.</p></div><div class="grid3">
-    <article class="card issue" onclick="window.open('/synapses-web.pdf','_blank','noopener')"><div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>41 pages · PDF edition</em></div><div class="issue-info"><h3>Official MLS Magazine</h3><p>Tap to open the full PDF directly.</p><span class="text-link">Open PDF ↗</span></div></article>
-    <article class="card" onclick="document.getElementById('magazine-viewer').scrollIntoView({behavior:'smooth'})"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Scientific articles from laboratory medicine.</p><span class="text-link">Jump to reader ↓</span></article>
-    <article class="card" onclick="window.open('/synapses-web.pdf','_blank','noopener')"><div class="icon">✍️</div><h3>Student Voices</h3><p>Stories and creative contributions.</p><span class="text-link">Download / View ↗</span></article>
+  <section id="magazine"><div class="wrap"><div class="section-head"><div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div><p>Swipe or tap left/right to turn pages like a book.</p></div><div class="grid3">
+    <article class="card issue" onclick="document.getElementById('magazine-viewer').scrollIntoView({behavior:'smooth'})"><div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>41 pages · Flip edition</em></div><div class="issue-info"><h3>Official MLS Magazine</h3><p>Tap to open the flip book below.</p><span class="text-link">Jump to book ↓</span></div></article>
+    <article class="card" onclick="window.open('/synapses-web.pdf','_blank','noopener')"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Scientific articles from laboratory medicine.</p><span class="text-link">Open PDF ↗</span></article>
+    <article class="card" onclick="window.open('/synapses-web.pdf','_blank','noopener')"><div class="icon">✍️</div><h3>Student Voices</h3><p>Stories and creative contributions.</p><span class="text-link">Download PDF ↗</span></article>
   </div>
   <div class="magazine-reader" id="magazine-viewer">
     <div class="magazine-reader-head">
       <div>
-        <div class="tag">SYNAPSE · synapses-web.pdf</div>
-        <strong>Interactive PDF Viewer</strong>
+        <div class="tag">SYNAPSE · Book Flip Viewer</div>
+        <strong>Interactive Magazine Book</strong>
       </div>
       <div class="magazine-reader-actions">
-        <a class="btn" href="/synapses-web.pdf" target="_blank" rel="noopener">Open Full PDF ↗</a>
-        <a class="btn secondary" href="/synapses-web.pdf" download="synapses-web.pdf">Download PDF</a>
+        <a class="btn sm" href="/synapses-web.pdf" target="_blank" rel="noopener">Open PDF ↗</a>
+        <a class="btn secondary sm" href="/synapses-web.pdf" download="synapses-web.pdf">Download</a>
       </div>
     </div>
-    <iframe class="magazine-frame" src="/synapses-web.pdf#view=FitH" title="SYNAPSE MLS Digital Magazine PDF"></iframe>
+    <div class="flip-stage" id="flipStage">
+      <button type="button" class="tap-zone prev" id="tapPrev" aria-label="Previous page">‹</button>
+      <div class="book-shell" id="bookShell">
+        <div class="book-page" id="bookPage">
+          <canvas id="pdfCanvas"></canvas>
+        </div>
+      </div>
+      <button type="button" class="tap-zone next" id="tapNext" aria-label="Next page">›</button>
+    </div>
+    <div class="flip-status" id="flipStatus" style="display:none">
+      <p id="flipStatusText">Loading book pages...</p>
+      <a class="btn sm" href="/synapses-web.pdf" target="_blank" rel="noopener">Open PDF Directly ↗</a>
+    </div>
+    <div class="flip-controls">
+      <button type="button" class="btn secondary sm" id="prevPageBtn">← Prev Page</button>
+      <span class="page-counter" id="pageCounter">Page 1 / —</span>
+      <button type="button" class="btn sm" id="nextPageBtn">Next Page →</button>
+    </div>
   </div>
   </div></section>
   <section id="events"><div class="wrap"><div class="section-head"><div><div class="kicker">Stay connected</div><h2>News &amp; upcoming events</h2></div><p>Official announcements and milestones.</p></div><div class="grid3">
@@ -304,6 +359,7 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:42px 0 26px;border-top:
   </div>
   <div class="copyright"><span>© <span id="year"></span> Medical Laboratory Sciences Student Association, University of Sri Jayewardenepura. All rights reserved.</span><span>Built for the MLS community.</span></div>
 </div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const advisorsList=[{name:'Dr. L. G. T. Darshana',role:'Advisor, MLSSA',qualification:'B.Sc.(Hons) Medical Laboratory Sciences, PhD',bio:'Head, Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.',photo:'Darshana.JPG'}];
@@ -349,6 +405,7 @@ function closeQrModal(){qrModalEl.classList.remove('open');document.body.classLi
 function copySiteUrl(){if(navigator.clipboard)navigator.clipboard.writeText(location.origin+location.pathname).then(()=>document.getElementById('copyUrlBtn').textContent='Copied!');}
 function setSiteTheme(v){document.documentElement.setAttribute('data-theme',v==='light'?'light':'dark');}
 function toggleNavMenu(){document.getElementById('navlinks').classList.toggle('open');}
+
 const fab=document.getElementById('scrollTopFab'),bar=document.getElementById('scrollProgress'),ringFill=document.getElementById('scrollRingFill'),arrowGlyph=document.getElementById('scrollArrowGlyph');
 const RING_LEN=2*Math.PI*20;
 function scrollToTopNow(){
@@ -367,5 +424,78 @@ window.addEventListener('scroll',()=>{
   if(arrowGlyph)arrowGlyph.style.transform=`rotate(${(ratio*360).toFixed(1)}deg)`;
   fab.classList.toggle('show',s>180);
 },{passive:true});
+
+/* PDF Book Flip Logic */
+(function(){
+  const pdfUrl='/synapses-web.pdf';
+  const bookPage=document.getElementById('bookPage');
+  const canvas=document.getElementById('pdfCanvas');
+  const ctx=canvas.getContext('2d');
+  const pageCounter=document.getElementById('pageCounter');
+  const prevBtn=document.getElementById('prevPageBtn');
+  const nextBtn=document.getElementById('nextPageBtn');
+  const tapPrev=document.getElementById('tapPrev');
+  const tapNext=document.getElementById('tapNext');
+  const flipStage=document.getElementById('flipStage');
+  const flipStatus=document.getElementById('flipStatus');
+  const flipStatusText=document.getElementById('flipStatusText');
+
+  let pdfDoc=null, currentPage=1, totalPages=0, isFlipping=false;
+
+  function showFallback(msg){
+    flipStage.style.display='none';
+    flipStatus.style.display='block';
+    flipStatusText.textContent=msg;
+  }
+
+  async function renderPage(num, dir='none'){
+    if(!pdfDoc || isFlipping) return;
+    isFlipping=true;
+    if(dir==='next'){ bookPage.classList.add('flip-next'); await new Promise(r=>setTimeout(r,240)); }
+    if(dir==='prev'){ bookPage.classList.add('flip-prev'); await new Promise(r=>setTimeout(r,240)); }
+
+    const page=await pdfDoc.getPage(num);
+    const scale=Math.min(2, Math.max(1.25, (window.devicePixelRatio||1)*1.2));
+    const vp=page.getViewport({scale});
+    canvas.width=vp.width;
+    canvas.height=vp.height;
+    await page.render({canvasContext:ctx, viewport:vp}).promise;
+
+    currentPage=num;
+    pageCounter.textContent=`Page ${currentPage} / ${totalPages}`;
+    prevBtn.disabled=currentPage<=1;
+    nextBtn.disabled=currentPage>=totalPages;
+
+    bookPage.classList.remove('flip-next','flip-prev');
+    isFlipping=false;
+  }
+
+  function goNext(){ if(currentPage<totalPages) renderPage(currentPage+1,'next'); }
+  function goPrev(){ if(currentPage>1) renderPage(currentPage-1,'prev'); }
+
+  prevBtn.addEventListener('click',goPrev);
+  nextBtn.addEventListener('click',goNext);
+  tapPrev.addEventListener('click',(e)=>{e.stopPropagation();goPrev();});
+  tapNext.addEventListener('click',(e)=>{e.stopPropagation();goNext();});
+
+  let touchStartX=0;
+  flipStage.addEventListener('touchstart',(e)=>{ touchStartX=e.changedTouches[0].clientX; },{passive:true});
+  flipStage.addEventListener('touchend',(e)=>{
+    const dx=e.changedTouches[0].clientX-touchStartX;
+    if(dx<-45) goNext();
+    else if(dx>45) goPrev();
+  },{passive:true});
+
+  if(window.pdfjsLib){
+    pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    pdfjsLib.getDocument(pdfUrl).promise.then((doc)=>{
+      pdfDoc=doc;
+      totalPages=doc.numPages;
+      renderPage(1,'none');
+    }).catch(()=>showFallback('Book flip preview load ஆகல. கீழே உள்ள button வழியா PDF திறக்கவும்.'));
+  } else {
+    showFallback('PDF library load ஆகல. கீழே உள்ள button வழியா PDF திறக்கவும்.');
+  }
+})();
 </script>
 </body></html>
