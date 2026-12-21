@@ -1,4 +1,5 @@
 {
+  "cleanUrls": true,
   "rewrites": [
     { "source": "/magazine", "destination": "/magazine/index.html" },
     { "source": "/magazine/", "destination": "/magazine/index.html" }
