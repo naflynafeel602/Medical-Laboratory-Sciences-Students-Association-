@@ -123,41 +123,10 @@ a:focus-visible,button:focus-visible,select:focus-visible{
 }
 .wrap{width:min(1160px,calc(100% - 40px));margin:auto;position:relative;z-index:2}
 
-.lab-grid-overlay{
-  position:fixed;
-  inset:0;
-  z-index:0;
-  pointer-events:none;
-  background-image:
-    linear-gradient(to right,var(--grid-line) 1px,transparent 1px),
-    linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);
-  background-size:56px 56px;
-  mask-image:radial-gradient(circle at 50% 35%,rgba(0,0,0,.9) 0%,rgba(0,0,0,.3) 85%,transparent 100%);
-}
-
-.bio-float-layer{
-  position:fixed;
-  inset:0;
-  z-index:1;
-  pointer-events:none;
-  overflow:hidden;
-  opacity:.52;
-}
-.bio-scroll-track{
-  position:relative;
-  width:100%;
-  height:100%;
-  will-change:transform;
-  transition:transform .25s ease-out;
-}
-.bio-cell{
-  position:absolute;
-  will-change:transform;
-  filter:
-    drop-shadow(0 0 8px rgba(90,169,214,.18))
-    drop-shadow(0 8px 14px rgba(4,10,20,.42));
-}
-
+.lab-grid-overlay{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to right,var(--grid-line) 1px,transparent 1px),linear-gradient(to bottom,var(--grid-line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(circle at 50% 35%,rgba(0,0,0,.9) 0%,rgba(0,0,0,.3) 85%,transparent 100%)}
+.bio-float-layer{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;opacity:.52}
+.bio-scroll-track{position:relative;width:100%;height:100%;will-change:transform;transition:transform .25s ease-out}
+.bio-cell{position:absolute;will-change:transform;filter:drop-shadow(0 0 8px rgba(90,169,214,.18)) drop-shadow(0 8px 14px rgba(4,10,20,.42))}
 .bio-cell.rbc-1{left:5%;top:15%;width:92px;animation:slowRbcA 20s ease-in-out infinite}
 .bio-cell.rbc-2{right:7%;top:25%;width:82px;animation:slowRbcB 23s ease-in-out infinite}
 .bio-cell.rbc-3{left:16%;top:60%;width:98px;animation:slowRbcA 25s ease-in-out infinite}
@@ -169,7 +138,6 @@ a:focus-visible,button:focus-visible,select:focus-visible{
 .bio-cell.bac-3{left:52%;top:80%;width:116px;animation:slowBacA 21s ease-in-out infinite}
 .bio-cell.fung-1{right:13%;top:13%;width:120px;animation:slowFungA 22s ease-in-out infinite}
 .bio-cell.fung-2{left:7%;top:79%;width:124px;animation:slowFungB 24s ease-in-out infinite}
-
 @keyframes slowRbcA{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(32px,42px) rotate(14deg)}}
 @keyframes slowRbcB{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-34px,38px) rotate(-16deg)}}
 @keyframes slowWbcA{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-22px,28px) rotate(10deg)}}
@@ -179,57 +147,16 @@ a:focus-visible,button:focus-visible,select:focus-visible{
 @keyframes slowFungA{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(-28px,24px) rotate(8deg)}}
 @keyframes slowFungB{0%,100%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(32px,-22px) rotate(-9deg)}}
 
-.typing-cursor::after{
-  content:"|";
-  display:inline-block;
-  margin-left:3px;
-  color:var(--accent-text);
-  text-shadow:var(--accent-glow);
-  font-weight:400;
-  animation:cursorBlink .7s step-end infinite;
-}
+.typing-cursor::after{content:"|";display:inline-block;margin-left:3px;color:var(--accent-text);font-weight:400;animation:cursorBlink .7s step-end infinite}
 @keyframes cursorBlink{0%,100%{opacity:1}50%{opacity:0}}
-
 .blue-bg-anim{position:relative;overflow:hidden;background:var(--section-bg)}
-.blue-bg-anim::before{
-  content:"";
-  position:absolute;
-  inset:-45%;
-  background:
-    radial-gradient(circle at 20% 25%,rgba(90,169,214,.06),transparent 40%),
-    radial-gradient(circle at 80% 30%,rgba(29,111,165,.06),transparent 42%),
-    radial-gradient(circle at 50% 85%,rgba(21,82,122,.07),transparent 44%);
-  animation:blueFlowBg 14s ease-in-out infinite alternate;
-  pointer-events:none;
-  z-index:0;
-}
-.blue-bg-anim::after{
-  content:"";
-  position:absolute;
-  width:420px;height:420px;border-radius:50%;
-  background:radial-gradient(circle,rgba(90,169,214,.05),rgba(29,111,165,.015) 65%,transparent 75%);
-  right:-120px;bottom:-120px;
-  animation:blueOrbDrift 10s ease-in-out infinite;
-  pointer-events:none;z-index:0;
-}
+.blue-bg-anim::before{content:"";position:absolute;inset:-45%;background:radial-gradient(circle at 20% 25%,rgba(90,169,214,.06),transparent 40%),radial-gradient(circle at 80% 30%,rgba(29,111,165,.06),transparent 42%),radial-gradient(circle at 50% 85%,rgba(21,82,122,.07),transparent 44%);animation:blueFlowBg 14s ease-in-out infinite alternate;pointer-events:none;z-index:0}
+.blue-bg-anim::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(90,169,214,.05),rgba(29,111,165,.015) 65%,transparent 75%);right:-120px;bottom:-120px;animation:blueOrbDrift 10s ease-in-out infinite;pointer-events:none;z-index:0}
 @keyframes blueFlowBg{0%{transform:translate(-3%,-2%) rotate(0deg) scale(1)}50%{transform:translate(3%,2%) rotate(4deg) scale(1.04)}100%{transform:translate(-2%,4%) rotate(-3deg) scale(1)}}
 @keyframes blueOrbDrift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-35px,-25px) scale(1.12)}}
 
-.scroll-progress{
-  position:fixed;top:0;left:0;height:3px;width:0%;z-index:50;
-  background:linear-gradient(90deg,#15527a,#2b7cb3,#67b8de);
-  box-shadow:0 0 10px rgba(103,184,222,.35);
-  transition:width .08s linear;
-}
-
-header{
-  position:sticky;top:0;z-index:20;
-  padding-top:env(safe-area-inset-top,0px);
-  background:var(--header-bg);
-  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--header-border);
-  box-shadow:0 6px 22px rgba(4,10,20,.28);
-}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;z-index:50;background:linear-gradient(90deg,#15527a,#2b7cb3,#67b8de);box-shadow:0 0 10px rgba(103,184,222,.35);transition:width .08s linear}
+header{position:sticky;top:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:var(--header-bg);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--header-border);box-shadow:0 6px 22px rgba(4,10,20,.28)}
 .nav{min-height:76px;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:clamp(12.5px,1.15vw,14.5px);color:var(--accent-text);letter-spacing:-.02em;flex:1 1 auto;min-width:0}
 .brand > span{display:block;min-width:0}
@@ -247,23 +174,12 @@ header{
 .theme-select{background:var(--card-bg);color:var(--accent-text);border:1px solid var(--line);border-radius:999px;padding:7px 11px;font-size:11.5px;font-weight:800;cursor:pointer}
 .theme-select:hover{border-color:var(--accent-text)}
 
-.nav-cta,.btn{
-  position:relative;overflow:hidden;
-  background:linear-gradient(135deg,#15527a 0%,#1d6fa5 55%,#2683bd 100%);
-  background-size:160% 160%;
-  color:#ffffff;font-weight:800;font-size:13px;font-family:inherit;
-  border-radius:999px;padding:11px 19px;display:inline-flex;align-items:center;justify-content:center;
-  border:1px solid rgba(138,184,212,.35);cursor:pointer;
-  box-shadow:0 6px 18px rgba(13,62,96,.28);
-  transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,background-position .4s ease;
-}
+.nav-cta,.btn{position:relative;overflow:hidden;background:linear-gradient(135deg,#15527a 0%,#1d6fa5 55%,#2683bd 100%);background-size:160% 160%;color:#ffffff;font-weight:800;font-size:13px;font-family:inherit;border-radius:999px;padding:11px 19px;display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(138,184,212,.35);cursor:pointer;box-shadow:0 6px 18px rgba(13,62,96,.28);transition:transform .2s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,background-position .4s ease}
 .nav-cta:hover,.btn:hover{background-position:100% 0;transform:translateY(-2px);box-shadow:0 10px 22px rgba(29,111,165,.34)}
 .nav-cta:active,.btn:active{transform:scale(.96)}
 .btn.secondary{background:rgba(10,23,42,.82);color:#9ad0ea;border:1px solid rgba(124,196,230,.34);box-shadow:0 4px 14px rgba(4,10,20,.35)}
 .btn.secondary:hover{background:rgba(29,111,165,.18);border-color:#7cc4e6}
-
 .menu{display:none;background:rgba(29,111,165,.14);border-radius:11px;border:1px solid var(--line);font-size:20px;padding:4px 8px;color:var(--accent-text);cursor:pointer}
-.menu:active{transform:scale(.92)}
 
 .reveal{opacity:0;transform:translateY(28px) scale(.99);transition:opacity .65s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1),box-shadow .35s ease}
 .reveal.from-left{transform:translateX(-26px) translateY(14px)}
@@ -273,27 +189,18 @@ header{
 .clicked-pop{animation:clickPulseBlue .42s cubic-bezier(.22,1,.36,1)}
 @keyframes clickPulseBlue{0%{transform:scale(1)}40%{transform:scale(.98);box-shadow:0 0 0 3px rgba(103,184,222,.20),0 10px 24px rgba(13,62,96,.22)}100%{transform:scale(1)}}
 
-.hero{
-  background:
-    radial-gradient(circle at 80% 25%,rgba(90,169,214,.09) 0,transparent 38%),
-    radial-gradient(circle at 20% 80%,rgba(29,111,165,.14) 0,transparent 42%),
-    linear-gradient(120deg,rgba(6,13,24,.95),rgba(10,22,40,.91) 58%,rgba(14,34,58,.86)),
-    url('banner.png.PNG') center/cover no-repeat;
-  color:white;position:relative;overflow:hidden;
-}
+.hero{background:radial-gradient(circle at 80% 25%,rgba(90,169,214,.09) 0,transparent 38%),radial-gradient(circle at 20% 80%,rgba(29,111,165,.14) 0,transparent 42%),linear-gradient(120deg,rgba(6,13,24,.95),rgba(10,22,40,.91) 58%,rgba(14,34,58,.86)),url('banner.png.PNG') center/cover no-repeat;color:white;position:relative;overflow:hidden}
 .hero:after{content:"";position:absolute;width:560px;height:560px;border:1px solid rgba(103,184,222,.12);border-radius:50%;right:-100px;top:-210px;box-shadow:0 0 0 55px rgba(103,184,222,.02),0 0 0 110px rgba(29,111,165,.015);animation:slowBlueSpin 36s linear infinite}
 @keyframes slowBlueSpin{to{transform:rotate(360deg)}}
 .hero-sparks{position:absolute;inset:0;pointer-events:none;z-index:1}
 .spark-dot{position:absolute;border-radius:50%;background:#7cc4e6;box-shadow:0 0 6px rgba(124,196,230,.45);animation:sparkFloat 7s ease-in-out infinite;opacity:.35}
 @keyframes sparkFloat{0%,100%{transform:translateY(0) scale(1);opacity:.22}50%{transform:translateY(-14px) scale(1.15);opacity:.52}}
-
 .hero-grid{min-height:580px;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:74px 0;position:relative;z-index:2}
 .eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:#8cc6e3;min-height:16px;cursor:pointer}
 .hero h1{font-size:clamp(40px,5.6vw,68px);line-height:1.04;letter-spacing:-.045em;margin:18px 0;min-height:3.15em;color:#e7f1f8;cursor:pointer}
 .hero h1 span{color:#7cc4e6}
 .hero p{color:#b7cee0;line-height:1.8;max-width:570px;font-size:15.5px;min-height:5.4em}
 .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-
 .hero-art{min-height:350px;position:relative;display:grid;place-items:center}
 .orb{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4d94be,#185882 35%,#0e3452 68%,#071324 90%);box-shadow:0 0 48px rgba(29,111,165,.24),inset -20px -20px 50px rgba(3,8,16,.75);position:relative;display:grid;place-items:center}
 .orb:before,.orb:after{content:"";position:absolute;border:1px solid rgba(124,196,230,.28);border-radius:50%;inset:12%;transform:rotate(35deg) scaleX(1.35);pointer-events:none}
@@ -317,8 +224,6 @@ section{padding:86px 0;position:relative;z-index:2}
 
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .card{background:var(--card-bg);backdrop-filter:blur(14px);border:1px solid var(--card-border);border-radius:20px;padding:25px;box-shadow:0 10px 26px rgba(4,12,24,.14);transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,border-color .25s ease,background .25s ease;cursor:pointer;position:relative;overflow:hidden}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--mx,50%) var(--my,20%),rgba(124,196,230,.07),transparent 58%);opacity:0;transition:opacity .3s ease;pointer-events:none}
-.card:hover::before{opacity:1}
 .card:hover{transform:translateY(-4px);background:var(--card-hover-bg);border-color:var(--accent-text);box-shadow:0 16px 34px rgba(13,62,96,.20)}
 .icon{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#15527a,#2478ad);color:#fff;border:1px solid rgba(182,205,224,.35);display:grid;place-items:center;font-size:21px;margin-bottom:18px}
 .card h3{color:var(--accent-text);margin:0 0 9px;font-size:18px}
@@ -331,7 +236,6 @@ section{padding:86px 0;position:relative;z-index:2}
 .members-entry-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .members-chip{font-size:11px;font-weight:800;font-family:inherit;color:var(--accent-text);background:rgba(124,196,230,.08);border:1px solid var(--card-border);padding:7px 14px;border-radius:999px;white-space:nowrap;cursor:pointer;transition:transform .18s ease,border-color .2s ease,background .2s ease}
 .members-chip:hover{transform:translateY(-1px);border-color:var(--accent-text);background:rgba(124,196,230,.16)}
-.members-chip:active{transform:scale(.96)}
 .members-entry-footer{width:100%;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 .members-modal{position:fixed;inset:0;z-index:60;background:var(--modal-backdrop);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:20px}
@@ -342,7 +246,6 @@ section{padding:86px 0;position:relative;z-index:2}
 .members-modal-head h3{margin:0;font-size:19px;color:var(--accent-text)}
 .members-modal-head small{display:block;font-size:11px;font-weight:700;color:var(--muted-ink);margin-top:3px}
 .modal-close-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card-bg);color:var(--accent-text);font-size:18px;font-weight:800;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
-.modal-close-btn:hover{transform:scale(1.05);border-color:var(--accent-text)}
 .members-tabs{display:flex;gap:10px;padding:14px 24px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .members-tab-btn{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer}
 .members-tab-btn.active{background:linear-gradient(135deg,#15527a,#1d6fa5);color:#ffffff;border-color:rgba(138,184,212,.45)}
@@ -378,33 +281,29 @@ html[data-theme="light"] .member-spotlight-box{background:linear-gradient(150deg
 .spotlight-back-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card-bg);color:var(--accent-text);font-size:12px;font-weight:800;cursor:pointer}
 .spotlight-counter{font-size:11px;font-weight:800;color:var(--muted);background:rgba(124,196,230,.08);border:1px solid var(--card-border);padding:5px 11px;border-radius:999px}
 .spotlight-photo-stage{width:100%;display:flex;align-items:center;justify-content:center;gap:18px}
-.spotlight-nav-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--card-border);background:var(--card-bg);color:var(--accent-text);font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0;transition:transform .18s ease,border-color .2s ease}
-.spotlight-nav-btn:hover{transform:scale(1.06);border-color:var(--accent-text)}
-.spotlight-nav-btn:active{transform:scale(.94)}
+.spotlight-nav-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--card-border);background:var(--card-bg);color:var(--accent-text);font-size:22px;font-weight:700;line-height:1;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
 .member-spotlight-photo-wrap{width:172px;height:172px;border-radius:50%;padding:5px;background:linear-gradient(135deg,rgba(124,196,230,.55),rgba(29,111,165,.25));box-shadow:0 14px 32px rgba(4,12,24,.45);flex-shrink:0}
 .member-spotlight-photo{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:50% 15%;background:#ffffff;display:block;-webkit-touch-callout:none;user-select:none}
 .member-spotlight-name{margin:18px 0 6px;font-size:22px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
 .member-spotlight-role{display:inline-block;padding:6px 14px;border-radius:999px;background:rgba(124,196,230,.12);border:1px solid var(--card-border);font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
+.member-spotlight-qual{margin:10px 0 0;font-size:12.5px;font-weight:700;color:var(--accent-text)}
+.member-spotlight-bio{margin:10px 0 0;max-width:440px;font-size:12.5px;line-height:1.65;color:var(--sub-ink);text-align:left;padding:12px 14px;border-radius:14px;background:rgba(124,196,230,.07);border:1px solid var(--card-border)}
 .member-spotlight-sub{margin:12px 0 0;font-size:12px;color:var(--muted-ink);font-weight:700}
 
 .qr-content{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
-.qr-img-wrap{background:#ffffff;padding:14px;border-radius:18px;border:1px solid var(--card-border);box-shadow:0 10px 24px rgba(4,12,24,.25)}
+.qr-img-wrap{background:#ffffff;padding:14px;border-radius:18px;border:1px solid var(--card-border)}
 .qr-img-wrap img{display:block;width:210px;height:210px}
 .qr-url-text{font-size:11.5px;color:var(--muted);word-break:break-all;margin:0;padding:8px 12px;border-radius:10px;background:rgba(124,196,230,.08);border:1px solid var(--line);width:100%}
 .qr-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
 
 .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:55px;align-items:center}
 .about-panel{background:linear-gradient(135deg,#0b1d34 0%,#122f52 55%,#09182b 100%);border:1px solid rgba(124,196,230,.28);border-radius:28px;padding:38px;min-height:300px;position:relative;overflow:hidden;box-shadow:0 16px 38px rgba(4,10,20,.40);color:#ffffff}
-.about-panel::before{content:"";position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,rgba(124,196,230,.10),transparent 45%),radial-gradient(circle at 80% 75%,rgba(29,111,165,.12),transparent 45%);animation:blueFlowBg 10s ease-in-out infinite alternate;pointer-events:none}
-.about-panel::after{content:"MLS";position:absolute;font-size:130px;font-weight:950;letter-spacing:-.1em;color:rgba(124,196,230,.06);right:10px;bottom:-28px;pointer-events:none}
-.about-panel > *{position:relative;z-index:1}
 .about-panel h3{font-size:25px;color:#8cc6e3;max-width:300px;line-height:1.2}
 .about-panel p{color:#b7cee0;line-height:1.8;max-width:350px;font-size:14px}
 .pill{display:inline-block;background:rgba(124,196,230,.12);border:1px solid rgba(124,196,230,.32);color:#8cc6e3;padding:7px 12px;border-radius:99px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 
 .issue{padding:0;overflow:hidden}
 .cover{min-height:205px;padding:24px;background:linear-gradient(145deg,#071222,#0f2947 62%,#164269);color:white;position:relative;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid rgba(124,196,230,.20)}
-.cover:after{content:"";position:absolute;width:190px;height:190px;border:1px solid rgba(124,196,230,.22);border-radius:50%;right:-30px;top:15px;box-shadow:0 0 0 25px rgba(124,196,230,.03),0 0 0 50px rgba(124,196,230,.02)}
 .cover small{color:#8cc6e3;font-weight:800;letter-spacing:.15em}
 .cover strong{font-size:32px;letter-spacing:-.04em;line-height:1.05;max-width:210px;z-index:1;color:#e7f1f8}
 .cover em{font-size:11px;color:#b7cee0;font-style:normal;z-index:1}
@@ -423,7 +322,6 @@ html[data-theme="light"] .member-spotlight-box{background:linear-gradient(150deg
 
 .scroll-top-fab{position:fixed;right:18px;bottom:calc(78px + env(safe-area-inset-bottom,0px));width:48px;height:48px;padding:0;border-radius:50%;border:none;background:var(--float-bg);color:var(--accent-text);display:grid;place-items:center;cursor:pointer;z-index:36;box-shadow:0 10px 24px rgba(4,10,20,.34);opacity:0;transform:translateY(14px) scale(.92);pointer-events:none;transition:opacity .25s ease,transform .25s ease}
 .scroll-top-fab.show{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
-.scroll-top-fab:hover{transform:translateY(-2px)}
 .scroll-ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);pointer-events:none}
 .scroll-ring-track{fill:none;stroke:var(--card-border);stroke-width:3}
 .scroll-ring-fill{fill:none;stroke:var(--accent-text);stroke-width:3;stroke-linecap:round;stroke-dasharray:125.66;stroke-dashoffset:125.66;transition:stroke-dashoffset .08s linear}
@@ -449,7 +347,6 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
   .grid3{grid-template-columns:1fr 1fr}.about-grid{grid-template-columns:1fr;gap:25px}.section-head{align-items:flex-start;flex-direction:column}.stats{margin-top:-25px}
   .mobile-quickjump{display:flex;align-items:center;justify-content:space-between;gap:4px;position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(460px,calc(100% - 20px));padding:6px;border-radius:999px;background:var(--quickjump-bg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--card-border);box-shadow:0 10px 24px rgba(4,10,20,.32);z-index:35}
   .mobile-quickjump a{flex:1;text-align:center;padding:7px 6px;border-radius:999px;font-size:10.5px;font-weight:800;color:var(--muted)}
-  .mobile-quickjump a:hover,.mobile-quickjump a:active,.mobile-quickjump a.active{background:rgba(124,196,230,.14);color:var(--accent-text)}
   footer{padding-bottom:calc(90px + env(safe-area-inset-bottom,0px))}
 }
 @media(max-width:640px){.members-list-grid{grid-template-columns:1fr}}
@@ -468,50 +365,17 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
 
 <div class="bio-float-layer" id="bioFloatLayer" aria-hidden="true">
   <div class="bio-scroll-track" id="bioScrollTrack">
-    <svg class="bio-cell rbc-1" viewBox="0 0 120 120">
-      <defs>
-        <radialGradient id="rbcReal1" cx="32%" cy="28%" r="72%">
-          <stop offset="0%" stop-color="#67b8de" stop-opacity=".75"/>
-          <stop offset="48%" stop-color="#388ec4" stop-opacity=".68"/>
-          <stop offset="88%" stop-color="#1d6fa5" stop-opacity=".74"/>
-          <stop offset="100%" stop-color="#15527a" stop-opacity=".65"/>
-        </radialGradient>
-        <radialGradient id="rbcDimple1" cx="45%" cy="42%" r="60%">
-          <stop offset="0%" stop-color="#15527a" stop-opacity=".65"/>
-          <stop offset="65%" stop-color="#8cc6e3" stop-opacity=".55"/>
-          <stop offset="100%" stop-color="#388ec4" stop-opacity=".30"/>
-        </radialGradient>
-      </defs>
-      <circle cx="60" cy="60" r="50" fill="url(#rbcReal1)" stroke="#67b8de" stroke-opacity=".40" stroke-width="1.6"/>
-      <ellipse cx="60" cy="60" rx="26" ry="20" fill="url(#rbcDimple1)" stroke="#dcebf5" stroke-opacity=".45" stroke-width="1.4"/>
-      <path d="M26 36 C38 22 64 18 84 28" fill="none" stroke="#ffffff" stroke-opacity=".40" stroke-width="2.5" stroke-linecap="round"/>
-    </svg>
-    <svg class="bio-cell rbc-2" viewBox="0 0 120 120">
-      <circle cx="60" cy="60" r="48" fill="url(#rbcReal1)" stroke="#67b8de" stroke-opacity=".38" stroke-width="1.6"/>
-      <ellipse cx="60" cy="60" rx="24" ry="18" fill="url(#rbcDimple1)"/>
-      <path d="M28 38 C40 24 62 20 80 30" fill="none" stroke="#ffffff" stroke-opacity=".38" stroke-width="2.2" stroke-linecap="round"/>
-    </svg>
-    <svg class="bio-cell rbc-3" viewBox="0 0 120 120"><circle cx="60" cy="60" r="51" fill="url(#rbcReal1)" stroke="#67b8de" stroke-opacity=".38" stroke-width="1.6"/><ellipse cx="60" cy="60" rx="27" ry="21" fill="url(#rbcDimple1)"/></svg>
-    <svg class="bio-cell rbc-4" viewBox="0 0 120 120"><circle cx="60" cy="60" r="47" fill="url(#rbcReal1)" stroke="#67b8de" stroke-opacity=".38" stroke-width="1.6"/><ellipse cx="60" cy="60" rx="23" ry="17" fill="url(#rbcDimple1)"/></svg>
-    <svg class="bio-cell wbc-1" viewBox="0 0 120 120">
-      <defs>
-        <radialGradient id="wbcMem1" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#b7cee0" stop-opacity=".55"/><stop offset="65%" stop-color="#388ec4" stop-opacity=".35"/><stop offset="100%" stop-color="#1d6fa5" stop-opacity=".60"/></radialGradient>
-        <radialGradient id="nucGrad1" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="#67b8de" stop-opacity=".82"/><stop offset="65%" stop-color="#1d6fa5" stop-opacity=".80"/><stop offset="100%" stop-color="#15527a" stop-opacity=".78"/></radialGradient>
-      </defs>
-      <circle cx="60" cy="60" r="50" fill="url(#wbcMem1)" stroke="#67b8de" stroke-opacity=".50" stroke-width="1.8"/>
-      <path d="M38 50 C38 35 56 35 58 49 C60 36 80 38 78 54 C85 63 74 81 60 74 C51 83 34 72 38 50 Z" fill="url(#nucGrad1)" stroke="#b7cee0" stroke-opacity=".45" stroke-width="1.4"/>
-    </svg>
-    <svg class="bio-cell wbc-2" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="url(#wbcMem1)" stroke="#67b8de" stroke-opacity=".48" stroke-width="1.8"/><circle cx="48" cy="52" r="14" fill="url(#nucGrad1)"/><circle cx="70" cy="56" r="13" fill="url(#nucGrad1)"/><circle cx="57" cy="72" r="12" fill="url(#nucGrad1)"/></svg>
-    <svg class="bio-cell bac-1" viewBox="0 0 170 86">
-      <defs><linearGradient id="bacRodGrad" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#67b8de" stop-opacity=".78"/><stop offset="35%" stop-color="#388ec4" stop-opacity=".72"/><stop offset="85%" stop-color="#1d6fa5" stop-opacity=".78"/><stop offset="100%" stop-color="#15527a" stop-opacity=".72"/></linearGradient></defs>
-      <rect x="14" y="24" width="120" height="38" rx="19" fill="url(#bacRodGrad)" stroke="#67b8de" stroke-opacity=".45" stroke-width="1.8"/>
-      <circle cx="48" cy="43" r="6.5" fill="#dcebf5" fill-opacity=".65"/><circle cx="76" cy="39" r="5" fill="#8cc6e3" fill-opacity=".65"/><circle cx="104" cy="45" r="6" fill="#dcebf5" fill-opacity=".65"/>
-      <path d="M134 42 Q148 25 156 40 T166 37" fill="none" stroke="#67b8de" stroke-opacity=".70" stroke-width="2" stroke-linecap="round"/>
-    </svg>
-    <svg class="bio-cell bac-2" viewBox="0 0 160 76"><circle cx="26" cy="38" r="15" fill="url(#rbcReal1)" stroke="#67b8de" stroke-opacity=".40" stroke-width="1.6"/><circle cx="56" cy="34" r="15" fill="url(#rbcReal1)" stroke="#67b8de" stroke-opacity=".40" stroke-width="1.6"/><circle cx="86" cy="40" r="15" fill="url(#rbcReal1)" stroke="#67b8de" stroke-opacity=".40" stroke-width="1.6"/><circle cx="116" cy="36" r="15" fill="url(#rbcReal1)" stroke="#67b8de" stroke-opacity=".40" stroke-width="1.6"/></svg>
-    <svg class="bio-cell bac-3" viewBox="0 0 150 76"><path d="M20 50 Q50 16 84 40 T132 30" fill="none" stroke="url(#bacRodGrad)" stroke-width="15" stroke-linecap="round"/></svg>
-    <svg class="bio-cell fung-1" viewBox="0 0 150 138"><path d="M24 120 L56 82 L40 44 M56 82 L94 68 L120 36 M94 68 L114 102 M56 82 L80 116" fill="none" stroke="#67b8de" stroke-opacity=".75" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="40" cy="42" r="10" fill="url(#nucGrad1)"/><circle cx="121" cy="35" r="11" fill="url(#nucGrad1)"/><circle cx="115" cy="103" r="7.5" fill="url(#nucGrad1)"/><circle cx="81" cy="117" r="7.5" fill="url(#nucGrad1)"/></svg>
-    <svg class="bio-cell fung-2" viewBox="0 0 150 128"><path d="M18 98 C48 86 68 64 94 48 C110 39 124 29 136 22" fill="none" stroke="#67b8de" stroke-opacity=".75" stroke-width="3.8" stroke-linecap="round"/><ellipse cx="68" cy="64" rx="16" ry="12" fill="url(#nucGrad1)"/><ellipse cx="92" cy="50" rx="12" ry="8.5" fill="url(#nucGrad1)"/></svg>
+    <svg class="bio-cell rbc-1" viewBox="0 0 120 120"><defs><radialGradient id="rbcReal1" cx="32%" cy="28%" r="72%"><stop offset="0%" stop-color="#67b8de" stop-opacity=".75"/><stop offset="48%" stop-color="#388ec4" stop-opacity=".68"/><stop offset="88%" stop-color="#1d6fa5" stop-opacity=".74"/><stop offset="100%" stop-color="#15527a" stop-opacity=".65"/></radialGradient><radialGradient id="rbcDimple1" cx="45%" cy="42%" r="60%"><stop offset="0%" stop-color="#15527a" stop-opacity=".65"/><stop offset="65%" stop-color="#8cc6e3" stop-opacity=".55"/><stop offset="100%" stop-color="#388ec4" stop-opacity=".30"/></radialGradient></defs><circle cx="60" cy="60" r="50" fill="url(#rbcReal1)" stroke="#67b8de" stroke-opacity=".40" stroke-width="1.6"/><ellipse cx="60" cy="60" rx="26" ry="20" fill="url(#rbcDimple1)"/></svg>
+    <svg class="bio-cell rbc-2" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="url(#rbcReal1)"/><ellipse cx="60" cy="60" rx="24" ry="18" fill="url(#rbcDimple1)"/></svg>
+    <svg class="bio-cell rbc-3" viewBox="0 0 120 120"><circle cx="60" cy="60" r="51" fill="url(#rbcReal1)"/></svg>
+    <svg class="bio-cell rbc-4" viewBox="0 0 120 120"><circle cx="60" cy="60" r="47" fill="url(#rbcReal1)"/></svg>
+    <svg class="bio-cell wbc-1" viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" fill="rgba(103,184,222,.22)" stroke="#67b8de" stroke-opacity=".5" stroke-width="1.8"/><circle cx="52" cy="54" r="16" fill="rgba(29,111,165,.65)"/><circle cx="72" cy="62" r="14" fill="rgba(21,82,122,.72)"/></svg>
+    <svg class="bio-cell wbc-2" viewBox="0 0 120 120"><circle cx="60" cy="60" r="48" fill="rgba(103,184,222,.20)" stroke="#67b8de" stroke-opacity=".45" stroke-width="1.8"/></svg>
+    <svg class="bio-cell bac-1" viewBox="0 0 170 86"><rect x="14" y="24" width="120" height="38" rx="19" fill="rgba(56,142,196,.55)" stroke="#67b8de" stroke-opacity=".45" stroke-width="1.8"/></svg>
+    <svg class="bio-cell bac-2" viewBox="0 0 160 76"><circle cx="40" cy="38" r="16" fill="rgba(56,142,196,.5)"/><circle cx="76" cy="38" r="16" fill="rgba(56,142,196,.5)"/></svg>
+    <svg class="bio-cell bac-3" viewBox="0 0 150 76"><path d="M20 50 Q50 16 84 40 T132 30" fill="none" stroke="rgba(103,184,222,.5)" stroke-width="14" stroke-linecap="round"/></svg>
+    <svg class="bio-cell fung-1" viewBox="0 0 150 138"><path d="M24 120 L56 82 L40 44 M56 82 L94 68 L120 36" fill="none" stroke="#67b8de" stroke-opacity=".65" stroke-width="4" stroke-linecap="round"/></svg>
+    <svg class="bio-cell fung-2" viewBox="0 0 150 128"><path d="M18 98 C48 86 68 64 94 48" fill="none" stroke="#67b8de" stroke-opacity=".65" stroke-width="3.8" stroke-linecap="round"/></svg>
   </div>
 </div>
 
@@ -545,11 +409,7 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
   <div class="actions"><a class="btn" href="#about">Discover our association ↗</a><a class="btn secondary" href="#magazine">Upcoming magazine</a></div>
 </div>
 <div class="hero-art reveal from-right">
-  <div class="orb">
-    <div class="orb-logo-frame">
-      <img class="orb-logo" src="logo.png.jpg" alt="MLSSA USJ Logo">
-    </div>
-  </div>
+  <div class="orb"><div class="orb-logo-frame"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA USJ Logo"></div></div>
   <div class="float-card fc1"><b>MLS</b>Learn · Lead · Innovate</div>
   <div class="float-card fc2"><b>AHS · USJ</b>Allied Health Sciences</div>
 </div>
@@ -572,23 +432,24 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
         <div class="kicker">Leadership &amp; Representation</div>
         <h2>Members · 2026 / 2027</h2>
       </div>
-      <p>Tap any group chip or Open Members to view Council Members, Committee Members, and the Editorial Team.</p>
+      <p>Tap any group chip or Open Members to view Advisors, Council Members, Committee Members, and the Editorial Team.</p>
     </div>
 
     <div class="members-entry-box reveal">
       <div class="members-entry-top">
         <div class="tag">2026 / 2027 Term · Directory</div>
-        <h3 style="margin:6px 0 8px;font-size:21px;color:var(--accent-text)">Council, Committee &amp; Editorial Team</h3>
-        <p style="margin:0;color:var(--sub-ink);font-size:13px;line-height:1.65;max-width:560px">Executive council officers, batch committee representatives, and the editorial team for the 2026 / 2027 term.</p>
+        <h3 style="margin:6px 0 8px;font-size:21px;color:var(--accent-text)">Advisors, Council, Committee &amp; Editorial Team</h3>
+        <p style="margin:0;color:var(--sub-ink);font-size:13px;line-height:1.65;max-width:580px">Advisory guidance, executive council officers, batch committee representatives, and the editorial team for the 2026 / 2027 term.</p>
         <div class="members-entry-meta">
+          <button type="button" class="members-chip" onclick="openMembersModal('advisors')">Advisors (1)</button>
           <button type="button" class="members-chip" onclick="openMembersModal('council')">Council Members (8)</button>
           <button type="button" class="members-chip" onclick="openMembersModal('committee')">Committee Members (8)</button>
-          <button type="button" class="members-chip" onclick="openMembersModal('editorial')">Editorial Team</button>
+          <button type="button" class="members-chip" onclick="openMembersModal('editorial')">Editorial Team (4)</button>
         </div>
       </div>
       <div class="members-entry-footer">
         <span style="font-size:12px;color:var(--muted-ink);font-weight:700">Tap to open member list</span>
-        <button type="button" class="btn" onclick="openMembersModal('council')">Open Members ↗</button>
+        <button type="button" class="btn" onclick="openMembersModal('advisors')">Open Members ↗</button>
       </div>
     </div>
   </div>
@@ -631,9 +492,10 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
       <button type="button" class="modal-close-btn" id="closeMembersBtn" aria-label="Close members directory" onclick="closeMembersModal()">✕</button>
     </div>
     <div class="members-tabs" role="tablist" id="membersTabsBar">
-      <button type="button" class="members-tab-btn active" id="tabCouncil" role="tab" aria-selected="true" onclick="switchMembersTab('council')">Council Members (8)</button>
+      <button type="button" class="members-tab-btn active" id="tabAdvisors" role="tab" aria-selected="true" onclick="switchMembersTab('advisors')">Advisors (1)</button>
+      <button type="button" class="members-tab-btn" id="tabCouncil" role="tab" aria-selected="false" onclick="switchMembersTab('council')">Council Members (8)</button>
       <button type="button" class="members-tab-btn" id="tabCommittee" role="tab" aria-selected="false" onclick="switchMembersTab('committee')">Committee Members (8)</button>
-      <button type="button" class="members-tab-btn" id="tabEditorial" role="tab" aria-selected="false" onclick="switchMembersTab('editorial')">Editorial Team</button>
+      <button type="button" class="members-tab-btn" id="tabEditorial" role="tab" aria-selected="false" onclick="switchMembersTab('editorial')">Editorial Team (4)</button>
     </div>
     <div class="members-modal-body" id="membersModalBody"></div>
   </div>
@@ -661,17 +523,12 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
 <div class="members-modal" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle" onclick="if(event.target===this)closeQrModal()">
   <div class="members-modal-panel qr-panel">
     <div class="members-modal-head">
-      <div>
-        <h3 id="qrModalTitle">Share Website QR</h3>
-        <small>Scan to open MLSSA USJ</small>
-      </div>
+      <div><h3 id="qrModalTitle">Share Website QR</h3><small>Scan to open MLSSA USJ</small></div>
       <button type="button" class="modal-close-btn" aria-label="Close QR popup" onclick="closeQrModal()">✕</button>
     </div>
     <div class="members-modal-body">
       <div class="qr-content">
-        <div class="qr-img-wrap">
-          <img id="qrCodeImg" src="" alt="QR code to open this website">
-        </div>
+        <div class="qr-img-wrap"><img id="qrCodeImg" src="" alt="QR code to open this website"></div>
         <p class="qr-url-text" id="qrUrlText"></p>
         <div class="qr-actions">
           <button type="button" class="btn" id="copyUrlBtn" onclick="copySiteUrl()">Copy Link</button>
@@ -683,37 +540,46 @@ footer{background:var(--footer-bg);color:#b7cee0;padding:45px 0 25px;border-top:
 </div>
 
 <button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Scroll back to top" title="Back to top">
-  <svg class="scroll-ring-svg" viewBox="0 0 48 48" aria-hidden="true">
-    <circle class="scroll-ring-track" cx="24" cy="24" r="20"></circle>
-    <circle class="scroll-ring-fill" id="scrollRingFill" cx="24" cy="24" r="20"></circle>
-  </svg>
+  <svg class="scroll-ring-svg" viewBox="0 0 48 48" aria-hidden="true"><circle class="scroll-ring-track" cx="24" cy="24" r="20"></circle><circle class="scroll-ring-fill" id="scrollRingFill" cx="24" cy="24" r="20"></circle></svg>
   <span class="scroll-top-arrow">↑</span>
 </button>
 
 <nav class="mobile-quickjump" aria-label="Quick section jump">
-  <a href="#about">About</a>
-  <a href="#members">Members</a>
-  <a href="#magazine">Magazine</a>
-  <a href="#contact">Contact</a>
+  <a href="#about">About</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#contact">Contact</a>
 </nav>
 
 <footer><div class="wrap"><div class="foot"><div><a class="brand" href="#home"><img class="logo-img" src="logo.png.jpg" alt="MLSSA USJ Logo"><span>Medical Laboratory Sciences Students’ Association,<small>University of Sri Jayewardenepura</small></span></a><p>A student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p></div><div class="foot-links"><a href="#about">About</a><a href="#activities">Activities</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="mailto:mlssausjp@gmail.com">mlssausjp@gmail.com</a><a href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn</a></div></div><div class="copyright">© <span id="year"></span> Medical Laboratory Sciences Students’ Association, University of Sri Jayewardenepura. All rights reserved. <span style="float:right">Built for the MLS community.</span></div></div></footer>
 
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-
 const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.addEventListener('visibilitychange', ()=>document.body.classList.toggle('tab-hidden', document.hidden));
+
+const advisorsList=[
+  {
+    name:'Dr. L. G. T. Darshana',
+    role:'Advisor, MLSSA',
+    qualification:'B.Sc.(Hons) Medical Laboratory Sciences, PhD',
+    bio:'Head, Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.',
+    photo:'Darshana.JPG'
+  }
+];
 
 const councilMembersList=[
   {name:'Vikasitha Chiranjaya', role:'President', photo:'Vikasitha .JPEG'},
   {name:'Dinethma Hatharasinghe', role:'Vice President', photo:'Dinethma .PNG'},
   {name:'Pasindu Malshan', role:'Secretary', photo:'Pasindu.JPG'},
   {name:'Minoli Nimnadi', role:'Assistant Secretary', photo:'R.M.Nimnadi.JPEG'},
-  {name:'Dr. B. A. Gayashan Chathuranga', role:'Senior Treasurer', photo:'logo.png.jpg'},
+  {
+    name:'Dr. B. A. G. Chathuranga',
+    role:'Senior Treasurer, MLSSA',
+    qualification:'B.Sc.(Hons) Medical Laboratory Sciences, PhD',
+    bio:'Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.',
+    photo:'Chathuranga.JPG'
+  },
   {name:'Rashmi Ravindya', role:'Junior Treasurer', photo:'Rashmi.JPG'},
-  {name:'Reshan Lakshitha', role:'Graphic Editor', photo:'logo.png.jpg'},
-  {name:'Poorna Miyusara', role:'Content Editor', photo:'logo.png.jpg'}
+  {name:'Reshan Lakshitha', role:'Graphic Editor', photo:'Reshan.JPG'},
+  {name:'Poorna Miyusara', role:'Content Editor', photo:'Poorna.JPG'}
 ];
 
 const committeeMembersList=[
@@ -728,29 +594,31 @@ const committeeMembersList=[
 ];
 
 const editorialTeamList=[
-  {name:'Editorial Team Member 1', role:'Editorial Board', photo:'logo.png.jpg'},
-  {name:'Editorial Team Member 2', role:'Editorial Board', photo:'logo.png.jpg'}
+  {name:'Poorna Miyusara', role:'Editorial Board', photo:'Poorna.JPG'},
+  {name:'Reshan Lakshitha', role:'Editorial Board', photo:'Reshan.JPG'},
+  {name:'Nafly Ahamed', role:'Editorial Board', photo:'Nafly.JPG'},
+  {name:'Rizah Ahamed', role:'Editorial Board', photo:'Rizah.JPG'}
 ];
 
 const membersModalEl=document.getElementById('membersModal');
 const membersModalBodyEl=document.getElementById('membersModalBody');
 const membersTabsBarEl=document.getElementById('membersTabsBar');
+const tabAdvisorsEl=document.getElementById('tabAdvisors');
 const tabCouncilEl=document.getElementById('tabCouncil');
 const tabCommitteeEl=document.getElementById('tabCommittee');
 const tabEditorialEl=document.getElementById('tabEditorial');
 const qrModalEl=document.getElementById('qrModal');
 const eventModalEl=document.getElementById('eventModal');
-let lastFocusedBeforeModal=null;
-let activeSpotlightMember=null;
-let touchStartX=0;
+let lastFocusedBeforeModal=null, activeSpotlightMember=null, touchStartX=0;
 
 function getGroupByTab(tabName){
+  if(tabName==='advisors') return {list: advisorsList, isEditorial: false};
   if(tabName==='editorial') return {list: editorialTeamList, isEditorial: true};
   if(tabName==='committee') return {list: committeeMembersList, isEditorial: false};
   return {list: councilMembersList, isEditorial: false};
 }
 
-function renderMembersGroup(list, isEditorial=false, tabName='council'){
+function renderMembersGroup(list, isEditorial=false, tabName='advisors'){
   if(!membersModalBodyEl) return;
   if(membersTabsBarEl) membersTabsBarEl.style.display='flex';
   activeSpotlightMember=null;
@@ -767,9 +635,7 @@ function renderMembersGroup(list, isEditorial=false, tabName='council'){
       <span class="member-view-hint">View ↗</span>
     </button>
   `).join('');
-  const noteHtml = isEditorial
-    ? `<div class="editorial-note">Editorial Team slot added — share the team members' names and roles anytime to fill these cards.</div>`
-    : '';
+  const noteHtml = isEditorial ? `<div class="editorial-note">Editorial Team · 2026 / 2027 Term.</div>` : '';
   membersModalBodyEl.innerHTML=`<div class="members-list-grid">${html}</div>${noteHtml}`;
 }
 
@@ -777,8 +643,7 @@ function stepSpotlight(delta){
   if(!activeSpotlightMember) return;
   const {tabName, index} = activeSpotlightMember;
   const {list} = getGroupByTab(tabName);
-  const nextIndex = (index + delta + list.length) % list.length;
-  openMemberSpotlight(tabName, nextIndex);
+  openMemberSpotlight(tabName, (index + delta + list.length) % list.length);
 }
 
 function openMemberSpotlight(tabName, index){
@@ -789,30 +654,30 @@ function openMemberSpotlight(tabName, index){
   activeSpotlightMember = {tabName, index};
   if(membersTabsBarEl) membersTabsBarEl.style.display='none';
 
+  const qualHtml = member.qualification ? `<div class="member-spotlight-qual">${member.qualification}</div>` : '';
+  const bioHtml = member.bio ? `<div class="member-spotlight-bio">${member.bio}</div>` : '';
+
   membersModalBodyEl.innerHTML=`
-    <div class="member-spotlight-box" id="spotlightBox" role="button" tabindex="0" aria-label="Tap anywhere to return to members list" onclick="switchMembersTab('${tabName}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();switchMembersTab('${tabName}');}">
+    <div class="member-spotlight-box" id="spotlightBox" role="button" tabindex="0" aria-label="Tap anywhere to return to members list" onclick="switchMembersTab('${tabName}')">
       <div class="spotlight-anim-bg" aria-hidden="true">
-        <div class="spotlight-ring"></div>
-        <div class="spotlight-ring ring-2"></div>
-        <div class="spotlight-mini-orb o1"></div>
-        <div class="spotlight-mini-orb o2"></div>
-        <div class="spotlight-mini-orb o3"></div>
-        <div class="spotlight-mini-orb o4"></div>
+        <div class="spotlight-ring"></div><div class="spotlight-ring ring-2"></div>
+        <div class="spotlight-mini-orb o1"></div><div class="spotlight-mini-orb o2"></div>
+        <div class="spotlight-mini-orb o3"></div><div class="spotlight-mini-orb o4"></div>
       </div>
       <div class="member-spotlight-content">
         <div class="member-spotlight-toprow">
-          <button type="button" class="spotlight-back-btn" id="spotlightBackBtn" onclick="event.stopPropagation();switchMembersTab('${tabName}')">← Back to List</button>
+          <button type="button" class="spotlight-back-btn" onclick="event.stopPropagation();switchMembersTab('${tabName}')">← Back to List</button>
           <span class="spotlight-counter">${index + 1} / ${list.length}</span>
         </div>
         <div class="spotlight-photo-stage">
           <button type="button" class="spotlight-nav-btn" aria-label="Previous member" onclick="event.stopPropagation();stepSpotlight(-1)">‹</button>
-          <div class="member-spotlight-photo-wrap">
-            <img class="member-spotlight-photo" src="${encodeURI(member.photo)}" alt="${member.name}" onerror="this.onerror=null;this.src='logo.png.jpg';">
-          </div>
+          <div class="member-spotlight-photo-wrap"><img class="member-spotlight-photo" src="${encodeURI(member.photo)}" alt="${member.name}" onerror="this.onerror=null;this.src='logo.png.jpg';"></div>
           <button type="button" class="spotlight-nav-btn" aria-label="Next member" onclick="event.stopPropagation();stepSpotlight(1)">›</button>
         </div>
         <h4 class="member-spotlight-name">${member.name}</h4>
         <div class="member-spotlight-role">${member.role}</div>
+        ${qualHtml}
+        ${bioHtml}
         <p class="member-spotlight-sub">Swipe left/right for next · Tap anywhere to go back</p>
       </div>
     </div>
@@ -829,26 +694,22 @@ function openMemberSpotlight(tabName, index){
 }
 
 function switchMembersTab(tabName){
-  const isCommittee=tabName==='committee';
-  const isEditorial=tabName==='editorial';
-  const isCouncil=!isCommittee && !isEditorial;
-
+  const isAdvisors=tabName==='advisors', isCommittee=tabName==='committee', isEditorial=tabName==='editorial', isCouncil=!isAdvisors && !isCommittee && !isEditorial;
+  if(tabAdvisorsEl){tabAdvisorsEl.classList.toggle('active',isAdvisors);tabAdvisorsEl.setAttribute('aria-selected',String(isAdvisors));}
   if(tabCouncilEl){tabCouncilEl.classList.toggle('active',isCouncil);tabCouncilEl.setAttribute('aria-selected',String(isCouncil));}
   if(tabCommitteeEl){tabCommitteeEl.classList.toggle('active',isCommittee);tabCommitteeEl.setAttribute('aria-selected',String(isCommittee));}
   if(tabEditorialEl){tabEditorialEl.classList.toggle('active',isEditorial);tabEditorialEl.setAttribute('aria-selected',String(isEditorial));}
-
   const {list, isEditorial: flagEd} = getGroupByTab(tabName);
   renderMembersGroup(list, flagEd, tabName);
 }
 
-function openMembersModal(tabName='council'){
+function openMembersModal(tabName='advisors'){
   if(!membersModalEl) return;
   lastFocusedBeforeModal=document.activeElement;
   switchMembersTab(tabName);
   membersModalEl.classList.add('open');
   document.body.classList.add('modal-open');
 }
-
 function closeMembersModal(){
   if(!membersModalEl || !membersModalEl.classList.contains('open')) return;
   membersModalEl.classList.remove('open');
@@ -856,18 +717,8 @@ function closeMembersModal(){
   activeSpotlightMember=null;
   if(lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus==='function') lastFocusedBeforeModal.focus();
 }
-
-function openInaugurationModal(){
-  if(!eventModalEl) return;
-  eventModalEl.classList.add('open');
-  document.body.classList.add('modal-open');
-}
-function closeEventModal(){
-  if(!eventModalEl) return;
-  eventModalEl.classList.remove('open');
-  document.body.classList.remove('modal-open');
-}
-
+function openInaugurationModal(){ if(eventModalEl){ eventModalEl.classList.add('open'); document.body.classList.add('modal-open'); } }
+function closeEventModal(){ if(eventModalEl){ eventModalEl.classList.remove('open'); document.body.classList.remove('modal-open'); } }
 function openQrModal(){
   if(!qrModalEl) return;
   const pageUrl = window.location.origin + window.location.pathname;
@@ -879,7 +730,7 @@ function openQrModal(){
   qrModalEl.classList.add('open');
   document.body.classList.add('modal-open');
 }
-function closeQrModal(){ if(!qrModalEl) return; qrModalEl.classList.remove('open'); document.body.classList.remove('modal-open'); }
+function closeQrModal(){ if(qrModalEl){ qrModalEl.classList.remove('open'); document.body.classList.remove('modal-open'); } }
 function copySiteUrl(){
   const pageUrl = window.location.origin + window.location.pathname;
   const btn = document.getElementById('copyUrlBtn');
@@ -888,13 +739,7 @@ function copySiteUrl(){
 }
 
 const brandTopLinkEl=document.getElementById('brandTopLink');
-if(brandTopLinkEl){
-  brandTopLinkEl.addEventListener('click',(e)=>{
-    e.preventDefault();
-    window.scrollTo({top:0,behavior:prefersReducedMotion?'auto':'smooth'});
-    if(history.replaceState) history.replaceState(null,'','#home');
-  });
-}
+if(brandTopLinkEl) brandTopLinkEl.addEventListener('click',(e)=>{ e.preventDefault(); window.scrollTo({top:0,behavior:prefersReducedMotion?'auto':'smooth'}); });
 
 const themeSelectEl=document.getElementById('themeSelect');
 const metaThemeEl=document.querySelector('meta[name="theme-color"]');
@@ -927,21 +772,10 @@ document.addEventListener('keydown',(e)=>{
       return;
     }
     toggleNavMenu(false);
-    return;
   }
   if(activeSpotlightMember){
     if(e.key==='ArrowRight') stepSpotlight(1);
     if(e.key==='ArrowLeft') stepSpotlight(-1);
-    return;
-  }
-  if((membersModalEl && membersModalEl.classList.contains('open')) || (qrModalEl && qrModalEl.classList.contains('open')) || (eventModalEl && eventModalEl.classList.contains('open'))) return;
-  const tag=e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
-  if(tag==='input' || tag==='textarea' || tag==='select' || e.metaKey || e.ctrlKey || e.altKey) return;
-  if(e.key.toLowerCase()==='h'){ window.scrollTo({top:0,behavior:prefersReducedMotion?'auto':'smooth'}); return; }
-  const idx=Number(e.key)-1;
-  if(idx>=0 && idx<sectionIds.length){
-    const target=document.getElementById(sectionIds[idx]);
-    if(target) target.scrollIntoView({behavior:prefersReducedMotion?'auto':'smooth'});
   }
 });
 
@@ -963,13 +797,9 @@ function typeSingleChar(el, text, intervalMs){
     if(prefersReducedMotion){el.textContent=text;resolve();return;}
     el.textContent='';el.classList.add('typing-cursor');
     let i=0;
-    const timer=setInterval(()=>{
-      el.textContent+=text.charAt(i);i++;
-      if(i>=text.length){clearInterval(timer);el.classList.remove('typing-cursor');resolve();}
-    },intervalMs);
+    const timer=setInterval(()=>{ el.textContent+=text.charAt(i);i++; if(i>=text.length){clearInterval(timer);el.classList.remove('typing-cursor');resolve();} },intervalMs);
   });
 }
-
 function typeHeroHeadlineSmooth(el, intervalMs){
   return new Promise((resolve)=>{
     if(!el){resolve();return;}
@@ -988,7 +818,6 @@ function typeHeroHeadlineSmooth(el, intervalMs){
     },intervalMs);
   });
 }
-
 let isTypingRunning=false;
 const originalDescText="Welcome to the Medical Laboratory Sciences Students’ Association of the University of Sri Jayewardenepura, a student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.";
 async function runIntroTypewriter(){
@@ -1001,35 +830,16 @@ async function runIntroTypewriter(){
   await typeSingleChar(document.getElementById('typeHeroDesc'), originalDescText, 24);
   isTypingRunning=false;
 }
-window.addEventListener('DOMContentLoaded', ()=>{
-  runIntroTypewriter();
-  const eyeEl=document.getElementById('typeEyebrow');
-  const titleEl=document.getElementById('typeHeroTitle');
-  if(eyeEl) eyeEl.addEventListener('click', runIntroTypewriter);
-  if(titleEl) titleEl.addEventListener('click', runIntroTypewriter);
-});
+window.addEventListener('DOMContentLoaded', ()=>{ runIntroTypewriter(); });
 
 const progressBar=document.getElementById('scrollProgress');
 const scrollTopFabEl=document.getElementById('scrollTopFab');
 const scrollRingFillEl=document.getElementById('scrollRingFill');
 const SCROLL_RING_CIRCUMFERENCE = 2 * Math.PI * 20;
 const bioScrollTrack=document.getElementById('bioScrollTrack');
-const rbcEls=document.querySelectorAll('.rbc-1,.rbc-2,.rbc-3,.rbc-4');
-const bacFungEls=document.querySelectorAll('.bac-1,.bac-2,.bac-3,.fung-1,.fung-2');
 const revealEls=document.querySelectorAll('.reveal');
-let pointerOffsetX=0, pointerOffsetY=0;
-
-if(scrollRingFillEl){
-  scrollRingFillEl.style.strokeDasharray = SCROLL_RING_CIRCUMFERENCE.toFixed(2);
-  scrollRingFillEl.style.strokeDashoffset = SCROLL_RING_CIRCUMFERENCE.toFixed(2);
-}
+if(scrollRingFillEl){ scrollRingFillEl.style.strokeDasharray = SCROLL_RING_CIRCUMFERENCE.toFixed(2); scrollRingFillEl.style.strokeDashoffset = SCROLL_RING_CIRCUMFERENCE.toFixed(2); }
 if(scrollTopFabEl) scrollTopFabEl.addEventListener('click', ()=>window.scrollTo({top:0,behavior:prefersReducedMotion?'auto':'smooth'}));
-
-function applyBioTransform(){
-  if(!bioScrollTrack || prefersReducedMotion || document.hidden) return;
-  const scrollTop=window.scrollY||document.documentElement.scrollTop;
-  bioScrollTrack.style.transform=`translate3d(${(Math.sin(scrollTop*0.006)*26+pointerOffsetX).toFixed(1)}px, ${((scrollTop*0.16)%200+pointerOffsetY).toFixed(1)}px, 0)`;
-}
 
 function updateScrollBar(){
   const scrollTop=window.scrollY||document.documentElement.scrollTop;
@@ -1037,60 +847,22 @@ function updateScrollBar(){
   const percent=docHeight>0?(scrollTop/docHeight)*100:0;
   progressBar.style.width=percent+'%';
   if(scrollTopFabEl) scrollTopFabEl.classList.toggle('show', scrollTop > 360);
-  if(scrollRingFillEl){
-    const clamped = Math.max(0, Math.min(1, percent / 100));
-    scrollRingFillEl.style.strokeDashoffset = (SCROLL_RING_CIRCUMFERENCE * (1 - clamped)).toFixed(2);
-  }
+  if(scrollRingFillEl){ scrollRingFillEl.style.strokeDashoffset = (SCROLL_RING_CIRCUMFERENCE * (1 - Math.max(0, Math.min(1, percent / 100)))).toFixed(2); }
   updateActiveNavLink();
-  if(prefersReducedMotion || document.hidden) return;
-  applyBioTransform();
-  rbcEls.forEach((el,i)=>{ el.style.marginLeft=(Math.sin(scrollTop*0.008+i)*22*(i%2===0?1:-1))+'px'; el.style.marginTop=((scrollTop*0.09)%120)+'px'; });
-  bacFungEls.forEach((el,i)=>{ el.style.marginLeft=(Math.cos(scrollTop*0.01+i)*34*(i%2===0?1:-1))+'px'; });
+  if(bioScrollTrack && !prefersReducedMotion && !document.hidden){
+    bioScrollTrack.style.transform=`translate3d(${(Math.sin(scrollTop*0.006)*26).toFixed(1)}px, ${((scrollTop*0.16)%200).toFixed(1)}px, 0)`;
+  }
 }
 window.addEventListener('scroll',updateScrollBar,{passive:true});
-window.addEventListener('pointermove',(e)=>{
-  if(prefersReducedMotion || document.hidden) return;
-  pointerOffsetX = -((e.clientX/Math.max(1,window.innerWidth))-0.5)*18;
-  pointerOffsetY = -((e.clientY/Math.max(1,window.innerHeight))-0.5)*12;
-  applyBioTransform();
-},{passive:true});
 updateScrollBar();
-
-document.querySelectorAll('.card').forEach(card=>{
-  card.addEventListener('pointermove',(e)=>{
-    const r=card.getBoundingClientRect();
-    card.style.setProperty('--mx', ((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
-    card.style.setProperty('--my', ((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
-  },{passive:true});
-});
 
 if(prefersReducedMotion || !('IntersectionObserver' in window)){
   revealEls.forEach(el=>el.classList.add('is-visible'));
 }else{
   const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        entry.target.classList.add('is-visible','blue-flash');
-        setTimeout(()=>entry.target.classList.remove('blue-flash'),800);
-        observer.unobserve(entry.target);
-      }
-    });
+    entries.forEach(entry=>{ if(entry.isIntersecting){ entry.target.classList.add('is-visible'); observer.unobserve(entry.target); } });
   },{threshold:0.12,rootMargin:'0px 0px -24px 0px'});
   revealEls.forEach((el,idx)=>{ el.style.transitionDelay=((idx%3)*80)+'ms'; observer.observe(el); });
 }
-
-document.addEventListener('click',(e)=>{
-  if(navLinksEl && navLinksEl.classList.contains('open') && !e.target.closest('header')) toggleNavMenu(false);
-  if(prefersReducedMotion) return;
-  const targetBox=e.target.closest('.card,.stat,.cta,.about-panel,.btn,.nav-cta');
-  if(targetBox){
-    targetBox.classList.remove('clicked-pop');void targetBox.offsetWidth;targetBox.classList.add('clicked-pop');
-    setTimeout(()=>targetBox.classList.remove('clicked-pop'),500);
-  }
-});
-
-document.addEventListener('contextmenu',(e)=>{
-  if(e.target.closest('.member-item-photo, .member-spotlight-photo')) e.preventDefault();
-});
 </script>
 </body></html>
