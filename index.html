@@ -203,12 +203,13 @@
     <section id="members"><div class="wrap">
       <div class="section-head"><div><div class="kicker">Leadership &amp; Representation</div><h2>Members · 2026 / 2027</h2></div><p>Tap any group chip to open the directory.</p></div>
       <div class="members-entry-box">
-        <div><div class="tag">2026 / 2027 Term · Directory</div><h3 style="margin:6px 0 8px;color:var(--accent-text)">Advisors, Council, Committee &amp; Editorial Team</h3>
+        <div><div class="tag">2026 / 2027 Term · Directory</div><h3 style="margin:6px 0 8px;color:var(--accent-text)">Advisors, Council, Committee, Editorial &amp; Videography Team</h3>
           <div class="members-entry-meta">
             <button type="button" class="members-chip" onclick="openMembersModal('advisors')">Advisors (1)</button>
             <button type="button" class="members-chip" onclick="openMembersModal('council')">Council Members (8)</button>
             <button type="button" class="members-chip" onclick="openMembersModal('committee')">Committee Members (8)</button>
             <button type="button" class="members-chip" onclick="openMembersModal('editorial')">Editorial Team (4)</button>
+            <button type="button" class="members-chip" onclick="openMembersModal('videography')">Videography Team (2)</button>
           </div>
         </div>
         <div class="members-entry-footer"><span>Tap to open member list</span><button type="button" class="btn" onclick="openMembersModal('advisors')">Open Members ↗</button></div>
@@ -275,6 +276,7 @@
         <button type="button" class="members-tab-btn" id="tabCouncil" onclick="switchMembersTab('council')">Council Members (8)</button>
         <button type="button" class="members-tab-btn" id="tabCommittee" onclick="switchMembersTab('committee')">Committee Members (8)</button>
         <button type="button" class="members-tab-btn" id="tabEditorial" onclick="switchMembersTab('editorial')">Editorial Team (4)</button>
+        <button type="button" class="members-tab-btn" id="tabVideography" onclick="switchMembersTab('videography')">Videography Team (2)</button>
       </div>
       <div class="members-modal-body" id="membersModalBody"></div>
     </div>
@@ -319,13 +321,25 @@
       { name: 'Minindu Tharinda', role: '4th Year', photo: 'Minindu.JPG' }, { name: 'Erandi Dissanayake', role: '4th Year', photo: 'Erandi.JPG' }
     ];
     const editorialTeamList = [
-      { name: 'Poorna Miyusara', role: 'Editorial Board', photo: 'Poorna.JPG' }, { name: 'Reshan Lakshitha', role: 'Editorial Board', photo: 'Reshan.JPG' },
-      { name: 'Nafly Ahamed', role: 'Editorial Board', photo: 'Nafly.JPG' }, { name: 'Rizah Ahamed', role: 'Editorial Board', photo: 'Rizah.JPG' }
+      { name: 'Poorna Miyusara', role: 'Editorial Team Member', photo: 'Poorna.JPG' },
+      { name: 'Reshan Lakshitha', role: 'Editorial Team Member', photo: 'Reshan.JPG' },
+      { name: 'Nafly Ahamed', role: 'Editorial Team Member', photo: 'Nafly.JPG' },
+      { name: 'Rizah Ahamed', role: 'Editorial Team Member', photo: 'Rizah.JPG' }
+    ];
+    const videographyTeamList = [
+      { name: 'Darsha Prabath', role: 'Videography Team Member', photo: 'Darsha.JPG' },
+      { name: 'Dinew Damsith', role: 'Videography Team Member', photo: 'Dinew.JPG' }
     ];
     const membersModalEl = document.getElementById('membersModal'), membersModalBodyEl = document.getElementById('membersModalBody'), membersTabsBarEl = document.getElementById('membersTabsBar'), eventModalEl = document.getElementById('eventModal'), qrModalEl = document.getElementById('qrModal');
-    function getGroup(tab) { return tab === 'advisors' ? advisorsList : tab === 'editorial' ? editorialTeamList : tab === 'committee' ? committeeMembersList : councilMembersList; }
+    function getGroup(tab) {
+      if (tab === 'advisors') return advisorsList;
+      if (tab === 'editorial') return editorialTeamList;
+      if (tab === 'committee') return committeeMembersList;
+      if (tab === 'videography') return videographyTeamList;
+      return councilMembersList;
+    }
     function switchMembersTab(tab) {
-      ['advisors', 'council', 'committee', 'editorial'].forEach(t => { const el = document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)); if (el) el.classList.toggle('active', t === tab); });
+      ['advisors', 'council', 'committee', 'editorial', 'videography'].forEach(t => { const el = document.getElementById('tab' + t[0].toUpperCase() + t.slice(1)); if (el) el.classList.toggle('active', t === tab); });
       if (membersTabsBarEl) membersTabsBarEl.style.display = 'flex';
       const list = getGroup(tab);
       membersModalBodyEl.innerHTML = '<div class="members-list-grid">' + list.map((m, i) => `<button type="button" class="member-item-card" onclick="openSpotlight('${tab}',${i})"><span class="member-card-left"><img class="member-item-photo" src="${encodeURI(m.photo)}" alt="${m.name}" onerror="this.src='logo.png.jpg'"><span><span class="member-item-name" style="display:block">${m.name}</span><span class="member-item-role" style="display:block">${m.role}</span></span></span><span class="member-view-hint">View ↗</span></button>`).join('') + '</div>';
