@@ -54,6 +54,36 @@
     .btn.sm { padding: 7px 12px; font-size: 12px; }
     .menu { display: none; background: rgba(29, 111, 165, .14); border-radius: 11px; border: 1px solid var(--line); font-size: 20px; padding: 4px 8px; color: var(--accent-text); cursor: pointer; }
 
+    /* Breadcrumb / Back bar for sub-pages */
+    .page-crumb-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .page-crumb-bar.show { display: flex; }
+    .crumb-back-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent-text);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
     main, footer { position: relative; z-index: 1; }
     .page-view { display: none; animation: pageFadeIn .26s ease; }
     .page-view.active-page { display: block; }
@@ -77,7 +107,8 @@
     .stat { background: var(--stat-bg); padding: 22px; text-align: center; }
     .stat strong { font-size: 22px; color: var(--accent-text); display: block; }
     .stat span { font-size: 11px; color: var(--muted); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    section { padding: 68px 0 88px; background: var(--section-bg); min-height: calc(100dvh - 180px); }
+    section { padding: 48px 0 88px; background: var(--section-bg); min-height: calc(100dvh - 180px); }
+    .hero { padding: 0; }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
     .kicker { color: var(--accent-text); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
     .section-head h2 { font-size: clamp(28px, 3.8vw, 40px); margin: 8px 0 0; }
@@ -169,7 +200,7 @@
       body { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
       .links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--header-bg); padding: 18px 24px; flex-direction: column; align-items: flex-start; }
       .links.open { display: flex; } .menu { display: inline-flex; } .nav-cta { display: none; }
-      .hero-grid { grid-template-columns: 1fr; padding: 56px 0 74px; } .grid3, .about-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr; }
+      .hero-grid { grid-template-columns: 1fr; padding: 56px 0 42px; } .grid3, .about-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr; margin: 0 20px 36px; }
       .mobile-quickjump { display: flex; position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(460px, calc(100% - 20px)); padding: 6px; border-radius: 999px; background: var(--quickjump-bg); border: 1px solid var(--card-border); z-index: 35; }
       .mobile-quickjump a { flex: 1; text-align: center; padding: 7px 6px; font-size: 10.5px; font-weight: 800; color: var(--muted); border-radius: 999px; }
       .mobile-quickjump a.active { color: var(--accent-text); background: rgba(124, 196, 230, .16); }
@@ -200,6 +231,7 @@
   </div></header>
 
   <main>
+    <!-- HOME TAB -->
     <div class="page-view active-page" id="page-home">
       <section class="hero">
         <div class="wrap hero-grid">
@@ -222,15 +254,27 @@
       </section>
     </div>
 
+    <!-- ABOUT TAB -->
     <div class="page-view" id="page-about">
-      <section><div class="wrap about-grid">
-        <div><div class="kicker">Who we are</div><h2>A community built around science and service.</h2><p>Bringing together MLS undergraduates for academic growth and community service.</p><div class="actions"><a class="btn" href="#members" data-page-link="members">Next: Members →</a></div></div>
-        <div class="about-panel"><span class="pill">Our purpose</span><h3>Empowering future laboratory professionals.</h3><p>Learn, share ideas, and build skills together.</p></div>
+      <section><div class="wrap">
+        <div class="page-crumb-bar show">
+          <button type="button" class="crumb-back-btn" onclick="switchPage('home')">← Home</button>
+          <span>Home / About</span>
+        </div>
+        <div class="about-grid">
+          <div><div class="kicker">Who we are</div><h2>A community built around science and service.</h2><p>Bringing together MLS undergraduates for academic growth and community service.</p><div class="actions"><a class="btn" href="#members" data-page-link="members">Next: Members →</a></div></div>
+          <div class="about-panel"><span class="pill">Our purpose</span><h3>Empowering future laboratory professionals.</h3><p>Learn, share ideas, and build skills together.</p></div>
+        </div>
       </div></section>
     </div>
 
+    <!-- ACTIVITIES TAB -->
     <div class="page-view" id="page-activities">
       <section><div class="wrap">
+        <div class="page-crumb-bar show">
+          <button type="button" class="crumb-back-btn" onclick="switchPage('home')">← Home</button>
+          <span>Home / Activities</span>
+        </div>
         <div class="section-head"><div><div class="kicker">What we do</div><h2>Explore our community</h2></div><p>Academic, outreach, and student life initiatives.</p></div>
         <div class="grid3">
           <article class="card"><div class="icon">🔬</div><h3>Academic &amp; Scientific</h3><p>Research awareness and academic sessions.</p></article>
@@ -240,8 +284,13 @@
       </div></section>
     </div>
 
+    <!-- MEMBERS TAB -->
     <div class="page-view" id="page-members">
       <section><div class="wrap">
+        <div class="page-crumb-bar show">
+          <button type="button" class="crumb-back-btn" onclick="switchPage('home')">← Home</button>
+          <span>Home / Members</span>
+        </div>
         <div class="section-head"><div><div class="kicker">Leadership &amp; Representation</div><h2>Members · 2026 / 2027</h2></div><p>Tap any group chip to open the directory.</p></div>
         <div class="members-entry-box">
           <div><div class="tag">2026 / 2027 Term · Directory</div><h3 style="margin:6px 0 8px;color:var(--accent-text)">Advisors, Council, Committee, Editorial &amp; Videography Team</h3>
@@ -258,8 +307,13 @@
       </div></section>
     </div>
 
+    <!-- MAGAZINE TAB -->
     <div class="page-view" id="page-magazine">
       <section><div class="wrap">
+        <div class="page-crumb-bar show">
+          <button type="button" class="crumb-back-btn" onclick="switchPage('home')">← Home</button>
+          <span>Home / Magazine</span>
+        </div>
         <div class="section-head"><div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div><p>Volume 01 will be released soon after final review.</p></div>
         <div class="grid3">
           <article class="card issue clickable" onclick="switchPage('events')"><div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>Releasing soon · Preview disabled</em></div><div class="issue-info"><h3>Releasing Soon</h3><p>The digital edition is currently under final review and is not open for public reading yet.</p><span class="text-link">See release notice →</span></div></article>
@@ -277,8 +331,13 @@
       </div></section>
     </div>
 
+    <!-- EVENTS TAB -->
     <div class="page-view" id="page-events">
       <section><div class="wrap">
+        <div class="page-crumb-bar show">
+          <button type="button" class="crumb-back-btn" onclick="switchPage('home')">← Home</button>
+          <span>Home / Events</span>
+        </div>
         <div class="section-head"><div><div class="kicker">Stay connected</div><h2>News &amp; upcoming events</h2></div><p>Official announcements and milestones.</p></div>
         <div class="grid3">
           <article class="card event clickable" onclick="openInaugurationModal()" style="flex-direction:column;align-items:flex-start;gap:12px">
@@ -301,17 +360,24 @@
       </div></section>
     </div>
 
+    <!-- CONTACT TAB -->
     <div class="page-view" id="page-contact">
-      <section><div class="wrap"><div class="cta">
-        <div><div class="kicker" style="color:#00f5ff">Be part of the community</div><h2>Let's connect through science.</h2><p>mlssausjp@gmail.com</p></div>
-        <div class="social-row">
-          <a class="btn" href="mailto:mlssausjp@gmail.com">Email us ↗</a>
-          <a class="btn" href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a>
-          <a class="btn" href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram ↗</a>
-          <a class="btn" href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <button type="button" class="btn secondary" onclick="openQrModal()">QR Code ↗</button>
+      <section><div class="wrap">
+        <div class="page-crumb-bar show">
+          <button type="button" class="crumb-back-btn" onclick="switchPage('home')">← Home</button>
+          <span>Home / Contact</span>
         </div>
-      </div></div></section>
+        <div class="cta">
+          <div><div class="kicker" style="color:#00f5ff">Be part of the community</div><h2>Let's connect through science.</h2><p>mlssausjp@gmail.com</p></div>
+          <div class="social-row">
+            <a class="btn" href="mailto:mlssausjp@gmail.com">Email us ↗</a>
+            <a class="btn" href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a>
+            <a class="btn" href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram ↗</a>
+            <a class="btn" href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn ↗</a>
+            <button type="button" class="btn secondary" onclick="openQrModal()">QR Code ↗</button>
+          </div>
+        </div>
+      </div></section>
     </div>
   </main>
 
@@ -455,6 +521,7 @@
 
     if (location.hash) switchPage(location.hash.replace(/^#/, ''), false);
 
+    // Realistic Microbiology Background Animation: RBC, Bacteria, Viruses, Fungi
     (function initMicroBackground() {
       const canvas = document.getElementById('microBgCanvas');
       if (!canvas) return;
