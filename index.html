@@ -14,8 +14,8 @@
       --line: rgba(103, 184, 222, .18); --shadow: 0 16px 40px rgba(4, 12, 24, .38);
       --bg-grad: linear-gradient(165deg, #060e1a 0%, #091526 48%, #0c1b30 82%, #07101d 100%);
       --header-bg: rgba(7, 16, 30, .92); --header-border: rgba(103, 184, 222, .16);
-      --section-bg: linear-gradient(145deg, rgba(8, 18, 33, .90) 0%, rgba(12, 26, 46, .86) 55%, rgba(7, 15, 28, .93) 100%);
-      --card-bg: rgba(10, 22, 40, .84); --card-hover-bg: rgba(14, 30, 54, .94); --card-border: rgba(103, 184, 222, .20);
+      --section-bg: linear-gradient(145deg, rgba(8, 18, 33, .76) 0%, rgba(12, 26, 46, .72) 55%, rgba(7, 15, 28, .80) 100%);
+      --card-bg: rgba(10, 22, 40, .82); --card-hover-bg: rgba(14, 30, 54, .93); --card-border: rgba(103, 184, 222, .20);
       --stat-bg: rgba(9, 20, 37, .92); --float-bg: rgba(10, 22, 40, .92); --accent-text: #7cc4e6;
       --sub-ink: #b6cde0; --muted-ink: #89acc7; --footer-bg: #050b14; --quickjump-bg: rgba(9, 20, 37, .94);
       --modal-backdrop: rgba(4, 10, 18, .78); --modal-surface: linear-gradient(155deg, #081426 0%, #0d213c 65%, #071222 100%);
@@ -24,8 +24,8 @@
       --ink: #0d233a; --muted: #1d5f8a; --line: rgba(29, 111, 165, .18); --shadow: 0 14px 34px rgba(13, 35, 58, .10);
       --bg-grad: linear-gradient(160deg, #e8f1f8 0%, #dce9f3 42%, #e4eff7 75%, #d5e5f2 100%);
       --header-bg: rgba(232, 241, 248, .94); --header-border: rgba(29, 111, 165, .18);
-      --section-bg: linear-gradient(145deg, rgba(235, 243, 249, .86) 0%, rgba(218, 232, 243, .80) 55%, rgba(227, 238, 247, .88) 100%);
-      --card-bg: rgba(244, 248, 252, .90); --card-hover-bg: rgba(235, 244, 250, .98); --card-border: rgba(29, 111, 165, .22);
+      --section-bg: linear-gradient(145deg, rgba(235, 243, 249, .74) 0%, rgba(218, 232, 243, .68) 55%, rgba(227, 238, 247, .76) 100%);
+      --card-bg: rgba(244, 248, 252, .88); --card-hover-bg: rgba(235, 244, 250, .98); --card-border: rgba(29, 111, 165, .22);
       --stat-bg: rgba(244, 248, 252, .95); --float-bg: rgba(244, 248, 252, .95); --accent-text: #165e8c;
       --sub-ink: #324e68; --muted-ink: #486682; --footer-bg: #071526; --quickjump-bg: rgba(244, 248, 252, .95);
       --modal-backdrop: rgba(11, 34, 61, .50); --modal-surface: linear-gradient(155deg, #f2f7fb 0%, #e3eef6 65%, #d8e7f2 100%);
@@ -33,8 +33,17 @@
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
     section[id], div[id] { scroll-margin-top: 98px; }
-    body { margin: 0; min-height: 100dvh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg-grad); overflow-x: hidden; }
+    body { margin: 0; min-height: 100dvh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg-grad); overflow-x: hidden; position: relative; }
     body.modal-open { overflow: hidden; }
+
+    #microBgCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
 
     a { color: inherit; text-decoration: none; }
     .wrap { width: min(1160px, calc(100% - 40px)); margin: auto; position: relative; z-index: 2; }
@@ -52,7 +61,8 @@
     .btn.secondary { background: rgba(10, 23, 42, .82); color: #9ad0ea; border: 1px solid rgba(124, 196, 230, .34); }
     .btn.sm { padding: 7px 12px; font-size: 12px; }
     .menu { display: none; background: rgba(29, 111, 165, .14); border-radius: 11px; border: 1px solid var(--line); font-size: 20px; padding: 4px 8px; color: var(--accent-text); cursor: pointer; }
-    .hero { background: linear-gradient(120deg, rgba(6, 13, 24, .95), rgba(10, 22, 40, .91) 58%, rgba(14, 34, 58, .86)), url('banner.png.PNG') center/cover no-repeat; color: #fff; position: relative; overflow: hidden; }
+    main, footer { position: relative; z-index: 1; }
+    .hero { background: linear-gradient(120deg, rgba(6, 13, 24, .82), rgba(10, 22, 40, .74) 58%, rgba(14, 34, 58, .68)), url('banner.png.PNG') center/cover no-repeat; color: #fff; position: relative; overflow: hidden; }
     .hero-grid { min-height: 520px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 42px; padding: 68px 0; }
     .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: #8cc6e3; }
     .hero h1 { font-size: clamp(38px, 5.2vw, 64px); line-height: 1.05; margin: 16px 0; color: #e7f1f8; }
@@ -172,6 +182,7 @@
   </style>
 </head>
 <body>
+  <canvas id="microBgCanvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scrollProgress"></div>
   <header><div class="wrap nav">
     <a class="brand" href="#home"><img class="logo-img" src="logo.png.jpg" alt="MLSSA Logo"><span>Medical Laboratory Sciences Students’ Association,<small>University of Sri Jayewardenepura</small></span></a>
@@ -360,6 +371,7 @@
     function copySiteUrl() { if (navigator.clipboard) navigator.clipboard.writeText(location.origin + location.pathname).then(() => { document.getElementById('copyUrlBtn').textContent = 'Copied!'; }); }
     function setSiteTheme(v) { document.documentElement.setAttribute('data-theme', v === 'light' ? 'light' : 'dark'); }
     function toggleNavMenu() { document.getElementById('navlinks').classList.toggle('open'); }
+
     const fab = document.getElementById('scrollTopFab'), bar = document.getElementById('scrollProgress'), ringFill = document.getElementById('scrollRingFill'), arrowGlyph = document.getElementById('scrollArrowGlyph'), RING_LEN = 2 * Math.PI * 20;
     fab.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     window.addEventListener('scroll', () => {
@@ -369,6 +381,288 @@
       if (arrowGlyph) arrowGlyph.style.transform = `rotate(${(ratio * 360).toFixed(1)}deg)`;
       fab.classList.toggle('show', s > 180);
     }, { passive: true });
+
+    // Realistic Microbiology Background Animation: RBC, Bacteria (Bacilli/Cocci/Spirilla), Viruses, Fungi
+    (function initMicroBackground() {
+      const canvas = document.getElementById('microBgCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let width = 0, height = 0, dpr = 1;
+      const entities = [];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      const types = ['rbc', 'bacillus', 'cocci', 'spirillum', 'virus', 'fungus'];
+      function createEntity(i) {
+        const type = types[i % types.length];
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 0.22 + Math.random() * 0.42;
+        const depth = 0.65 + Math.random() * 0.65;
+        return {
+          type,
+          depth,
+          x: Math.random() * width,
+          y: Math.random() * height,
+          vx: Math.cos(angle) * speed * depth,
+          vy: Math.sin(angle) * speed * depth,
+          size: (type === 'rbc' ? 16 + Math.random() * 14 : type === 'fungus' ? 14 + Math.random() * 11 : 11 + Math.random() * 10) * depth,
+          rot: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.011,
+          phase: Math.random() * Math.PI * 2,
+          alpha: (0.20 + Math.random() * 0.22) * depth
+        };
+      }
+
+      function palette() {
+        const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+        return isLight ? {
+          rbcLight: '232, 92, 108',
+          rbcMid: '192, 48, 66',
+          rbcDeep: '126, 22, 38',
+          bacLight: '62, 178, 198',
+          bacMid: '18, 114, 138',
+          bacDeep: '9, 64, 82',
+          virusLight: '146, 168, 245',
+          virusMid: '76, 98, 176',
+          fungusLight: '164, 224, 152',
+          fungusMid: '88, 134, 74'
+        } : {
+          rbcLight: '252, 128, 146',
+          rbcMid: '214, 66, 90',
+          rbcDeep: '128, 24, 42',
+          bacLight: '132, 236, 248',
+          bacMid: '56, 176, 202',
+          bacDeep: '16, 86, 110',
+          virusLight: '190, 204, 255',
+          virusMid: '116, 136, 228',
+          fungusLight: '184, 240, 176',
+          fungusMid: '104, 176, 112'
+        };
+      }
+
+      function drawRBC(e, p) {
+        ctx.save();
+        ctx.translate(e.x, e.y);
+        ctx.rotate(e.rot);
+        ctx.scale(1, 0.70);
+        const r = e.size;
+        const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.12, 0, 0, r);
+        grad.addColorStop(0, `rgba(${p.rbcLight}, ${Math.min(0.65, e.alpha * 1.3)})`);
+        grad.addColorStop(0.58, `rgba(${p.rbcMid}, ${Math.min(0.55, e.alpha * 1.05)})`);
+        grad.addColorStop(1, `rgba(${p.rbcDeep}, ${Math.min(0.45, e.alpha * 0.75)})`);
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Biconcave central pallor
+        const coreGrad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 0.52);
+        coreGrad.addColorStop(0, `rgba(${p.rbcDeep}, ${Math.min(0.5, e.alpha * 0.95)})`);
+        coreGrad.addColorStop(1, `rgba(${p.rbcMid}, 0)`);
+        ctx.fillStyle = coreGrad;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, r * 0.52, r * 0.42, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawBacillus(e, p, t) {
+        ctx.save();
+        ctx.translate(e.x, e.y);
+        ctx.rotate(e.rot);
+        const len = e.size * 2.05;
+        const rad = e.size * 0.52;
+
+        // Flagella (polar + lateral)
+        ctx.strokeStyle = `rgba(${p.bacLight}, ${Math.min(0.6, e.alpha * 1.15)})`;
+        ctx.lineWidth = 1.35 * e.depth;
+        ctx.beginPath();
+        for (let i = 0; i <= 22; i++) {
+          const frac = i / 22;
+          const fx = -len / 2 - frac * e.size * 2.55;
+          const fy = Math.sin(frac * 9 + t * 0.11 + e.phase) * rad * 0.9;
+          if (i === 0) ctx.moveTo(fx, fy); else ctx.lineTo(fx, fy);
+        }
+        ctx.stroke();
+
+        // Rod body with 3D cylindrical shading
+        const bodyGrad = ctx.createLinearGradient(0, -rad, 0, rad);
+        bodyGrad.addColorStop(0, `rgba(${p.bacLight}, ${Math.min(0.62, e.alpha * 1.25)})`);
+        bodyGrad.addColorStop(0.5, `rgba(${p.bacMid}, ${Math.min(0.55, e.alpha * 0.95)})`);
+        bodyGrad.addColorStop(1, `rgba(${p.bacDeep}, ${Math.min(0.5, e.alpha * 0.85)})`);
+        ctx.fillStyle = bodyGrad;
+        ctx.strokeStyle = `rgba(${p.bacLight}, ${Math.min(0.7, e.alpha * 1.2)})`;
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.roundRect(-len / 2, -rad, len, rad * 2, rad);
+        ctx.fill();
+        ctx.stroke();
+
+        // Nucleoid speckles inside bacterium
+        ctx.fillStyle = `rgba(${p.bacDeep}, ${Math.min(0.5, e.alpha * 0.8)})`;
+        for (let k = -1; k <= 1; k++) {
+          ctx.beginPath();
+          ctx.ellipse(k * rad * 1.15, 0, rad * 0.34, rad * 0.22, 0.2 * k, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      function drawCocci(e, p) {
+        ctx.save();
+        ctx.translate(e.x, e.y);
+        ctx.rotate(e.rot);
+        const r = e.size * 0.52;
+        const cluster = [
+          [-r * 0.9, -r * 0.45], [r * 0.9, -r * 0.45],
+          [0, r * 0.72], [-r * 0.35, -r * 1.25], [r * 0.45, r * 0.1]
+        ];
+        cluster.forEach(([ox, oy]) => {
+          const g = ctx.createRadialGradient(ox - r * 0.25, oy - r * 0.25, r * 0.1, ox, oy, r);
+          g.addColorStop(0, `rgba(${p.bacLight}, ${Math.min(0.65, e.alpha * 1.3)})`);
+          g.addColorStop(0.7, `rgba(${p.bacMid}, ${Math.min(0.55, e.alpha * 0.95)})`);
+          g.addColorStop(1, `rgba(${p.bacDeep}, ${Math.min(0.45, e.alpha * 0.7)})`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(ox, oy, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      function drawSpirillum(e, p, t) {
+        ctx.save();
+        ctx.translate(e.x, e.y);
+        ctx.rotate(e.rot);
+        ctx.strokeStyle = `rgba(${p.bacMid}, ${Math.min(0.65, e.alpha * 1.25)})`;
+        ctx.lineWidth = 3.2 * e.depth;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        for (let i = 0; i <= 32; i++) {
+          const frac = i / 32;
+          const sx = (frac - 0.5) * e.size * 3.6;
+          const sy = Math.sin(frac * Math.PI * 4.5 + t * 0.06 + e.phase) * e.size * 0.48;
+          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+
+        ctx.strokeStyle = `rgba(${p.bacLight}, ${Math.min(0.72, e.alpha * 1.35)})`;
+        ctx.lineWidth = 1.15 * e.depth;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawVirus(e, p) {
+        ctx.save();
+        ctx.translate(e.x, e.y);
+        ctx.rotate(e.rot);
+        const r = e.size * 0.72;
+        const spikes = 12;
+        for (let i = 0; i < spikes; i++) {
+          const a = (i / spikes) * Math.PI * 2;
+          const x1 = Math.cos(a) * r;
+          const y1 = Math.sin(a) * r;
+          const x2 = Math.cos(a) * (r + 6.5 * e.depth);
+          const y2 = Math.sin(a) * (r + 6.5 * e.depth);
+          ctx.strokeStyle = `rgba(${p.virusLight}, ${Math.min(0.7, e.alpha * 1.25)})`;
+          ctx.lineWidth = 1.45 * e.depth;
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+
+          ctx.fillStyle = `rgba(${p.virusLight}, ${Math.min(0.8, e.alpha * 1.4)})`;
+          ctx.beginPath();
+          ctx.arc(x2, y2, 2.3 * e.depth, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
+        g.addColorStop(0, `rgba(${p.virusLight}, ${Math.min(0.65, e.alpha * 1.3)})`);
+        g.addColorStop(1, `rgba(${p.virusMid}, ${Math.min(0.55, e.alpha * 0.9)})`);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(0, 0, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawFungus(e, p) {
+        ctx.save();
+        ctx.translate(e.x, e.y);
+        ctx.rotate(e.rot);
+        const r = e.size * 0.68;
+
+        // Branching hyphae
+        ctx.strokeStyle = `rgba(${p.fungusLight}, ${Math.min(0.65, e.alpha * 1.2)})`;
+        ctx.lineWidth = 1.8 * e.depth;
+        ctx.beginPath();
+        ctx.moveTo(-r * 0.6, r * 0.45);
+        ctx.quadraticCurveTo(-r * 2.1, r * 1.35, -r * 2.8, r * 0.15);
+        ctx.moveTo(-r * 1.6, r * 0.85);
+        ctx.quadraticCurveTo(-r * 2.4, r * 1.8, -r * 3.1, r * 1.4);
+        ctx.stroke();
+
+        // Mother + budding yeast cells
+        const drawBud = (cx, cy, rad) => {
+          const g = ctx.createRadialGradient(cx - rad * 0.25, cy - rad * 0.25, rad * 0.1, cx, cy, rad);
+          g.addColorStop(0, `rgba(${p.fungusLight}, ${Math.min(0.65, e.alpha * 1.25)})`);
+          g.addColorStop(1, `rgba(${p.fungusMid}, ${Math.min(0.55, e.alpha * 0.9)})`);
+          ctx.fillStyle = g;
+          ctx.beginPath();
+          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
+          ctx.fill();
+        };
+        drawBud(0, 0, r);
+        drawBud(r * 1.18, -r * 0.35, r * 0.56);
+        drawBud(r * 1.72, -r * 0.92, r * 0.30);
+        ctx.restore();
+      }
+
+      resize();
+      const count = Math.min(68, Math.max(36, Math.floor((window.innerWidth * window.innerHeight) / 22000)));
+      for (let i = 0; i < count; i++) entities.push(createEntity(i));
+
+      let tick = 0;
+      function frame() {
+        tick++;
+        ctx.clearRect(0, 0, width, height);
+        const p = palette();
+        for (const e of entities) {
+          if (!reducedMotion) {
+            const swirl = Math.sin(tick * 0.004 + e.phase) * 0.004;
+            const nvx = e.vx * Math.cos(swirl) - e.vy * Math.sin(swirl);
+            const nvy = e.vx * Math.sin(swirl) + e.vy * Math.cos(swirl);
+            e.vx = nvx;
+            e.vy = nvy;
+            e.x += e.vx;
+            e.y += e.vy;
+            e.rot += e.vRot;
+            const pad = 56;
+            if (e.x < -pad) e.x = width + pad;
+            if (e.x > width + pad) e.x = -pad;
+            if (e.y < -pad) e.y = height + pad;
+            if (e.y > height + pad) e.y = -pad;
+          }
+          if (e.type === 'rbc') drawRBC(e, p);
+          else if (e.type === 'bacillus') drawBacillus(e, p, tick);
+          else if (e.type === 'cocci') drawCocci(e, p);
+          else if (e.type === 'spirillum') drawSpirillum(e, p, tick);
+          else if (e.type === 'virus') drawVirus(e, p);
+          else drawFungus(e, p);
+        }
+        requestAnimationFrame(frame);
+      }
+      window.addEventListener('resize', resize, { passive: true });
+      requestAnimationFrame(frame);
+    })();
   </script>
 </body>
 </html>
