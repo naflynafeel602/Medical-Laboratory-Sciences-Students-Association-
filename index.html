@@ -32,19 +32,10 @@
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-    section[id], div[id] { scroll-margin-top: 98px; }
     body { margin: 0; min-height: 100dvh; font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif; color: var(--ink); background: var(--bg-grad); overflow-x: hidden; position: relative; }
     body.modal-open { overflow: hidden; }
 
-    #microBgCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-    }
-
+    #microBgCanvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
     a { color: inherit; text-decoration: none; }
     .wrap { width: min(1160px, calc(100% - 40px)); margin: auto; position: relative; z-index: 2; }
     .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 50; background: linear-gradient(90deg, #15527a, #2b7cb3, #67b8de); }
@@ -53,15 +44,21 @@
     .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: clamp(12px, 1.1vw, 14px); color: var(--accent-text); min-width: 0; }
     .logo-img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: #fff; border: 1.5px solid var(--line); flex-shrink: 0; }
     .brand small { display: block; font-size: 9px; color: var(--muted); font-weight: 700; margin-top: 2px; }
-    .links { display: flex; align-items: center; gap: 14px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
-    .links a:hover, .links a.active { color: var(--accent-text); }
+    .links { display: flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 700; color: var(--muted); }
+    .links a { padding: 7px 11px; border-radius: 999px; transition: background .2s ease, color .2s ease; }
+    .links a:hover, .links a.active { color: var(--accent-text); background: rgba(124, 196, 230, .14); }
     .nav-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .theme-select { background: var(--card-bg); color: var(--accent-text); border: 1px solid var(--line); border-radius: 999px; padding: 6px 10px; font-size: 11.5px; font-weight: 800; cursor: pointer; }
     .nav-cta, .btn { background: linear-gradient(135deg, #15527a 0%, #1d6fa5 55%, #2683bd 100%); color: #fff; font-weight: 800; font-size: 13px; font-family: inherit; border-radius: 999px; padding: 10px 18px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(138, 184, 212, .35); cursor: pointer; }
     .btn.secondary { background: rgba(10, 23, 42, .82); color: #9ad0ea; border: 1px solid rgba(124, 196, 230, .34); }
     .btn.sm { padding: 7px 12px; font-size: 12px; }
     .menu { display: none; background: rgba(29, 111, 165, .14); border-radius: 11px; border: 1px solid var(--line); font-size: 20px; padding: 4px 8px; color: var(--accent-text); cursor: pointer; }
+
     main, footer { position: relative; z-index: 1; }
+    .page-view { display: none; animation: pageFadeIn .26s ease; }
+    .page-view.active-page { display: block; }
+    @keyframes pageFadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
     .hero { background: linear-gradient(120deg, rgba(6, 13, 24, .82), rgba(10, 22, 40, .74) 58%, rgba(14, 34, 58, .68)), url('banner.png.PNG') center/cover no-repeat; color: #fff; position: relative; overflow: hidden; }
     .hero-grid { min-height: 520px; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 42px; padding: 68px 0; }
     .eyebrow { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; font-weight: 800; color: #8cc6e3; }
@@ -76,11 +73,11 @@
     .float-card { position: absolute; background: var(--float-bg); color: var(--ink); padding: 12px 15px; border-radius: 16px; border: 1px solid var(--card-border); font-size: 12px; font-weight: 800; }
     .float-card b { display: block; font-size: 16px; color: var(--accent-text); }
     .fc1 { top: 14%; left: 0; } .fc2 { right: 0; bottom: 14%; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden; margin-top: -28px; position: relative; z-index: 3; box-shadow: var(--shadow); }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--card-border); border-radius: 20px; overflow: hidden; margin-top: 24px; position: relative; z-index: 3; box-shadow: var(--shadow); }
     .stat { background: var(--stat-bg); padding: 22px; text-align: center; }
     .stat strong { font-size: 22px; color: var(--accent-text); display: block; }
     .stat span { font-size: 11px; color: var(--muted); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-    section { padding: 78px 0; background: var(--section-bg); }
+    section { padding: 68px 0 88px; background: var(--section-bg); min-height: calc(100dvh - 180px); }
     .section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 28px; }
     .kicker { color: var(--accent-text); font-size: 11px; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
     .section-head h2 { font-size: clamp(28px, 3.8vw, 40px); margin: 8px 0 0; }
@@ -106,11 +103,9 @@
     .cover { min-height: 190px; padding: 22px; background: linear-gradient(145deg, #071222, #0f2947 62%, #164269); color: #fff; display: flex; flex-direction: column; justify-content: space-between; }
     .cover small { color: #8cc6e3; font-weight: 800; } .cover strong { font-size: 30px; color: #e7f1f8; } .cover em { font-size: 11px; color: #b7cee0; font-style: normal; }
     .issue-info { padding: 20px; }
-
     .magazine-notice { margin-top: 24px; background: var(--card-bg); border: 1px solid var(--card-border); border-radius: 22px; padding: 28px; box-shadow: var(--shadow); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
     .magazine-notice h3 { margin: 6px 0 6px; color: var(--accent-text); font-size: 20px; }
     .magazine-notice p { margin: 0; color: var(--sub-ink); font-size: 13.5px; line-height: 1.7; max-width: 640px; }
-
     .event { display: flex; gap: 14px; align-items: flex-start; }
     .date { width: 58px; min-width: 58px; height: 64px; border-radius: 14px; background: linear-gradient(135deg, #15527a, #2274a8); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: #fff; font-weight: 900; overflow: hidden; padding: 4px; }
     .date b { font-size: 17px; color: #a8daf0; display: block; line-height: 1.05; letter-spacing: .02em; }
@@ -119,6 +114,7 @@
     .cta { background: linear-gradient(135deg, #081426 0%, #0e2744 55%, #13385c 100%); border: 1px solid rgba(124, 196, 230, .28); color: #fff; border-radius: 28px; padding: 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 22px; }
     .cta h2 { font-size: clamp(24px, 3.8vw, 36px); margin: 0 0 8px; color: #8cc6e3; } .cta p { color: #b7cee0; margin: 0; font-size: 14px; }
     .social-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
     .members-modal { position: fixed; inset: 0; z-index: 60; background: var(--modal-backdrop); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; padding: 20px; }
     .members-modal.open { display: flex; }
     .members-modal-panel { width: min(840px, 100%); max-height: 86dvh; background: var(--modal-surface); border: 1px solid var(--card-border); border-radius: 26px; display: flex; flex-direction: column; overflow: hidden; }
@@ -175,7 +171,8 @@
       .links.open { display: flex; } .menu { display: inline-flex; } .nav-cta { display: none; }
       .hero-grid { grid-template-columns: 1fr; padding: 56px 0 74px; } .grid3, .about-grid { grid-template-columns: 1fr; } .stats { grid-template-columns: 1fr; }
       .mobile-quickjump { display: flex; position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); width: min(460px, calc(100% - 20px)); padding: 6px; border-radius: 999px; background: var(--quickjump-bg); border: 1px solid var(--card-border); z-index: 35; }
-      .mobile-quickjump a { flex: 1; text-align: center; padding: 7px 6px; font-size: 10.5px; font-weight: 800; color: var(--muted); }
+      .mobile-quickjump a { flex: 1; text-align: center; padding: 7px 6px; font-size: 10.5px; font-weight: 800; color: var(--muted); border-radius: 999px; }
+      .mobile-quickjump a.active { color: var(--accent-text); background: rgba(124, 196, 230, .16); }
       .copyright { flex-direction: column; align-items: flex-start; gap: 6px; } footer { padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px)); }
     }
     @media (max-width: 640px) { .members-list-grid { grid-template-columns: 1fr; } }
@@ -185,101 +182,137 @@
   <canvas id="microBgCanvas" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scrollProgress"></div>
   <header><div class="wrap nav">
-    <a class="brand" href="#home"><img class="logo-img" src="logo.png.jpg" alt="MLSSA Logo"><span>Medical Laboratory Sciences Students’ Association,<small>University of Sri Jayewardenepura</small></span></a>
-    <nav class="links" id="navlinks"><a href="#home" class="active">Home</a><a href="#about">About</a><a href="#activities">Activities</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="#contact">Contact</a></nav>
+    <a class="brand" href="#home" data-page-link="home"><img class="logo-img" src="logo.png.jpg" alt="MLSSA Logo"><span>Medical Laboratory Sciences Students’ Association,<small>University of Sri Jayewardenepura</small></span></a>
+    <nav class="links" id="navlinks">
+      <a href="#home" data-page-link="home" class="active">Home</a>
+      <a href="#about" data-page-link="about">About</a>
+      <a href="#activities" data-page-link="activities">Activities</a>
+      <a href="#members" data-page-link="members">Members</a>
+      <a href="#magazine" data-page-link="magazine">Magazine</a>
+      <a href="#events" data-page-link="events">Events</a>
+      <a href="#contact" data-page-link="contact">Contact</a>
+    </nav>
     <div class="nav-right">
       <select class="theme-select" id="themeSelect" onchange="setSiteTheme(this.value)"><option value="dark">Dark Blue</option><option value="light">Soft Light</option></select>
-      <a class="nav-cta" href="#contact">Get in touch ↗</a>
+      <a class="nav-cta" href="#contact" data-page-link="contact">Get in touch ↗</a>
       <button class="menu" id="menuBtn" type="button" onclick="toggleNavMenu()">☰</button>
     </div>
   </div></header>
 
   <main>
-    <section class="hero" id="home"><div class="wrap hero-grid">
-      <div>
-        <div class="eyebrow">Faculty of Allied Health Sciences · USJ</div>
-        <h1>Science that<br><span>connects.</span><br>People who care.</h1>
-        <p>Welcome to the Medical Laboratory Sciences Students’ Association of the University of Sri Jayewardenepura.</p>
-        <div class="actions">
-          <a class="btn" href="#members">View Members ↗</a>
-          <a class="btn secondary" href="#magazine">SYNAPSE · Vol. 1 ↓</a>
-        </div>
-      </div>
-      <div class="hero-art"><div class="orb"><div class="orb-logo-frame"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA Logo"></div></div><div class="float-card fc1"><b>MLS</b>Learn · Lead</div><div class="float-card fc2"><b>AHS · USJ</b>Allied Health</div></div>
-    </div></section>
-    <div class="wrap stats"><div class="stat"><strong>Learn</strong><span>Academic excellence</span></div><div class="stat"><strong>Connect</strong><span>Student community</span></div><div class="stat"><strong>Contribute</strong><span>Impact beyond campus</span></div></div>
-    <section id="about"><div class="wrap about-grid"><div><div class="kicker">Who we are</div><h2>A community built around science and service.</h2><p>Bringing together MLS undergraduates for academic growth and community service.</p></div><div class="about-panel"><span class="pill">Our purpose</span><h3>Empowering future laboratory professionals.</h3><p>Learn, share ideas, and build skills together.</p></div></div></section>
-    <section id="activities"><div class="wrap"><div class="section-head"><div><div class="kicker">What we do</div><h2>Explore our community</h2></div><p>Academic, outreach, and student life initiatives.</p></div><div class="grid3">
-      <article class="card"><div class="icon">🔬</div><h3>Academic &amp; Scientific</h3><p>Research awareness and academic sessions.</p></article>
-      <article class="card"><div class="icon">🤝</div><h3>Community Outreach</h3><p>Public health and volunteering programs.</p></article>
-      <article class="card"><div class="icon">🎓</div><h3>Student Life</h3><p>Collaborations and student events.</p></article>
-    </div></div></section>
-    <section id="members"><div class="wrap">
-      <div class="section-head"><div><div class="kicker">Leadership &amp; Representation</div><h2>Members · 2026 / 2027</h2></div><p>Tap any group chip to open the directory.</p></div>
-      <div class="members-entry-box">
-        <div><div class="tag">2026 / 2027 Term · Directory</div><h3 style="margin:6px 0 8px;color:var(--accent-text)">Advisors, Council, Committee, Editorial &amp; Videography Team</h3>
-          <div class="members-entry-meta">
-            <button type="button" class="members-chip" onclick="openMembersModal('advisors')">Advisors (1)</button>
-            <button type="button" class="members-chip" onclick="openMembersModal('council')">Council Members (8)</button>
-            <button type="button" class="members-chip" onclick="openMembersModal('committee')">Committee Members (8)</button>
-            <button type="button" class="members-chip" onclick="openMembersModal('editorial')">Editorial Team (4)</button>
-            <button type="button" class="members-chip" onclick="openMembersModal('videography')">Videography Team (2)</button>
-          </div>
-        </div>
-        <div class="members-entry-footer"><span>Tap to open member list</span><button type="button" class="btn" onclick="openMembersModal('advisors')">Open Members ↗</button></div>
-      </div>
-    </div></section>
-
-    <section id="magazine"><div class="wrap">
-      <div class="section-head"><div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div><p>Volume 01 will be released soon after final review.</p></div>
-      <div class="grid3">
-        <article class="card issue clickable" onclick="location.href='#events'"><div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>Releasing soon · Preview disabled</em></div><div class="issue-info"><h3>Releasing Soon</h3><p>The digital edition is currently under final review and is not open for public reading yet.</p><span class="text-link">See release notice ↓</span></div></article>
-        <article class="card"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Scientific articles from laboratory medicine will appear in upcoming editions.</p></article>
-        <article class="card"><div class="icon">✍️</div><h3>Student Voices</h3><p>Stories and creative contributions from undergraduates will be featured each season.</p></article>
-      </div>
-
-      <div class="magazine-notice">
-        <div>
-          <div class="tag">SYNAPSE · Pre-Release Notice</div>
-          <h3>Digital Edition Will Be Released Soon</h3>
-          <p>We are completing final checks before publishing the official edition. Once approved, the interactive magazine will be made available here.</p>
-        </div>
-        <a class="btn secondary sm" href="#events">View Announcements ↓</a>
-      </div>
-    </div></section>
-
-    <section id="events"><div class="wrap">
-      <div class="section-head"><div><div class="kicker">Stay connected</div><h2>News &amp; upcoming events</h2></div><p>Official announcements and milestones.</p></div>
-      <div class="grid3">
-        <article class="card event clickable" onclick="openInaugurationModal()" style="flex-direction:column;align-items:flex-start;gap:12px">
-          <div style="display:flex;gap:14px;align-items:center"><div class="date"><b>12</b><small>NOV</small></div><div><div class="tag">Completed</div><h3>Inaugural General Meeting</h3><p>3:00 PM – 4:00 PM · DBS Main Hall</p></div></div>
-          <img src="inauguration.jpg" alt="Inauguration Poster" loading="lazy" style="width:100%;border-radius:14px;max-height:200px;object-fit:cover" onerror="this.style.display='none'">
-        </article>
-        <article class="card event clickable" onclick="location.href='#magazine'">
-          <div class="date"><b>TBA</b><small>SOON</small></div>
-          <div><div class="tag">Releasing Soon</div><h3>SYNAPSE Vol. 01 Release</h3><p>The inaugural e-magazine will be released soon. The exact release date will be announced shortly, and the digital copy is temporarily unavailable during review.</p></div>
-        </article>
-        <article class="card event">
-          <div class="date"><b>MLS</b><small>CALL</small></div>
+    <div class="page-view active-page" id="page-home">
+      <section class="hero">
+        <div class="wrap hero-grid">
           <div>
-            <div class="tag">Student Activities · Open Call</div>
-            <h3>Seasonal Magazine Contributions</h3>
-            <p>SYNAPSE will be released every season and across upcoming editions of the association. Each issue will bring together diagnostic insights, lab reflections, poetry, photography, and creative student perspectives. If you are an MLS student and would like to contribute your work, we warmly welcome your submission. Please reach out to the editorial and association team before the next seasonal deadline. Contact us directly at <a class="mail-inline-link" href="mailto:mlssausjp@gmail.com?subject=SYNAPSE%20Magazine%20Contribution">mlssausjp@gmail.com</a> to pitch your article or artwork.</p>
+            <div class="eyebrow">Faculty of Allied Health Sciences · USJ</div>
+            <h1>Science that<br><span>connects.</span><br>People who care.</h1>
+            <p>Welcome to the Medical Laboratory Sciences Students’ Association of the University of Sri Jayewardenepura.</p>
+            <div class="actions">
+              <a class="btn" href="#members" data-page-link="members">View Members ↗</a>
+              <a class="btn secondary" href="#magazine" data-page-link="magazine">SYNAPSE · Vol. 1 →</a>
+            </div>
           </div>
-        </article>
-      </div>
-    </div></section>
+          <div class="hero-art"><div class="orb"><div class="orb-logo-frame"><img class="orb-logo" src="logo.png.jpg" alt="MLSSA Logo"></div></div><div class="float-card fc1"><b>MLS</b>Learn · Lead</div><div class="float-card fc2"><b>AHS · USJ</b>Allied Health</div></div>
+        </div>
+        <div class="wrap stats">
+          <div class="stat"><strong>Learn</strong><span>Academic excellence</span></div>
+          <div class="stat"><strong>Connect</strong><span>Student community</span></div>
+          <div class="stat"><strong>Contribute</strong><span>Impact beyond campus</span></div>
+        </div>
+      </section>
+    </div>
 
-    <section id="contact"><div class="wrap"><div class="cta">
-      <div><div class="kicker" style="color:#00f5ff">Be part of the community</div><h2>Let's connect through science.</h2><p>mlssausjp@gmail.com</p></div>
-      <div class="social-row">
-        <a class="btn" href="mailto:mlssausjp@gmail.com">Email us ↗</a>
-        <a class="btn" href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a>
-        <a class="btn" href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram ↗</a>
-        <a class="btn" href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <button type="button" class="btn secondary" onclick="openQrModal()">QR Code ↗</button>
-      </div>
-    </div></div></section>
+    <div class="page-view" id="page-about">
+      <section><div class="wrap about-grid">
+        <div><div class="kicker">Who we are</div><h2>A community built around science and service.</h2><p>Bringing together MLS undergraduates for academic growth and community service.</p><div class="actions"><a class="btn" href="#members" data-page-link="members">Next: Members →</a></div></div>
+        <div class="about-panel"><span class="pill">Our purpose</span><h3>Empowering future laboratory professionals.</h3><p>Learn, share ideas, and build skills together.</p></div>
+      </div></section>
+    </div>
+
+    <div class="page-view" id="page-activities">
+      <section><div class="wrap">
+        <div class="section-head"><div><div class="kicker">What we do</div><h2>Explore our community</h2></div><p>Academic, outreach, and student life initiatives.</p></div>
+        <div class="grid3">
+          <article class="card"><div class="icon">🔬</div><h3>Academic &amp; Scientific</h3><p>Research awareness and academic sessions.</p></article>
+          <article class="card"><div class="icon">🤝</div><h3>Community Outreach</h3><p>Public health and volunteering programs.</p></article>
+          <article class="card"><div class="icon">🎓</div><h3>Student Life</h3><p>Collaborations and student events.</p></article>
+        </div>
+      </div></section>
+    </div>
+
+    <div class="page-view" id="page-members">
+      <section><div class="wrap">
+        <div class="section-head"><div><div class="kicker">Leadership &amp; Representation</div><h2>Members · 2026 / 2027</h2></div><p>Tap any group chip to open the directory.</p></div>
+        <div class="members-entry-box">
+          <div><div class="tag">2026 / 2027 Term · Directory</div><h3 style="margin:6px 0 8px;color:var(--accent-text)">Advisors, Council, Committee, Editorial &amp; Videography Team</h3>
+            <div class="members-entry-meta">
+              <button type="button" class="members-chip" onclick="openMembersModal('advisors')">Advisors (1)</button>
+              <button type="button" class="members-chip" onclick="openMembersModal('council')">Council Members (8)</button>
+              <button type="button" class="members-chip" onclick="openMembersModal('committee')">Committee Members (8)</button>
+              <button type="button" class="members-chip" onclick="openMembersModal('editorial')">Editorial Team (4)</button>
+              <button type="button" class="members-chip" onclick="openMembersModal('videography')">Videography Team (2)</button>
+            </div>
+          </div>
+          <div class="members-entry-footer"><span>Tap to open member list</span><button type="button" class="btn" onclick="openMembersModal('advisors')">Open Members ↗</button></div>
+        </div>
+      </div></section>
+    </div>
+
+    <div class="page-view" id="page-magazine">
+      <section><div class="wrap">
+        <div class="section-head"><div><div class="kicker">Official Publication</div><h2>MLS Digital Magazine</h2></div><p>Volume 01 will be released soon after final review.</p></div>
+        <div class="grid3">
+          <article class="card issue clickable" onclick="switchPage('events')"><div class="cover"><small>VOLUME 01</small><strong>SYNAPSE<br>E-MAGAZINE</strong><em>Releasing soon · Preview disabled</em></div><div class="issue-info"><h3>Releasing Soon</h3><p>The digital edition is currently under final review and is not open for public reading yet.</p><span class="text-link">See release notice →</span></div></article>
+          <article class="card"><div class="icon">🧬</div><h3>Research &amp; Science</h3><p>Scientific articles from laboratory medicine will appear in upcoming editions.</p></article>
+          <article class="card"><div class="icon">✍️</div><h3>Student Voices</h3><p>Stories and creative contributions from undergraduates will be featured each season.</p></article>
+        </div>
+        <div class="magazine-notice">
+          <div>
+            <div class="tag">SYNAPSE · Pre-Release Notice</div>
+            <h3>Digital Edition Will Be Released Soon</h3>
+            <p>We are completing final checks before publishing the official edition. Once approved, the interactive magazine will be made available here.</p>
+          </div>
+          <a class="btn secondary sm" href="#events" data-page-link="events">View Announcements →</a>
+        </div>
+      </div></section>
+    </div>
+
+    <div class="page-view" id="page-events">
+      <section><div class="wrap">
+        <div class="section-head"><div><div class="kicker">Stay connected</div><h2>News &amp; upcoming events</h2></div><p>Official announcements and milestones.</p></div>
+        <div class="grid3">
+          <article class="card event clickable" onclick="openInaugurationModal()" style="flex-direction:column;align-items:flex-start;gap:12px">
+            <div style="display:flex;gap:14px;align-items:center"><div class="date"><b>12</b><small>NOV</small></div><div><div class="tag">Completed</div><h3>Inaugural General Meeting</h3><p>3:00 PM – 4:00 PM · DBS Main Hall</p></div></div>
+            <img src="inauguration.jpg" alt="Inauguration Poster" loading="lazy" style="width:100%;border-radius:14px;max-height:200px;object-fit:cover" onerror="this.style.display='none'">
+          </article>
+          <article class="card event clickable" onclick="switchPage('magazine')">
+            <div class="date"><b>TBA</b><small>SOON</small></div>
+            <div><div class="tag">Releasing Soon</div><h3>SYNAPSE Vol. 01 Release</h3><p>The inaugural e-magazine will be released soon. The exact release date will be announced shortly, and the digital copy is temporarily unavailable during review.</p></div>
+          </article>
+          <article class="card event">
+            <div class="date"><b>MLS</b><small>CALL</small></div>
+            <div>
+              <div class="tag">Student Activities · Open Call</div>
+              <h3>Seasonal Magazine Contributions</h3>
+              <p>SYNAPSE will be released every season and across upcoming editions of the association. Contact us at <a class="mail-inline-link" href="mailto:mlssausjp@gmail.com?subject=SYNAPSE%20Magazine%20Contribution">mlssausjp@gmail.com</a> to pitch your article or artwork.</p>
+            </div>
+          </article>
+        </div>
+      </div></section>
+    </div>
+
+    <div class="page-view" id="page-contact">
+      <section><div class="wrap"><div class="cta">
+        <div><div class="kicker" style="color:#00f5ff">Be part of the community</div><h2>Let's connect through science.</h2><p>mlssausjp@gmail.com</p></div>
+        <div class="social-row">
+          <a class="btn" href="mailto:mlssausjp@gmail.com">Email us ↗</a>
+          <a class="btn" href="https://www.facebook.com/profile.php?id=61596625436675&mibextid=wwXIfr" target="_blank" rel="noopener">Facebook ↗</a>
+          <a class="btn" href="https://www.instagram.com/mlssa_usj?dmpr=MXI2cW13ajh0cXlrcg==" target="_blank" rel="noopener">Instagram ↗</a>
+          <a class="btn" href="https://www.linkedin.com/company/mlssa-usj/" target="_blank" rel="noopener">LinkedIn ↗</a>
+          <button type="button" class="btn secondary" onclick="openQrModal()">QR Code ↗</button>
+        </div>
+      </div></div></section>
+    </div>
   </main>
 
   <div class="members-modal" id="membersModal" onclick="if(event.target===this)closeMembersModal()">
@@ -307,20 +340,58 @@
       <div class="members-modal-body"><div class="qr-content"><div class="qr-img-wrap"><img id="qrCodeImg" src="" alt="QR"></div><p class="qr-url-text" id="qrUrlText"></p><button type="button" class="btn" id="copyUrlBtn" onclick="copySiteUrl()">Copy Link</button></div></div>
     </div>
   </div>
+
   <button type="button" class="scroll-top-fab" id="scrollTopFab" aria-label="Back to top">
     <svg viewBox="0 0 50 50" aria-hidden="true"><circle class="ring-track" cx="25" cy="25" r="20"></circle><circle class="ring-fill" id="scrollRingFill" cx="25" cy="25" r="20"></circle></svg>
     <span class="arrow-glyph" id="scrollArrowGlyph">↑</span>
   </button>
-  <nav class="mobile-quickjump"><a href="#about">About</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#contact">Contact</a></nav>
+
+  <nav class="mobile-quickjump">
+    <a href="#home" data-page-link="home" class="active">Home</a>
+    <a href="#members" data-page-link="members">Members</a>
+    <a href="#magazine" data-page-link="magazine">Magazine</a>
+    <a href="#contact" data-page-link="contact">Contact</a>
+  </nav>
+
   <footer><div class="wrap">
-    <div class="foot"><div><a class="foot-brand-mini" href="#home"><img src="logo.png.jpg" alt="MLSSA Logo"><span>Medical Laboratory Sciences Student Association</span></a><p>A student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p></div>
-      <div class="foot-links"><a href="#about">About</a><a href="#members">Members</a><a href="#magazine">Magazine</a><a href="#events">Events</a><a href="mailto:mlssausjp@gmail.com">mlssausjp@gmail.com</a></div>
+    <div class="foot"><div><a class="foot-brand-mini" href="#home" data-page-link="home"><img src="logo.png.jpg" alt="MLSSA Logo"><span>Medical Laboratory Sciences Student Association</span></a><p>A student community advancing Medical Laboratory Science through knowledge, innovation and collaboration.</p></div>
+      <div class="foot-links">
+        <a href="#about" data-page-link="about">About</a>
+        <a href="#members" data-page-link="members">Members</a>
+        <a href="#magazine" data-page-link="magazine">Magazine</a>
+        <a href="#events" data-page-link="events">Events</a>
+        <a href="mailto:mlssausjp@gmail.com">mlssausjp@gmail.com</a>
+      </div>
     </div>
     <div class="copyright"><span>© <span id="year"></span> Medical Laboratory Sciences Student Association, University of Sri Jayewardenepura. All rights reserved.</span><span>Built for the MLS community.</span></div>
   </div></footer>
 
   <script>
     document.getElementById('year').textContent = String(new Date().getFullYear());
+    const validPages = ['home', 'about', 'activities', 'members', 'magazine', 'events', 'contact'];
+
+    function switchPage(page, updateHash = true) {
+      const target = validPages.includes(page) ? page : 'home';
+      document.querySelectorAll('.page-view').forEach(v => v.classList.toggle('active-page', v.id === 'page-' + target));
+      document.querySelectorAll('[data-page-link]').forEach(a => a.classList.toggle('active', a.getAttribute('data-page-link') === target));
+      document.getElementById('navlinks')?.classList.remove('open');
+      if (updateHash && location.hash !== '#' + target) {
+        history.pushState({ page: target }, '', '#' + target);
+      }
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', (e) => {
+      const link = e.target.closest('[data-page-link]');
+      if (!link) return;
+      e.preventDefault();
+      switchPage(link.getAttribute('data-page-link'));
+    });
+
+    window.addEventListener('hashchange', () => {
+      switchPage(location.hash.replace(/^#/, '') || 'home', false);
+    });
+
     const advisorsList = [{ name: 'Dr. L. G. T. Darshana', role: 'Advisor, MLSSA', qualification: 'B.Sc.(Hons) Medical Laboratory Sciences, PhD', bio: 'Head, Department of Medical Laboratory Sciences, Faculty of Allied Health Sciences, University of Sri Jayewardenepura.', photo: 'Darshana.JPG' }];
     const councilMembersList = [
       { name: 'Vikasitha Chiranjaya', role: 'President', photo: 'Vikasitha .JPEG' }, { name: 'Dinethma Hatharasinghe', role: 'Vice President', photo: 'Dinethma .PNG' },
@@ -382,7 +453,8 @@
       fab.classList.toggle('show', s > 180);
     }, { passive: true });
 
-    // Realistic Microbiology Background Animation: RBC, Bacteria (Bacilli/Cocci/Spirilla), Viruses, Fungi
+    if (location.hash) switchPage(location.hash.replace(/^#/, ''), false);
+
     (function initMicroBackground() {
       const canvas = document.getElementById('microBgCanvas');
       if (!canvas) return;
@@ -407,223 +479,108 @@
         const speed = 0.22 + Math.random() * 0.42;
         const depth = 0.65 + Math.random() * 0.65;
         return {
-          type,
-          depth,
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: Math.cos(angle) * speed * depth,
-          vy: Math.sin(angle) * speed * depth,
+          type, depth,
+          x: Math.random() * width, y: Math.random() * height,
+          vx: Math.cos(angle) * speed * depth, vy: Math.sin(angle) * speed * depth,
           size: (type === 'rbc' ? 16 + Math.random() * 14 : type === 'fungus' ? 14 + Math.random() * 11 : 11 + Math.random() * 10) * depth,
-          rot: Math.random() * Math.PI * 2,
-          vRot: (Math.random() - 0.5) * 0.011,
-          phase: Math.random() * Math.PI * 2,
-          alpha: (0.20 + Math.random() * 0.22) * depth
+          rot: Math.random() * Math.PI * 2, vRot: (Math.random() - 0.5) * 0.011,
+          phase: Math.random() * Math.PI * 2, alpha: (0.20 + Math.random() * 0.22) * depth
         };
       }
 
       function palette() {
         const isLight = document.documentElement.getAttribute('data-theme') === 'light';
         return isLight ? {
-          rbcLight: '232, 92, 108',
-          rbcMid: '192, 48, 66',
-          rbcDeep: '126, 22, 38',
-          bacLight: '62, 178, 198',
-          bacMid: '18, 114, 138',
-          bacDeep: '9, 64, 82',
-          virusLight: '146, 168, 245',
-          virusMid: '76, 98, 176',
-          fungusLight: '164, 224, 152',
-          fungusMid: '88, 134, 74'
+          rbcLight: '232, 92, 108', rbcMid: '192, 48, 66', rbcDeep: '126, 22, 38',
+          bacLight: '62, 178, 198', bacMid: '18, 114, 138', bacDeep: '9, 64, 82',
+          virusLight: '146, 168, 245', virusMid: '76, 98, 176', fungusLight: '164, 224, 152', fungusMid: '88, 134, 74'
         } : {
-          rbcLight: '252, 128, 146',
-          rbcMid: '214, 66, 90',
-          rbcDeep: '128, 24, 42',
-          bacLight: '132, 236, 248',
-          bacMid: '56, 176, 202',
-          bacDeep: '16, 86, 110',
-          virusLight: '190, 204, 255',
-          virusMid: '116, 136, 228',
-          fungusLight: '184, 240, 176',
-          fungusMid: '104, 176, 112'
+          rbcLight: '252, 128, 146', rbcMid: '214, 66, 90', rbcDeep: '128, 24, 42',
+          bacLight: '132, 236, 248', bacMid: '56, 176, 202', bacDeep: '16, 86, 110',
+          virusLight: '190, 204, 255', virusMid: '116, 136, 228', fungusLight: '184, 240, 176', fungusMid: '104, 176, 112'
         };
       }
 
       function drawRBC(e, p) {
-        ctx.save();
-        ctx.translate(e.x, e.y);
-        ctx.rotate(e.rot);
-        ctx.scale(1, 0.70);
+        ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.rot); ctx.scale(1, 0.70);
         const r = e.size;
         const grad = ctx.createRadialGradient(-r * 0.25, -r * 0.25, r * 0.12, 0, 0, r);
         grad.addColorStop(0, `rgba(${p.rbcLight}, ${Math.min(0.65, e.alpha * 1.3)})`);
         grad.addColorStop(0.58, `rgba(${p.rbcMid}, ${Math.min(0.55, e.alpha * 1.05)})`);
         grad.addColorStop(1, `rgba(${p.rbcDeep}, ${Math.min(0.45, e.alpha * 0.75)})`);
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Biconcave central pallor
+        ctx.fillStyle = grad; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill();
         const coreGrad = ctx.createRadialGradient(0, 0, r * 0.05, 0, 0, r * 0.52);
         coreGrad.addColorStop(0, `rgba(${p.rbcDeep}, ${Math.min(0.5, e.alpha * 0.95)})`);
         coreGrad.addColorStop(1, `rgba(${p.rbcMid}, 0)`);
-        ctx.fillStyle = coreGrad;
-        ctx.beginPath();
-        ctx.ellipse(0, 0, r * 0.52, r * 0.42, 0, 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillStyle = coreGrad; ctx.beginPath(); ctx.ellipse(0, 0, r * 0.52, r * 0.42, 0, 0, Math.PI * 2); ctx.fill();
         ctx.restore();
       }
 
       function drawBacillus(e, p, t) {
-        ctx.save();
-        ctx.translate(e.x, e.y);
-        ctx.rotate(e.rot);
-        const len = e.size * 2.05;
-        const rad = e.size * 0.52;
-
-        // Flagella (polar + lateral)
-        ctx.strokeStyle = `rgba(${p.bacLight}, ${Math.min(0.6, e.alpha * 1.15)})`;
-        ctx.lineWidth = 1.35 * e.depth;
-        ctx.beginPath();
+        ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.rot);
+        const len = e.size * 2.05, rad = e.size * 0.52;
+        ctx.strokeStyle = `rgba(${p.bacLight}, ${Math.min(0.6, e.alpha * 1.15)})`; ctx.lineWidth = 1.35 * e.depth; ctx.beginPath();
         for (let i = 0; i <= 22; i++) {
-          const frac = i / 22;
-          const fx = -len / 2 - frac * e.size * 2.55;
-          const fy = Math.sin(frac * 9 + t * 0.11 + e.phase) * rad * 0.9;
+          const frac = i / 22, fx = -len / 2 - frac * e.size * 2.55, fy = Math.sin(frac * 9 + t * 0.11 + e.phase) * rad * 0.9;
           if (i === 0) ctx.moveTo(fx, fy); else ctx.lineTo(fx, fy);
         }
         ctx.stroke();
-
-        // Rod body with 3D cylindrical shading
         const bodyGrad = ctx.createLinearGradient(0, -rad, 0, rad);
         bodyGrad.addColorStop(0, `rgba(${p.bacLight}, ${Math.min(0.62, e.alpha * 1.25)})`);
         bodyGrad.addColorStop(0.5, `rgba(${p.bacMid}, ${Math.min(0.55, e.alpha * 0.95)})`);
         bodyGrad.addColorStop(1, `rgba(${p.bacDeep}, ${Math.min(0.5, e.alpha * 0.85)})`);
-        ctx.fillStyle = bodyGrad;
-        ctx.strokeStyle = `rgba(${p.bacLight}, ${Math.min(0.7, e.alpha * 1.2)})`;
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        ctx.roundRect(-len / 2, -rad, len, rad * 2, rad);
-        ctx.fill();
-        ctx.stroke();
-
-        // Nucleoid speckles inside bacterium
-        ctx.fillStyle = `rgba(${p.bacDeep}, ${Math.min(0.5, e.alpha * 0.8)})`;
-        for (let k = -1; k <= 1; k++) {
-          ctx.beginPath();
-          ctx.ellipse(k * rad * 1.15, 0, rad * 0.34, rad * 0.22, 0.2 * k, 0, Math.PI * 2);
-          ctx.fill();
-        }
+        ctx.fillStyle = bodyGrad; ctx.strokeStyle = `rgba(${p.bacLight}, ${Math.min(0.7, e.alpha * 1.2)})`; ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.roundRect(-len / 2, -rad, len, rad * 2, rad); ctx.fill(); ctx.stroke();
         ctx.restore();
       }
 
       function drawCocci(e, p) {
-        ctx.save();
-        ctx.translate(e.x, e.y);
-        ctx.rotate(e.rot);
+        ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.rot);
         const r = e.size * 0.52;
-        const cluster = [
-          [-r * 0.9, -r * 0.45], [r * 0.9, -r * 0.45],
-          [0, r * 0.72], [-r * 0.35, -r * 1.25], [r * 0.45, r * 0.1]
-        ];
-        cluster.forEach(([ox, oy]) => {
+        [[-r * 0.9, -r * 0.45], [r * 0.9, -r * 0.45], [0, r * 0.72], [-r * 0.35, -r * 1.25], [r * 0.45, r * 0.1]].forEach(([ox, oy]) => {
           const g = ctx.createRadialGradient(ox - r * 0.25, oy - r * 0.25, r * 0.1, ox, oy, r);
           g.addColorStop(0, `rgba(${p.bacLight}, ${Math.min(0.65, e.alpha * 1.3)})`);
-          g.addColorStop(0.7, `rgba(${p.bacMid}, ${Math.min(0.55, e.alpha * 0.95)})`);
           g.addColorStop(1, `rgba(${p.bacDeep}, ${Math.min(0.45, e.alpha * 0.7)})`);
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(ox, oy, r, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(ox, oy, r, 0, Math.PI * 2); ctx.fill();
         });
         ctx.restore();
       }
 
       function drawSpirillum(e, p, t) {
-        ctx.save();
-        ctx.translate(e.x, e.y);
-        ctx.rotate(e.rot);
-        ctx.strokeStyle = `rgba(${p.bacMid}, ${Math.min(0.65, e.alpha * 1.25)})`;
-        ctx.lineWidth = 3.2 * e.depth;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
+        ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.rot);
+        ctx.strokeStyle = `rgba(${p.bacMid}, ${Math.min(0.65, e.alpha * 1.25)})`; ctx.lineWidth = 3.2 * e.depth; ctx.lineCap = 'round'; ctx.beginPath();
         for (let i = 0; i <= 32; i++) {
-          const frac = i / 32;
-          const sx = (frac - 0.5) * e.size * 3.6;
-          const sy = Math.sin(frac * Math.PI * 4.5 + t * 0.06 + e.phase) * e.size * 0.48;
+          const frac = i / 32, sx = (frac - 0.5) * e.size * 3.6, sy = Math.sin(frac * Math.PI * 4.5 + t * 0.06 + e.phase) * e.size * 0.48;
           if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
         }
-        ctx.stroke();
-
-        ctx.strokeStyle = `rgba(${p.bacLight}, ${Math.min(0.72, e.alpha * 1.35)})`;
-        ctx.lineWidth = 1.15 * e.depth;
-        ctx.stroke();
-        ctx.restore();
+        ctx.stroke(); ctx.restore();
       }
 
       function drawVirus(e, p) {
-        ctx.save();
-        ctx.translate(e.x, e.y);
-        ctx.rotate(e.rot);
+        ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.rot);
         const r = e.size * 0.72;
-        const spikes = 12;
-        for (let i = 0; i < spikes; i++) {
-          const a = (i / spikes) * Math.PI * 2;
-          const x1 = Math.cos(a) * r;
-          const y1 = Math.sin(a) * r;
-          const x2 = Math.cos(a) * (r + 6.5 * e.depth);
-          const y2 = Math.sin(a) * (r + 6.5 * e.depth);
-          ctx.strokeStyle = `rgba(${p.virusLight}, ${Math.min(0.7, e.alpha * 1.25)})`;
-          ctx.lineWidth = 1.45 * e.depth;
-          ctx.beginPath();
-          ctx.moveTo(x1, y1);
-          ctx.lineTo(x2, y2);
-          ctx.stroke();
-
-          ctx.fillStyle = `rgba(${p.virusLight}, ${Math.min(0.8, e.alpha * 1.4)})`;
-          ctx.beginPath();
-          ctx.arc(x2, y2, 2.3 * e.depth, 0, Math.PI * 2);
-          ctx.fill();
+        for (let i = 0; i < 12; i++) {
+          const a = (i / 12) * Math.PI * 2, x1 = Math.cos(a) * r, y1 = Math.sin(a) * r, x2 = Math.cos(a) * (r + 6.5 * e.depth), y2 = Math.sin(a) * (r + 6.5 * e.depth);
+          ctx.strokeStyle = `rgba(${p.virusLight}, ${Math.min(0.7, e.alpha * 1.25)})`; ctx.lineWidth = 1.45 * e.depth;
+          ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+          ctx.fillStyle = `rgba(${p.virusLight}, ${Math.min(0.8, e.alpha * 1.4)})`; ctx.beginPath(); ctx.arc(x2, y2, 2.3 * e.depth, 0, Math.PI * 2); ctx.fill();
         }
         const g = ctx.createRadialGradient(-r * 0.3, -r * 0.3, r * 0.1, 0, 0, r);
-        g.addColorStop(0, `rgba(${p.virusLight}, ${Math.min(0.65, e.alpha * 1.3)})`);
-        g.addColorStop(1, `rgba(${p.virusMid}, ${Math.min(0.55, e.alpha * 0.9)})`);
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.arc(0, 0, r, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
+        g.addColorStop(0, `rgba(${p.virusLight}, ${Math.min(0.65, e.alpha * 1.3)})`); g.addColorStop(1, `rgba(${p.virusMid}, ${Math.min(0.55, e.alpha * 0.9)})`);
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r, 0, Math.PI * 2); ctx.fill(); ctx.restore();
       }
 
       function drawFungus(e, p) {
-        ctx.save();
-        ctx.translate(e.x, e.y);
-        ctx.rotate(e.rot);
+        ctx.save(); ctx.translate(e.x, e.y); ctx.rotate(e.rot);
         const r = e.size * 0.68;
-
-        // Branching hyphae
-        ctx.strokeStyle = `rgba(${p.fungusLight}, ${Math.min(0.65, e.alpha * 1.2)})`;
-        ctx.lineWidth = 1.8 * e.depth;
-        ctx.beginPath();
-        ctx.moveTo(-r * 0.6, r * 0.45);
-        ctx.quadraticCurveTo(-r * 2.1, r * 1.35, -r * 2.8, r * 0.15);
-        ctx.moveTo(-r * 1.6, r * 0.85);
-        ctx.quadraticCurveTo(-r * 2.4, r * 1.8, -r * 3.1, r * 1.4);
-        ctx.stroke();
-
-        // Mother + budding yeast cells
+        ctx.strokeStyle = `rgba(${p.fungusLight}, ${Math.min(0.65, e.alpha * 1.2)})`; ctx.lineWidth = 1.8 * e.depth; ctx.beginPath();
+        ctx.moveTo(-r * 0.6, r * 0.45); ctx.quadraticCurveTo(-r * 2.1, r * 1.35, -r * 2.8, r * 0.15); ctx.stroke();
         const drawBud = (cx, cy, rad) => {
           const g = ctx.createRadialGradient(cx - rad * 0.25, cy - rad * 0.25, rad * 0.1, cx, cy, rad);
-          g.addColorStop(0, `rgba(${p.fungusLight}, ${Math.min(0.65, e.alpha * 1.25)})`);
-          g.addColorStop(1, `rgba(${p.fungusMid}, ${Math.min(0.55, e.alpha * 0.9)})`);
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(cx, cy, rad, 0, Math.PI * 2);
-          ctx.fill();
+          g.addColorStop(0, `rgba(${p.fungusLight}, ${Math.min(0.65, e.alpha * 1.25)})`); g.addColorStop(1, `rgba(${p.fungusMid}, ${Math.min(0.55, e.alpha * 0.9)})`);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(cx, cy, rad, 0, Math.PI * 2); ctx.fill();
         };
-        drawBud(0, 0, r);
-        drawBud(r * 1.18, -r * 0.35, r * 0.56);
-        drawBud(r * 1.72, -r * 0.92, r * 0.30);
-        ctx.restore();
+        drawBud(0, 0, r); drawBud(r * 1.18, -r * 0.35, r * 0.56); ctx.restore();
       }
 
       resize();
@@ -632,24 +589,15 @@
 
       let tick = 0;
       function frame() {
-        tick++;
-        ctx.clearRect(0, 0, width, height);
-        const p = palette();
+        tick++; ctx.clearRect(0, 0, width, height); const p = palette();
         for (const e of entities) {
           if (!reducedMotion) {
             const swirl = Math.sin(tick * 0.004 + e.phase) * 0.004;
-            const nvx = e.vx * Math.cos(swirl) - e.vy * Math.sin(swirl);
-            const nvy = e.vx * Math.sin(swirl) + e.vy * Math.cos(swirl);
-            e.vx = nvx;
-            e.vy = nvy;
-            e.x += e.vx;
-            e.y += e.vy;
-            e.rot += e.vRot;
+            const nvx = e.vx * Math.cos(swirl) - e.vy * Math.sin(swirl), nvy = e.vx * Math.sin(swirl) + e.vy * Math.cos(swirl);
+            e.vx = nvx; e.vy = nvy; e.x += e.vx; e.y += e.vy; e.rot += e.vRot;
             const pad = 56;
-            if (e.x < -pad) e.x = width + pad;
-            if (e.x > width + pad) e.x = -pad;
-            if (e.y < -pad) e.y = height + pad;
-            if (e.y > height + pad) e.y = -pad;
+            if (e.x < -pad) e.x = width + pad; if (e.x > width + pad) e.x = -pad;
+            if (e.y < -pad) e.y = height + pad; if (e.y > height + pad) e.y = -pad;
           }
           if (e.type === 'rbc') drawRBC(e, p);
           else if (e.type === 'bacillus') drawBacillus(e, p, tick);
